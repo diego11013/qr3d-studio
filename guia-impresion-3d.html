@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Guía Técnica de Impresión 3D para Códigos QR | Bambu AMS, Prusa y M600</title>
+  <meta name="title" content="Guía Técnica de Impresión 3D para Códigos QR | Bambu AMS, Prusa y M600">
+  <meta name="description" content="Manual completo de laminación y fabricación de códigos QR 3D legibles. Ajustes para Bambu Studio, OrcaSlicer, Prusa MMU, cambio manual M600 y materiales PLA vs PETG.">
+  <meta name="keywords" content="imprimir qr 3d, codigo qr 3mf multicolor, bambu studio ams qr, prusa mmu qr, pausa capa m600 qr, contraste filamento qr">
+  <meta name="robots" content="index, follow">
+
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1165188622425250" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Guía Técnica de Impresión 3D para Códigos QR Multicolor",
+    "description": "Manual exhaustivo de laminación y resolución de problemas para fabricar códigos QR 3D legibles con cámaras de smartphones.",
+    "author": {
+      "@type": "Person",
+      "name": "Diego Edison Rojas Silva"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QR3D Studio",
+      "url": "https://qr3dstudio.online"
+    },
+    "datePublished": "2026-09-01",
+    "dateModified": "2026-09-23"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header (Navbar Multi-Página) -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+        </div>
+        <span>QR3D Studio</span>
+        <span class="badge-tag">3MF Multicolor</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link ">Generador 3D</a>
+        <a href="guia-impresion-3d.html" class="nav-link active">Guía de Impresión</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link ">Casos de Uso ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="menu-restaurante-qr.html">🍽️ Menús de Restaurante</a>
+            <a href="resenas-google-qr.html">⭐ Reseñas de Google 5★</a>
+            <a href="wifi-qr-huespedes.html">📶 WiFi para Huéspedes</a>
+          </div>
+        </div>
+        <a href="sobre-nosotros.html" class="nav-link ">Sobre Nosotros</a>
+        <a href="contacto.html" class="nav-link ">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html#studioConfigurator" class="hero-cta-btn" style="padding: 8px 18px; font-size: 0.86rem;">
+          ⚡ Crear QR 3D
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-Navigation -->
+    <div class="nav-mobile-bar">
+      <div class="container nav-mobile-scroll">
+        <a href="index.html" class="nav-mobile-link ">Generador</a>
+        <a href="guia-impresion-3d.html" class="nav-mobile-link active">Guía 3D</a>
+        <a href="menu-restaurante-qr.html" class="nav-mobile-link ">Restaurantes</a>
+        <a href="resenas-google-qr.html" class="nav-mobile-link ">Reseñas 5★</a>
+        <a href="wifi-qr-huespedes.html" class="nav-mobile-link ">WiFi Airbnb</a>
+        <a href="sobre-nosotros.html" class="nav-mobile-link ">Nosotros</a>
+        <a href="contacto.html" class="nav-mobile-link ">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div class="article-hero">
+      <span class="article-category">📚 Manual Técnico de Fabricación Aditiva</span>
+      <h1 class="article-title">Guía Definitiva de Impresión 3D y Laminación para Códigos QR</h1>
+      <div class="article-meta">
+        <span>Por Diego Edison Rojas Silva</span>
+        <span>•</span>
+        <span>Lectura estimada: 8 min</span>
+        <span>•</span>
+        <span>Actualizado: Septiembre 2026</span>
+      </div>
+    </div>
+
+    <article class="article-panel">
+      <p>
+        Fabricar un código QR en impresión 3D presenta un desafío técnico singular: mientras que una pieza decorativa convencional tolera pequeñas imperfecciones dimensionales, <strong>un código QR es una matriz óptica de alta densidad que debe ser decodificada en milisegundos por el sensor de una cámara de smartphone</strong>.
+      </p>
+      <p>
+        En esta guía detallamos los principios del estándar <strong>ISO/IEC 18004</strong> aplicados al modelado FDM/FFF, cómo configurar laminadores multicolor (Bambu Studio, OrcaSlicer, PrusaSlicer) y cómo conseguir resultados perfectos en impresoras monocromáticas tradicionales mediante pausas de capa programadas (M600).
+      </p>
+
+      <div class="callout-box" id="contraste-optico">
+        <strong>💡 Regla de Oro del Escaneo Óptico:</strong> Los algoritmos de visión artificial no detectan colores, sino gradientes de luminancia relativa. Para garantizar un escaneo instantáneo (&lt;0.1 segundos), la relación de contraste entre la base y el relieve debe superar <strong>4.5:1</strong> según las directrices WCAG 2.1.
+      </div>
+
+      <h2>1. Factores Críticos de Escaneabilidad Óptica (ISO 18004)</h2>
+      <p>
+        Para que cualquier aplicación de cámara (iOS, Android, Google Lens) reconozca un código QR tridimensional impreso, deben cumplirse tres condiciones geométricas e iluminativas estrictas:
+      </p>
+      <ul>
+        <li>
+          <strong>Proporción 1:1:3:1:1 en los ojos de las esquinas (Finder Patterns):</strong> Las tres esquinas características contienen anillos concéntricos con una relación de módulos de 1 blanco, 1 negro, 3 negros centrales, 1 blanco y 1 negro. Los bordes de estos ojos deben mantenerse nítidos y rectos, sin redondeos agresivos que alteren su ratio espectral.
+        </li>
+        <li>
+          <strong>Zona Silenciosa (Quiet Zone) despejada:</strong> El código requiere un margen perimetral limpio de al menos 4 módulos de ancho libre de obstáculos. Elementos como cabezas de tornillos, biseles decorativos o textos en relieve deben ubicarse siempre fuera de esta zona de seguridad para no confundir al lector.
+        </li>
+        <li>
+          <strong>Reflectancia y Opacidad del Filamento:</strong> Es fundamental emplear filamentos con acabado mate o satinado. Los filamentos tipo <em>Silk</em> (seda), translúcidos o con purpurina producen destellos especulares bajo la luz directa que ciegan el sensor de la cámara. La combinación óptima por excelencia es <strong>Base Blanco Nieve (PLA+) y Relieve Negro Azabache</strong>.
+        </li>
+      </ul>
+
+      <h2 id="impresoras-ams">2. Configuración en Laminadores Multicolor (Bambu Studio & OrcaSlicer)</h2>
+      <p>
+        QR3D Studio genera archivos <strong>.3MF estructurados como un ensamblaje de dos cuerpos sólidos independientes</strong>: el cuerpo <code>QR3D_Base_Color</code> y el cuerpo <code>QR3D_Relief_Color</code>. Esto elimina por completo la necesidad de pintar caras manualmente o usar la herramienta de cubo de pintura.
+      </p>
+      <ol>
+        <li>Descarga el archivo <code>.3MF</code> generado desde QR3D Studio.</li>
+        <li>Abre <strong>Bambu Studio</strong> u <strong>OrcaSlicer</strong> y arrastra el archivo directamente a la placa de construcción.</li>
+        <li>El laminador te preguntará si deseas importar el archivo como un único objeto con múltiples piezas; selecciona <strong>Sí</strong>.</li>
+        <li>En el panel izquierdo de objetos, verás los dos cuerpos. Asigna tu filamento de fondo (ranura 1, ej. Blanco) a la base, y tu filamento de contraste (ranura 2, ej. Negro) al relieve.</li>
+        <li>Activa la <strong>Torre de Purga</strong> para asegurar que no queden restos de filamento oscuro al cambiar a filamento claro.</li>
+        <li>Haz clic en <strong>Laminar (Slice)</strong>. Observarás que hasta los 2.4 mm solo imprime la base, y a partir de esa altura realiza un único cambio de filamento para extruir el relieve en su totalidad.</li>
+      </ol>
+
+      <h2 id="exportacion-stl">3. Impresoras Monocromáticas con Cambio Manual (Comando M600)</h2>
+      <p>
+        No necesitas una impresora multicolor costosa ni un sistema AMS para crear placas de alta calidad. Si tienes una Creality Ender 3, Neptune, Kobra o similar con un solo extrusor, puedes aplicar la técnica de <strong>pausa por altura de capa</strong>:
+      </p>
+      <ol>
+        <li>Descarga el archivo <strong>.STL</strong> o el .3MF desde QR3D Studio y ábrelo en Ultimaker Cura o PrusaSlicer.</li>
+        <li>Configura una altura de capa de <strong>0.20 mm</strong>. Si la base mide 2.4 mm de grosor, la base terminará exactamente en la capa 12 (2.4 / 0.20 = 12).</li>
+        <li>
+          <strong>En Ultimaker Cura:</strong> Ve al menú superior <em>Extensiones &gt; Procesamiento posterior &gt; Modificar G-Code</em>. Haz clic en <em>Añadir secuencia de comandos</em> y elige <strong>Pause at height</strong>. En método de pausa selecciona <code>M600</code> o <code>M0</code>, y en altura indica <code>2.4 mm</code> (o capa 13).
+        </li>
+        <li>
+          <strong>En PrusaSlicer / SuperSlicer:</strong> Lamina el modelo, desplázate por la barra vertical de capas hasta la capa donde empieza el relieve (capa 13), haz clic derecho sobre el icono naranja <strong>+</strong> y selecciona <strong>Añadir cambio de filamento (M600)</strong>.
+        </li>
+        <li>Envía a imprimir con filamento claro. Al alcanzar la capa 13, la impresora aparcará el cabezal, emitirá un pitido y descargará el filamento. Inserta el filamento oscuro, purga la boquilla y pulsa continuar.</li>
+      </ol>
+
+      <h2>4. Tabla de Parámetros de Impresión Recomendados</h2>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Parámetro</th>
+            <th>Valor Óptimo</th>
+            <th>Impacto en el Escaneo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Altura de Capa (Base)</strong></td>
+            <td>0.20 mm</td>
+            <td>Asegura adhesión a la cama y rapidez de impresión.</td>
+          </tr>
+          <tr>
+            <td><strong>Altura de Capa (Relieve)</strong></td>
+            <td>0.12 mm - 0.16 mm</td>
+            <td>Aumenta la definición y nitidez de las aristas del QR.</td>
+          </tr>
+          <tr>
+            <td><strong>Diámetro de Boquilla</strong></td>
+            <td>0.4 mm (o 0.2 mm)</td>
+            <td>0.4 mm funciona perfecto hasta 60x60 mm. Para llaveros pequeños de 35 mm, una boquilla de 0.2 mm ofrece nitidez extrema.</td>
+          </tr>
+          <tr>
+            <td><strong>Velocidad de Pared Exterior</strong></td>
+            <td>30 - 45 mm/s</td>
+            <td>Evita esquinas redondeadas causadas por aceleración/ghosting.</td>
+          </tr>
+          <tr>
+            <td><strong>Patrón de Relleno</strong></td>
+            <td>Giroide o Rejilla (15-20%)</td>
+            <td>Garantiza solidez mecánica sin deformaciones térmicas.</td>
+          </tr>
+          <tr>
+            <td><strong>Planchado (Ironing)</strong></td>
+            <td>Solo en la última capa de la base</td>
+            <td>Opcional: Crea una superficie de fondo ultra-lisa que elimina líneas de extrusión.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>5. Selección de Materiales: PLA vs PETG vs ABS</h2>
+      <ul>
+        <li>
+          <strong>PLA / PLA+:</strong> La mejor opción para interiores, oficinas, cartas de restaurantes cubiertos y llaveros. Tiene contracción casi nula, esquinas perfectamente afiladas y acabado mate no reflectante.
+        </li>
+        <li>
+          <strong>PETG:</strong> Imprescindible para mesas de terraza en exteriores. Resiste la radiación solar directa y temperaturas de hasta 75°C sin deformarse, además de soportar salpicaduras de café, alcohol y lluvia.
+        </li>
+        <li>
+          <strong>ABS / ASA:</strong> Recomendado para entornos industriales o señalética sometida a intemperie agresiva prolongada.
+        </li>
+      </ul>
+
+      <div class="cta-banner">
+        <h3>¿Listo para diseñar tu propio código QR 3D?</h3>
+        <p>Utiliza nuestro configurador interactivo con previsualización en tiempo real y exportación directa en .3MF multicolor.</p>
+        <a href="index.html#studioConfigurator" class="hero-cta-btn">
+          ⚡ Abrir el Generador 3D Ahora
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer Estructurado Multi-Columna -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="logo" style="margin-bottom: 12px;">
+          <div class="logo-icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <span>QR3D Studio</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+          Plataforma libre y de código abierto para generar códigos QR táctiles en 3D (.3MF multicolor y .STL). Diseñado para makers, hostelería y comercios físicos.
+        </p>
+        <a href="https://ko-fi.com" target="_blank" rel="noopener noreferrer" class="footer-coffee-btn">
+          ☕ Invítame a un café
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Herramienta 3D</h4>
+        <ul class="footer-links-list">
+          <li><a href="index.html#studioConfigurator">Configurador 3D</a></li>
+          <li><a href="index.html#section2D">Descarga 2D (PNG / SVG)</a></li>
+          <li><a href="guia-impresion-3d.html#impresoras-ams">Exportación .3MF Multicolor</a></li>
+          <li><a href="guia-impresion-3d.html#exportacion-stl">Exportación .STL Universal</a></li>
+          <li><a href="guia-impresion-3d.html#contraste-optico">Detector de Contraste Óptico</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Casos de Uso</h4>
+        <ul class="footer-links-list">
+          <li><a href="menu-restaurante-qr.html">Menús de Restaurantes y Bares</a></li>
+          <li><a href="resenas-google-qr.html">Placas de Reseñas Google 5★</a></li>
+          <li><a href="wifi-qr-huespedes.html">Placas Magnéticas WiFi de Huéspedes</a></li>
+          <li><a href="index.html#gallerySection">Galería de Inspiración 3D</a></li>
+          <li><a href="guia-impresion-3d.html">Guía de Ajustes de Laminador</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Recursos y Legal</h4>
+        <ul class="footer-links-list">
+          <li><a href="guia-impresion-3d.html">Guía de Impresión y Laminación</a></li>
+          <li><a href="sobre-nosotros.html">Sobre Nosotros (E-E-A-T)</a></li>
+          <li><a href="contacto.html">Contacto y Soporte Técnico</a></li>
+          <li><a href="privacidad.html">Política de Privacidad</a></li>
+          <li><a href="terminos.html">Términos y Condiciones de Uso</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container" style="border-top: 1px solid var(--glass-border); padding-top: 24px; margin-top: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--text-muted);">
+      <div>© 2026 QR3D Studio — 100% Client-Side. Creado con tecnología WebGL y estándares ISO/IEC 18004.</div>
+      <div>Desarrollado de forma independiente en Colombia por Diego Edison Rojas Silva.</div>
+    </div>
+  </footer>
+
+</body>
+</html>

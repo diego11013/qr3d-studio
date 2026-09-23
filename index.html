@@ -77,9 +77,10 @@
 <body>
 
   <!-- Header -->
+    <!-- Header (Navbar Multi-Página) -->
   <header>
     <div class="container nav-container">
-      <div class="logo">
+      <a href="index.html" class="logo">
         <div class="logo-icon-box">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="12 2 2 7 12 12 22 7 12 2"/>
@@ -87,15 +88,42 @@
             <polyline points="2 12 12 17 22 12"/>
           </svg>
         </div>
-        <span data-i18n="app.title">QR3D Studio</span>
-        <span class="badge-tag" data-i18n="app.badge">3MF Multicolor</span>
-      </div>
+        <span>QR3D Studio</span>
+        <span class="badge-tag">3MF Multicolor</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Generador 3D</a>
+        <a href="guia-impresion-3d.html" class="nav-link ">Guía de Impresión</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link ">Casos de Uso ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="menu-restaurante-qr.html">🍽️ Menús de Restaurante</a>
+            <a href="resenas-google-qr.html">⭐ Reseñas de Google 5★</a>
+            <a href="wifi-qr-huespedes.html">📶 WiFi para Huéspedes</a>
+          </div>
+        </div>
+        <a href="sobre-nosotros.html" class="nav-link ">Sobre Nosotros</a>
+        <a href="contacto.html" class="nav-link ">Contacto</a>
+      </nav>
 
       <div class="nav-actions">
-        <!-- Language Switcher Button -->
-        <button type="button" class="lang-btn" id="langSwitchBtn">
-          🇺🇸 English
-        </button>
+        <a href="index.html#studioConfigurator" class="hero-cta-btn" style="padding: 8px 18px; font-size: 0.86rem;">
+          ⚡ Crear QR 3D
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-Navigation -->
+    <div class="nav-mobile-bar">
+      <div class="container nav-mobile-scroll">
+        <a href="index.html" class="nav-mobile-link active">Generador</a>
+        <a href="guia-impresion-3d.html" class="nav-mobile-link ">Guía 3D</a>
+        <a href="menu-restaurante-qr.html" class="nav-mobile-link ">Restaurantes</a>
+        <a href="resenas-google-qr.html" class="nav-mobile-link ">Reseñas 5★</a>
+        <a href="wifi-qr-huespedes.html" class="nav-mobile-link ">WiFi Airbnb</a>
+        <a href="sobre-nosotros.html" class="nav-mobile-link ">Nosotros</a>
+        <a href="contacto.html" class="nav-mobile-link ">Contacto</a>
       </div>
     </div>
   </header>
@@ -1086,19 +1114,65 @@
   </section>
 
   <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="index.html" data-i18n="app.title">QR3D Studio</a>
-        <a href="privacidad.html" data-i18n="legal.privacy">Política de Privacidad</a>
-        <a href="#" id="openTermsBtn" data-i18n="legal.terms">Términos de Uso</a>
-        <a href="#" id="openContactBtn" data-i18n="legal.contact">Contacto y Feedback</a>
-        <a href="https://qr3dstudio.online/ads.txt">ads.txt</a>
-        <a href="https://buymeacoffee.com" target="_blank" rel="noopener" class="footer-coffee-btn" data-i18n="legal.coffee">
+    <!-- Footer Estructurado Multi-Columna -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="logo" style="margin-bottom: 12px;">
+          <div class="logo-icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <span>QR3D Studio</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+          Plataforma libre y de código abierto para generar códigos QR táctiles en 3D (.3MF multicolor y .STL). Diseñado para makers, hostelería y comercios físicos.
+        </p>
+        <a href="https://ko-fi.com" target="_blank" rel="noopener noreferrer" class="footer-coffee-btn">
           ☕ Invítame a un café
         </a>
       </div>
-      <p data-i18n="footer.copy">© 2026 QR3D Studio — Generador de Códigos QR para Impresión 3D. 100% Client-Side.</p>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Herramienta 3D</h4>
+        <ul class="footer-links-list">
+          <li><a href="index.html#studioConfigurator">Configurador 3D</a></li>
+          <li><a href="index.html#section2D">Descarga 2D (PNG / SVG)</a></li>
+          <li><a href="guia-impresion-3d.html#impresoras-ams">Exportación .3MF Multicolor</a></li>
+          <li><a href="guia-impresion-3d.html#exportacion-stl">Exportación .STL Universal</a></li>
+          <li><a href="guia-impresion-3d.html#contraste-optico">Detector de Contraste Óptico</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Casos de Uso</h4>
+        <ul class="footer-links-list">
+          <li><a href="menu-restaurante-qr.html">Menús de Restaurantes y Bares</a></li>
+          <li><a href="resenas-google-qr.html">Placas de Reseñas Google 5★</a></li>
+          <li><a href="wifi-qr-huespedes.html">Placas Magnéticas WiFi de Huéspedes</a></li>
+          <li><a href="index.html#gallerySection">Galería de Inspiración 3D</a></li>
+          <li><a href="guia-impresion-3d.html">Guía de Ajustes de Laminador</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Recursos y Legal</h4>
+        <ul class="footer-links-list">
+          <li><a href="guia-impresion-3d.html">Guía de Impresión y Laminación</a></li>
+          <li><a href="sobre-nosotros.html">Sobre Nosotros (E-E-A-T)</a></li>
+          <li><a href="contacto.html">Contacto y Soporte Técnico</a></li>
+          <li><a href="privacidad.html">Política de Privacidad</a></li>
+          <li><a href="terminos.html">Términos y Condiciones de Uso</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container" style="border-top: 1px solid var(--glass-border); padding-top: 24px; margin-top: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--text-muted);">
+      <div>© 2026 QR3D Studio — 100% Client-Side. Creado con tecnología WebGL y estándares ISO/IEC 18004.</div>
+      <div>Desarrollado de forma independiente en Colombia por Diego Edison Rojas Silva.</div>
     </div>
   </footer>
 
