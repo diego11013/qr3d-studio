@@ -10,15 +10,15 @@
 
   // Application State
   const state = {
-    text: 'https://ejemplo.com/menu',
+    text: 'WIFI:S:QR3DSTUDIO;T:WPA;P:qr3dstudio2026;;',
     objectFormat: 'stand', // 'stand', 'keychain', 'plaque', 'magnetic', 'countersunk'
     magnetSize: '6x2', // '6x2', '10x2'
     baseColor: '#FFFFFF',
     reliefColor: '#111827',
     moduleShape: 'square', // 'square', 'rounded', 'dots'
-    centerEmoji: '🍽️',
-    topText: '',
-    bottomText: 'MENU DIGITAL',
+    centerEmoji: '📶',
+    topText: 'CONECTATE AL WIFI',
+    bottomText: 'RED: QR3DSTUDIO',
     textScale: 1.0, // 0.5 to 1.5
     baseThickness: 2.4,
     reliefHeight: 1.4,
@@ -27,6 +27,19 @@
 
   let viewer = null;
   let qrMatrixObj = null;
+  let userEditedTexts = false;
+
+  function applyDefaultExampleTexts(lang, rerender) {
+    if (userEditedTexts) return;
+    const isEn = lang === 'en';
+    state.topText = isEn ? 'SCAN FOR WIFI' : 'CONECTATE AL WIFI';
+    state.bottomText = isEn ? 'NETWORK: QR3DSTUDIO' : 'RED: QR3DSTUDIO';
+    if (el.topTextInput) el.topTextInput.value = state.topText;
+    if (el.bottomTextInput) el.bottomTextInput.value = state.bottomText;
+    if (rerender) {
+      update3D();
+    }
+  }
 
   // DOM Elements
   const el = {
@@ -105,9 +118,11 @@
   };
 
   function init() {
-    // 1. Initialize i18n
+    // 1. Initialize i18n and default example QR texts
     if (window.i18n) {
-      window.i18n.setLanguage(window.i18n.getLanguage());
+      const lang = window.i18n.getLanguage();
+      window.i18n.setLanguage(lang);
+      applyDefaultExampleTexts(lang, false);
     }
 
     // 2. Initialize 3D Viewer
@@ -125,13 +140,12 @@
   }
 
   function bindEvents() {
-    // Language Switcher
-    if (el.langSwitchBtn && window.i18n) {
-      el.langSwitchBtn.addEventListener('click', () => {
-        window.i18n.toggleLanguage();
-        updateContrastUI();
-      });
-    }
+    // Language Change Sync (button click owned globally by js/i18n.js)
+    window.addEventListener('qr3d:langchange', e => {
+      const lang = (e && e.detail && e.detail.lang) ? e.detail.lang : 'es';
+      applyDefaultExampleTexts(lang, true);
+      updateContrastUI();
+    });
 
     // 1-Click Quick Presets
     el.presetBtns.forEach(btn => {
@@ -139,6 +153,7 @@
         el.presetBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
 
+        userEditedTexts = true;
         const preset = btn.dataset.preset;
         if (preset === 'menu') {
           state.text = 'https://ejemplo.com/menu';
@@ -240,8 +255,9 @@
           : `WIFI:S:${ssid};T:${type};P:${pass};;`;
         el.qrInput.value = wifiString;
         state.text = wifiString;
-        state.topText = 'CONÉCTATE AL WIFI';
-        state.bottomText = 'RED: ' + ssidRaw.toUpperCase();
+        userEditedTexts = true;
+        state.topText = window.i18n ? window.i18n.t('wifi.auto_top') : 'CONECTATE AL WIFI';
+        state.bottomText = (window.i18n ? window.i18n.t('wifi.auto_bottom_prefix') : 'RED: ') + ssidRaw.toUpperCase();
         if (el.topTextInput) el.topTextInput.value = state.topText;
         el.bottomTextInput.value = state.bottomText;
         state.centerEmoji = '📶';
@@ -351,12 +367,14 @@
     // Top & Bottom Text Inputs
     if (el.topTextInput) {
       el.topTextInput.addEventListener('input', e => {
+        userEditedTexts = true;
         state.topText = e.target.value;
         update3D();
       });
     }
     if (el.bottomTextInput) {
       el.bottomTextInput.addEventListener('input', e => {
+        userEditedTexts = true;
         state.bottomText = e.target.value;
         update3D();
       });
@@ -376,7 +394,7 @@
     if (el.reset3dBtn) {
       el.reset3dBtn.addEventListener('click', () => {
         viewer.resetView();
-        if (el.zoomSlider) el.zoomSlider.value = viewer.distance;
+        if (el.btnAutoRotate) el.btnAutoRotate.classList.remove('active');
       });
     }
 
@@ -432,6 +450,7 @@
     // Inspiration Gallery Cards (1-Click Auto Load)
     document.querySelectorAll('.gallery-card').forEach(card => {
       card.addEventListener('click', () => {
+        userEditedTexts = true;
         const design = card.dataset.design;
         if (design === 'menu-steel') {
           state.text = 'https://tu-restaurante.com/menu';

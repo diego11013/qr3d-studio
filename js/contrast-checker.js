@@ -56,7 +56,7 @@
       if (result.isOptimal) {
         badgeEl.innerHTML = `<span class="contrast-icon">✓</span> <span data-i18n="contrast.optimal">${window.i18n ? window.i18n.t('contrast.optimal') : 'Contraste óptimo para escaneo con smartphone'}</span> <span class="contrast-ratio">(${result.ratio}:1)</span>`;
       } else if (result.isReadable) {
-        badgeEl.innerHTML = `<span class="contrast-icon">ℹ️</span> <span>Contraste aceptable (${result.ratio}:1)</span>`;
+        badgeEl.innerHTML = `<span class="contrast-icon">ℹ️</span> <span data-i18n="contrast.acceptable">${window.i18n ? window.i18n.t('contrast.acceptable') : 'Contraste aceptable para escaneo'}</span> <span class="contrast-ratio">(${result.ratio}:1)</span>`;
       } else {
         badgeEl.innerHTML = `<span class="contrast-icon">⚠️</span> <span data-i18n="contrast.warning">${window.i18n ? window.i18n.t('contrast.warning') : 'Bajo contraste: La combinación elegida podría dificultar el escaneo óptico.'}</span> <span class="contrast-ratio">(${result.ratio}:1)</span>`;
       }

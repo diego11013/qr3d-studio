@@ -18,6 +18,44 @@
       "app.trust": "100% en tu navegador (Sin servidores)",
       "lang.switch": "English",
 
+      // Navigation (Top Bar & Mobile Bar)
+      "nav.generator": "Generador 3D",
+      "nav.guides": "Guías 3D ▾",
+      "nav.guides_all": "<strong>Todas las Guías 3D (/guias)</strong>",
+      "nav.guide_1": "Cambio de filamento por capa (M600)",
+      "nav.guide_2": "Contraste de colores y opacidad",
+      "nav.guide_3": "Wi-Fi 3D para negocios",
+      "nav.guide_4": "Solución de problemas de escaneo",
+      "nav.guide_5": "Tamaños según boquilla",
+      "nav.guide_6": "Acabado mate y planchado",
+      "nav.guide_manual": "Manual General de Laminación",
+      "nav.cases": "Casos de Uso ▾",
+      "nav.case_menu": "Menús de Restaurante",
+      "nav.case_reviews": "Reseñas de Google 5★",
+      "nav.case_wifi": "WiFi para Huéspedes",
+      "nav.about": "Sobre Nosotros",
+      "nav.contact": "Contacto",
+      "nav.legal": "Legal ▾",
+      "nav.privacy": "Política de Privacidad",
+      "nav.terms": "Términos de Uso",
+      "nav.cta": "⚡ Crear QR 3D",
+      "nav.m_generator": "Generador",
+      "nav.m_guides": "Guías 3D",
+      "nav.m_restaurants": "Restaurantes",
+      "nav.m_reviews": "Reseñas 5★",
+      "nav.m_wifi": "WiFi",
+      "nav.m_about": "Sobre Nosotros",
+      "nav.m_contact": "Contacto",
+      "nav.m_privacy": "Privacidad",
+      "nav.m_terms": "Términos",
+
+      // Default Example QR & WiFi Auto Texts
+      "default.top_text": "CONECTATE AL WIFI",
+      "default.bottom_text": "RED: QR3DSTUDIO",
+      "wifi.auto_top": "CONECTATE AL WIFI",
+      "wifi.auto_bottom_prefix": "RED: ",
+      "contrast.acceptable": "Contraste aceptable para escaneo",
+
       // Hero
       "hero.title": "Generador de Códigos QR para Impresión 3D",
       "hero.desc": "Diseña soportes de sobremesa, llaveros, placas magnéticas y de pared con relieve táctil. Exportación nativa en <strong>.3MF multicolor con dos cuerpos</strong> para Bambu Lab AMS y Prusa MMU, o en <strong>.STL universal</strong>.",
@@ -273,6 +311,44 @@
       "app.trust": "100% in your browser (No servers)",
       "lang.switch": "Español",
 
+      // Navigation (Top Bar & Mobile Bar)
+      "nav.generator": "3D Generator",
+      "nav.guides": "3D Guides ▾",
+      "nav.guides_all": "<strong>All 3D Guides (/guias)</strong>",
+      "nav.guide_1": "Filament change by layer (M600)",
+      "nav.guide_2": "Color contrast & opacity",
+      "nav.guide_3": "3D Wi-Fi for businesses",
+      "nav.guide_4": "Scanning troubleshooting",
+      "nav.guide_5": "Sizes by nozzle diameter",
+      "nav.guide_6": "Matte finish & ironing",
+      "nav.guide_manual": "General Slicing Manual",
+      "nav.cases": "Use Cases ▾",
+      "nav.case_menu": "Restaurant Menus",
+      "nav.case_reviews": "Google 5★ Reviews",
+      "nav.case_wifi": "Guest WiFi",
+      "nav.about": "About Us",
+      "nav.contact": "Contact",
+      "nav.legal": "Legal ▾",
+      "nav.privacy": "Privacy Policy",
+      "nav.terms": "Terms of Use",
+      "nav.cta": "⚡ Create 3D QR",
+      "nav.m_generator": "Generator",
+      "nav.m_guides": "3D Guides",
+      "nav.m_restaurants": "Restaurants",
+      "nav.m_reviews": "5★ Reviews",
+      "nav.m_wifi": "WiFi",
+      "nav.m_about": "About Us",
+      "nav.m_contact": "Contact",
+      "nav.m_privacy": "Privacy",
+      "nav.m_terms": "Terms",
+
+      // Default Example QR & WiFi Auto Texts
+      "default.top_text": "SCAN FOR WIFI",
+      "default.bottom_text": "NETWORK: QR3DSTUDIO",
+      "wifi.auto_top": "SCAN FOR WIFI",
+      "wifi.auto_bottom_prefix": "NETWORK: ",
+      "contrast.acceptable": "Acceptable contrast for scanning",
+
       // Hero
       "hero.title": "3D Printable QR Code Generator",
       "hero.desc": "Design tabletop stands, keychains, magnetic fridge plates, and wall plaques with tactile relief. Native export in <strong>dual-body multi-color .3MF</strong> for Bambu Lab AMS and Prusa MMU, or universal <strong>.STL</strong>.",
@@ -521,7 +597,11 @@
   let currentLang = 'es';
   try {
     const savedLang = localStorage.getItem('qr3d_lang');
-    currentLang = savedLang === 'en' ? 'en' : 'es';
+    if (savedLang === 'en' || savedLang === 'es') {
+      currentLang = savedLang;
+    } else {
+      currentLang = 'es';
+    }
   } catch (e) {
     currentLang = 'es';
   }
@@ -529,6 +609,24 @@
   function t(key) {
     const langDict = translations[currentLang] || translations.es;
     return langDict[key] || translations.es[key] || key;
+  }
+
+  function updateSwitchButton() {
+    const switchBtn = document.getElementById('langSwitchBtn');
+    if (!switchBtn) return;
+    switchBtn.setAttribute('data-active-lang', currentLang);
+    switchBtn.setAttribute(
+      'aria-label',
+      currentLang === 'es' ? 'Cambiar idioma a inglés (EN)' : 'Switch language to Spanish (ES)'
+    );
+    const opts = switchBtn.querySelectorAll('[data-lang-opt]');
+    if (opts.length > 0) {
+      opts.forEach(opt => {
+        opt.classList.toggle('active', opt.getAttribute('data-lang-opt') === currentLang);
+      });
+    } else {
+      switchBtn.textContent = currentLang === 'es' ? 'ES | EN' : 'EN | ES';
+    }
   }
 
   function setLanguage(lang) {
@@ -540,17 +638,8 @@
     if (typeof document !== 'undefined') {
       document.documentElement.lang = currentLang;
 
-      // Update Page Title and Meta Description for SEO
-      const pageTitle = t('meta.page_title');
-      if (pageTitle) document.title = pageTitle;
-
-      const metaDesc = document.querySelector ? document.querySelector('meta[name="description"]') : null;
-      if (metaDesc) {
-        const pageDesc = t('meta.page_desc');
-        if (pageDesc) metaDesc.setAttribute('content', pageDesc);
-      }
-
-      // Update all elements with data-i18n
+      // Preserve page-specific SEO <title>, <meta name="description">, AdSense & GTM tags intact.
+      // Only translate visible elements marked with data-i18n / data-i18n-placeholder.
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         const val = t(key);
@@ -563,23 +652,34 @@
         }
       });
 
-      // Update placeholders
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
         const val = t(key);
         if (val) el.setAttribute('placeholder', val);
       });
 
-      // Update language switch button text
-      const switchBtn = document.getElementById('langSwitchBtn');
-      if (switchBtn) {
-        switchBtn.textContent = currentLang === 'es' ? '🇺🇸 English' : '🇪🇸 Español';
-      }
+      updateSwitchButton();
+    }
+
+    if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+      try {
+        window.dispatchEvent(new CustomEvent('qr3d:langchange', { detail: { lang: currentLang } }));
+      } catch (e) {}
     }
   }
 
   function toggleLanguage() {
     setLanguage(currentLang === 'es' ? 'en' : 'es');
+  }
+
+  function bindLanguageSwitch() {
+    if (typeof document === 'undefined') return;
+    const switchBtn = document.getElementById('langSwitchBtn');
+    if (switchBtn && !switchBtn.dataset.i18nBound) {
+      switchBtn.dataset.i18nBound = '1';
+      switchBtn.addEventListener('click', toggleLanguage);
+    }
+    setLanguage(currentLang);
   }
 
   window.i18n = {
@@ -588,4 +688,12 @@
     toggleLanguage: toggleLanguage,
     getLanguage: () => currentLang
   };
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindLanguageSwitch);
+    } else {
+      bindLanguageSwitch();
+    }
+  }
 })(window);

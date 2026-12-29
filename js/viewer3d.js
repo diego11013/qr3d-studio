@@ -199,16 +199,20 @@
     };
   }
 
+  const DEFAULT_ROT_X = 0.31; // ~17.8 deg tilt to show 3D relief immediately
+  const DEFAULT_ROT_Y = -0.30; // ~-17.2 deg 3/4 horizontal angle
+
   class QR3DViewer {
     constructor(canvasId) {
       this.canvas = document.getElementById(canvasId);
       this.gl = this.canvas.getContext('webgl', { antialias: true, alpha: true, preserveDrawingBuffer: true }) ||
                 this.canvas.getContext('experimental-webgl', { antialias: true, alpha: true, preserveDrawingBuffer: true });
       
-      this.rotX = 0.18;
-      this.rotY = -0.15;
+      this.rotX = DEFAULT_ROT_X;
+      this.rotY = DEFAULT_ROT_Y;
       this.distance = 220;
       this.defaultDistance = 220;
+      this.resetAnimId = null;
       this.isDragging = false;
       this.lastPointerX = 0;
       this.lastPointerY = 0;
@@ -275,6 +279,7 @@
 
       // 1. Unified Touch Event Handlers with explicit preventDefault for mobile/iPhone
       c.addEventListener('touchstart', e => {
+        this.cancelResetAnimation();
         e.preventDefault();
         if (e.touches.length === 1) {
           this.isDragging = true;
@@ -331,6 +336,7 @@
       // 2. Mouse / Pointer Events API for Desktop & Trackpads
       c.addEventListener('pointerdown', e => {
         if (e.pointerType === 'touch') return; // Handled by touch events
+        this.cancelResetAnimation();
         c.setPointerCapture(e.pointerId);
         this.isDragging = true;
         this.lastPointerX = e.clientX;
@@ -361,6 +367,7 @@
 
       // 3. Trackpad Two-Finger & Wheel Gestures
       c.addEventListener('wheel', e => {
+        this.cancelResetAnimation();
         e.preventDefault();
 
         if (e.ctrlKey) {
@@ -392,8 +399,15 @@
       this.requestRender();
     }
 
-    autoFrameCamera() {
-      if (!this.bounds) return;
+    cancelResetAnimation() {
+      if (this.resetAnimId) {
+        cancelAnimationFrame(this.resetAnimId);
+        this.resetAnimId = null;
+      }
+    }
+
+    computeDefaultDistance() {
+      if (!this.bounds) return 220;
       const b = this.bounds;
       const aspect = (this.canvas.clientWidth || 400) / (this.canvas.clientHeight || 400);
 
@@ -405,11 +419,17 @@
       const distZ = (b.sizeZ / 2) / Math.tan(fovY / 2);
 
       const calculatedDist = Math.max(distX, distY, distZ) * 1.55;
-      this.defaultDistance = Math.max(160, Math.min(500, calculatedDist));
+      return Math.max(160, Math.min(500, calculatedDist));
+    }
+
+    autoFrameCamera() {
+      if (!this.bounds) return;
+      this.defaultDistance = this.computeDefaultDistance();
       this.setDistance(this.defaultDistance);
     }
 
     rotateBy(deltaX, deltaY) {
+      this.cancelResetAnimation();
       this.rotY += deltaX;
       this.rotX += deltaY;
       this.rotX = Math.max(-Math.PI * 0.45, Math.min(Math.PI * 0.45, this.rotX));
@@ -417,17 +437,58 @@
     }
 
     zoomBy(deltaDist) {
+      this.cancelResetAnimation();
       this.setDistance(this.distance + deltaDist);
     }
 
     resetView() {
-      this.rotX = 0.18;
-      this.rotY = -0.15;
-      this.autoFrameCamera();
-      this.requestRender();
+      this.cancelResetAnimation();
+      this.autoRotate = false;
+
+      const startRotX = this.rotX;
+      const startRotY = this.rotY;
+      const startDist = this.distance;
+      const targetRotX = DEFAULT_ROT_X;
+      const targetRotY = DEFAULT_ROT_Y;
+      const targetDist = this.bounds ? this.computeDefaultDistance() : this.defaultDistance;
+      this.defaultDistance = targetDist;
+
+      const duration = 380;
+      const startTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+
+      const step = (now) => {
+        const currentTime = now || ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now());
+        const t = Math.min(1, Math.max(0, (currentTime - startTime) / duration));
+        const ease = 1 - Math.pow(1 - t, 3); // Cubic ease-out
+
+        this.rotX = startRotX + (targetRotX - startRotX) * ease;
+        this.rotY = startRotY + (targetRotY - startRotY) * ease;
+        this.distance = startDist + (targetDist - startDist) * ease;
+
+        if (this.onZoomChange) {
+          this.onZoomChange(this.distance);
+        }
+        this.render();
+
+        if (t < 1) {
+          this.resetAnimId = requestAnimationFrame(step);
+        } else {
+          this.rotX = targetRotX;
+          this.rotY = targetRotY;
+          this.distance = targetDist;
+          this.resetAnimId = null;
+          if (this.onZoomChange) {
+            this.onZoomChange(this.distance);
+          }
+          this.render();
+        }
+      };
+
+      this.resetAnimId = requestAnimationFrame(step);
     }
 
     toggleAutoRotate() {
+      this.cancelResetAnimation();
       this.autoRotate = !this.autoRotate;
       if (this.autoRotate) {
         this.startAutoRotateLoop();

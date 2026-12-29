@@ -81,41 +81,45 @@
       </a>
 
       <nav class="nav-links" aria-label="Navegación principal">
-        <a href="index.html" class="nav-link">Generador 3D</a>
+        <a href="index.html" class="nav-link" data-i18n="nav.generator">Generador 3D</a>
         <div class="nav-dropdown">
-          <a href="guias/index.html" class="nav-link">Guías 3D ▾</a>
+          <a href="guias/index.html" class="nav-link" data-i18n="nav.guides">Guías 3D ▾</a>
           <div class="nav-dropdown-menu">
-            <a href="guias/index.html"><strong>Todas las Guías 3D (/guias)</strong></a>
-            <a href="guias/cambio-filamento-por-capa.html">Cambio de filamento por capa (M600)</a>
-            <a href="guias/contraste-colores-qr-3d.html">Contraste de colores y opacidad</a>
-            <a href="guias/wifi-3d-para-negocios.html">Wi-Fi 3D para negocios</a>
-            <a href="guias/solucion-problemas-escaneo-qr-3d.html">Solución de problemas de escaneo</a>
-            <a href="guias/tamanos-qr-segun-boquilla.html">Tamaños según boquilla</a>
-            <a href="guias/acabado-mate-qr-3d.html">Acabado mate y planchado</a>
-            <a href="guia-impresion-3d.html">Manual General de Laminación</a>
+            <a href="guias/index.html" data-i18n="nav.guides_all"><strong>Todas las Guías 3D (/guias)</strong></a>
+            <a href="guias/cambio-filamento-por-capa.html" data-i18n="nav.guide_1">Cambio de filamento por capa (M600)</a>
+            <a href="guias/contraste-colores-qr-3d.html" data-i18n="nav.guide_2">Contraste de colores y opacidad</a>
+            <a href="guias/wifi-3d-para-negocios.html" data-i18n="nav.guide_3">Wi-Fi 3D para negocios</a>
+            <a href="guias/solucion-problemas-escaneo-qr-3d.html" data-i18n="nav.guide_4">Solución de problemas de escaneo</a>
+            <a href="guias/tamanos-qr-segun-boquilla.html" data-i18n="nav.guide_5">Tamaños según boquilla</a>
+            <a href="guias/acabado-mate-qr-3d.html" data-i18n="nav.guide_6">Acabado mate y planchado</a>
+            <a href="guia-impresion-3d.html" data-i18n="nav.guide_manual">Manual General de Laminación</a>
           </div>
         </div>
         <div class="nav-dropdown">
-          <a href="menu-restaurante-qr.html" class="nav-link">Casos de Uso ▾</a>
+          <a href="menu-restaurante-qr.html" class="nav-link" data-i18n="nav.cases">Casos de Uso ▾</a>
           <div class="nav-dropdown-menu">
-            <a href="menu-restaurante-qr.html">Menús de Restaurante</a>
-            <a href="resenas-google-qr.html">Reseñas de Google 5★</a>
-            <a href="wifi-qr-huespedes.html">WiFi para Huéspedes</a>
+            <a href="menu-restaurante-qr.html" data-i18n="nav.case_menu">Menús de Restaurante</a>
+            <a href="resenas-google-qr.html" data-i18n="nav.case_reviews">Reseñas de Google 5★</a>
+            <a href="wifi-qr-huespedes.html" data-i18n="nav.case_wifi">WiFi para Huéspedes</a>
           </div>
         </div>
-        <a href="sobre-nosotros.html" class="nav-link">Sobre Nosotros</a>
-        <a href="contacto.html" class="nav-link">Contacto</a>
+        <a href="sobre-nosotros.html" class="nav-link" data-i18n="nav.about">Sobre Nosotros</a>
+        <a href="contacto.html" class="nav-link" data-i18n="nav.contact">Contacto</a>
         <div class="nav-dropdown">
-          <a href="privacidad.html" class="nav-link active">Legal ▾</a>
+          <a href="privacidad.html" class="nav-link active" data-i18n="nav.legal">Legal ▾</a>
           <div class="nav-dropdown-menu nav-dropdown-menu-right">
-            <a href="privacidad.html">Política de Privacidad</a>
-            <a href="terminos.html">Términos de Uso</a>
+            <a href="privacidad.html" data-i18n="nav.privacy">Política de Privacidad</a>
+            <a href="terminos.html" data-i18n="nav.terms">Términos de Uso</a>
           </div>
         </div>
       </nav>
 
       <div class="nav-actions">
-        <a href="index.html#studioConfigurator" class="hero-cta-btn" style="padding: 8px 18px; font-size: 0.86rem;">
+        
+        <button type="button" id="langSwitchBtn" class="lang-switch-btn" data-active-lang="es" aria-label="Cambiar idioma a inglés (EN)">
+          <span class="lang-opt active" data-lang-opt="es">ES</span><span class="lang-sep" aria-hidden="true">|</span><span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+<a href="index.html#studioConfigurator" class="hero-cta-btn" style="padding: 8px 18px; font-size: 0.86rem;" data-i18n="nav.cta">
           ⚡ Crear QR 3D
         </a>
       </div>
@@ -124,15 +128,15 @@
     <!-- Mobile Sub-Navigation -->
     <div class="nav-mobile-bar">
       <div class="container nav-mobile-scroll" aria-label="Navegación móvil">
-        <a href="index.html" class="nav-mobile-link">Generador</a>
-        <a href="guias/index.html" class="nav-mobile-link">Guías 3D</a>
-        <a href="menu-restaurante-qr.html" class="nav-mobile-link">Restaurantes</a>
-        <a href="resenas-google-qr.html" class="nav-mobile-link">Reseñas 5★</a>
-        <a href="wifi-qr-huespedes.html" class="nav-mobile-link">WiFi</a>
-        <a href="sobre-nosotros.html" class="nav-mobile-link">Sobre Nosotros</a>
-        <a href="contacto.html" class="nav-mobile-link">Contacto</a>
-        <a href="privacidad.html" class="nav-mobile-link active">Privacidad</a>
-        <a href="terminos.html" class="nav-mobile-link">Términos</a>
+        <a href="index.html" class="nav-mobile-link" data-i18n="nav.m_generator">Generador</a>
+        <a href="guias/index.html" class="nav-mobile-link" data-i18n="nav.m_guides">Guías 3D</a>
+        <a href="menu-restaurante-qr.html" class="nav-mobile-link" data-i18n="nav.m_restaurants">Restaurantes</a>
+        <a href="resenas-google-qr.html" class="nav-mobile-link" data-i18n="nav.m_reviews">Reseñas 5★</a>
+        <a href="wifi-qr-huespedes.html" class="nav-mobile-link" data-i18n="nav.m_wifi">WiFi</a>
+        <a href="sobre-nosotros.html" class="nav-mobile-link" data-i18n="nav.m_about">Sobre Nosotros</a>
+        <a href="contacto.html" class="nav-mobile-link" data-i18n="nav.m_contact">Contacto</a>
+        <a href="privacidad.html" class="nav-mobile-link active" data-i18n="nav.m_privacy">Privacidad</a>
+        <a href="terminos.html" class="nav-mobile-link" data-i18n="nav.m_terms">Términos</a>
       </div>
     </div>
   </header>
@@ -298,5 +302,6 @@
       <div>Desarrollado de forma independiente en Colombia por Diego Edison Rojas Silva.</div>
     </div>
   </footer>
+  <script defer src="js/i18n.js"></script>
 </body>
 </html>

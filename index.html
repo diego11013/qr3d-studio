@@ -164,41 +164,45 @@
       </a>
 
       <nav class="nav-links" aria-label="Navegación principal">
-        <a href="index.html" class="nav-link active">Generador 3D</a>
+        <a href="index.html" class="nav-link active" data-i18n="nav.generator">Generador 3D</a>
         <div class="nav-dropdown">
-          <a href="guias/index.html" class="nav-link">Guías 3D ▾</a>
+          <a href="guias/index.html" class="nav-link" data-i18n="nav.guides">Guías 3D ▾</a>
           <div class="nav-dropdown-menu">
-            <a href="guias/index.html"><strong>Todas las Guías 3D (/guias)</strong></a>
-            <a href="guias/cambio-filamento-por-capa.html">Cambio de filamento por capa (M600)</a>
-            <a href="guias/contraste-colores-qr-3d.html">Contraste de colores y opacidad</a>
-            <a href="guias/wifi-3d-para-negocios.html">Wi-Fi 3D para negocios</a>
-            <a href="guias/solucion-problemas-escaneo-qr-3d.html">Solución de problemas de escaneo</a>
-            <a href="guias/tamanos-qr-segun-boquilla.html">Tamaños según boquilla</a>
-            <a href="guias/acabado-mate-qr-3d.html">Acabado mate y planchado</a>
-            <a href="guia-impresion-3d.html">Manual General de Laminación</a>
+            <a href="guias/index.html" data-i18n="nav.guides_all"><strong>Todas las Guías 3D (/guias)</strong></a>
+            <a href="guias/cambio-filamento-por-capa.html" data-i18n="nav.guide_1">Cambio de filamento por capa (M600)</a>
+            <a href="guias/contraste-colores-qr-3d.html" data-i18n="nav.guide_2">Contraste de colores y opacidad</a>
+            <a href="guias/wifi-3d-para-negocios.html" data-i18n="nav.guide_3">Wi-Fi 3D para negocios</a>
+            <a href="guias/solucion-problemas-escaneo-qr-3d.html" data-i18n="nav.guide_4">Solución de problemas de escaneo</a>
+            <a href="guias/tamanos-qr-segun-boquilla.html" data-i18n="nav.guide_5">Tamaños según boquilla</a>
+            <a href="guias/acabado-mate-qr-3d.html" data-i18n="nav.guide_6">Acabado mate y planchado</a>
+            <a href="guia-impresion-3d.html" data-i18n="nav.guide_manual">Manual General de Laminación</a>
           </div>
         </div>
         <div class="nav-dropdown">
-          <a href="menu-restaurante-qr.html" class="nav-link">Casos de Uso ▾</a>
+          <a href="menu-restaurante-qr.html" class="nav-link" data-i18n="nav.cases">Casos de Uso ▾</a>
           <div class="nav-dropdown-menu">
-            <a href="menu-restaurante-qr.html">Menús de Restaurante</a>
-            <a href="resenas-google-qr.html">Reseñas de Google 5★</a>
-            <a href="wifi-qr-huespedes.html">WiFi para Huéspedes</a>
+            <a href="menu-restaurante-qr.html" data-i18n="nav.case_menu">Menús de Restaurante</a>
+            <a href="resenas-google-qr.html" data-i18n="nav.case_reviews">Reseñas de Google 5★</a>
+            <a href="wifi-qr-huespedes.html" data-i18n="nav.case_wifi">WiFi para Huéspedes</a>
           </div>
         </div>
-        <a href="sobre-nosotros.html" class="nav-link">Sobre Nosotros</a>
-        <a href="contacto.html" class="nav-link">Contacto</a>
+        <a href="sobre-nosotros.html" class="nav-link" data-i18n="nav.about">Sobre Nosotros</a>
+        <a href="contacto.html" class="nav-link" data-i18n="nav.contact">Contacto</a>
         <div class="nav-dropdown">
-          <a href="privacidad.html" class="nav-link">Legal ▾</a>
+          <a href="privacidad.html" class="nav-link" data-i18n="nav.legal">Legal ▾</a>
           <div class="nav-dropdown-menu nav-dropdown-menu-right">
-            <a href="privacidad.html">Política de Privacidad</a>
-            <a href="terminos.html">Términos de Uso</a>
+            <a href="privacidad.html" data-i18n="nav.privacy">Política de Privacidad</a>
+            <a href="terminos.html" data-i18n="nav.terms">Términos de Uso</a>
           </div>
         </div>
       </nav>
 
       <div class="nav-actions">
-        <a href="index.html#studioConfigurator" class="hero-cta-btn" style="padding: 8px 18px; font-size: 0.86rem;">
+        
+        <button type="button" id="langSwitchBtn" class="lang-switch-btn" data-active-lang="es" aria-label="Cambiar idioma a inglés (EN)">
+          <span class="lang-opt active" data-lang-opt="es">ES</span><span class="lang-sep" aria-hidden="true">|</span><span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+<a href="index.html#studioConfigurator" class="hero-cta-btn" style="padding: 8px 18px; font-size: 0.86rem;" data-i18n="nav.cta">
           ⚡ Crear QR 3D
         </a>
       </div>
@@ -207,15 +211,15 @@
     <!-- Mobile Sub-Navigation -->
     <div class="nav-mobile-bar">
       <div class="container nav-mobile-scroll" aria-label="Navegación móvil">
-        <a href="index.html" class="nav-mobile-link active">Generador</a>
-        <a href="guias/index.html" class="nav-mobile-link">Guías 3D</a>
-        <a href="menu-restaurante-qr.html" class="nav-mobile-link">Restaurantes</a>
-        <a href="resenas-google-qr.html" class="nav-mobile-link">Reseñas 5★</a>
-        <a href="wifi-qr-huespedes.html" class="nav-mobile-link">WiFi</a>
-        <a href="sobre-nosotros.html" class="nav-mobile-link">Sobre Nosotros</a>
-        <a href="contacto.html" class="nav-mobile-link">Contacto</a>
-        <a href="privacidad.html" class="nav-mobile-link">Privacidad</a>
-        <a href="terminos.html" class="nav-mobile-link">Términos</a>
+        <a href="index.html" class="nav-mobile-link active" data-i18n="nav.m_generator">Generador</a>
+        <a href="guias/index.html" class="nav-mobile-link" data-i18n="nav.m_guides">Guías 3D</a>
+        <a href="menu-restaurante-qr.html" class="nav-mobile-link" data-i18n="nav.m_restaurants">Restaurantes</a>
+        <a href="resenas-google-qr.html" class="nav-mobile-link" data-i18n="nav.m_reviews">Reseñas 5★</a>
+        <a href="wifi-qr-huespedes.html" class="nav-mobile-link" data-i18n="nav.m_wifi">WiFi</a>
+        <a href="sobre-nosotros.html" class="nav-mobile-link" data-i18n="nav.m_about">Sobre Nosotros</a>
+        <a href="contacto.html" class="nav-mobile-link" data-i18n="nav.m_contact">Contacto</a>
+        <a href="privacidad.html" class="nav-mobile-link" data-i18n="nav.m_privacy">Privacidad</a>
+        <a href="terminos.html" class="nav-mobile-link" data-i18n="nav.m_terms">Términos</a>
       </div>
     </div>
   </header>
@@ -257,13 +261,13 @@
       <!-- Quick 1-Click Presets Bar -->
       <div class="presets-bar">
         <span class="presets-heading" data-i18n="presets.title">⚡ Presets Rápidos:</span>
-        <button type="button" class="quick-preset-btn active" data-preset="menu">
+        <button type="button" class="quick-preset-btn" data-preset="menu">
           <span>🍽️</span> <span data-i18n="preset.menu">Menú Restaurante</span>
         </button>
         <button type="button" class="quick-preset-btn" data-preset="reviews">
           <span>⭐</span> <span data-i18n="preset.reviews">Reseñas Google</span>
         </button>
-        <button type="button" class="quick-preset-btn" data-preset="wifi">
+        <button type="button" class="quick-preset-btn active" data-preset="wifi">
           <span>📶</span> <span data-i18n="preset.wifi">WiFi Huéspedes</span>
         </button>
         <button type="button" class="quick-preset-btn" data-preset="instagram">
@@ -300,7 +304,7 @@
         <div class="control-group">
           <label class="control-label" for="qrInput" data-i18n="label.qr_content">1. Enlace o Contenido del QR</label>
           <div class="input-with-action">
-            <input type="text" id="qrInput" class="text-input" placeholder="https://tu-restaurante.com/carta o enlace de Google Reviews" data-i18n-placeholder="placeholder.qr_input" value="https://ejemplo.com/menu">
+            <input type="text" id="qrInput" class="text-input" placeholder="https://tu-restaurante.com/carta o enlace de Google Reviews" data-i18n-placeholder="placeholder.qr_input" value="WIFI:S:QR3DSTUDIO;T:WPA;P:qr3dstudio2026;;">
             <button type="button" id="wifiHelperBtn" class="action-btn-sm" title="Crear QR para WiFi">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
@@ -457,7 +461,7 @@
 
           <!-- Minimalist Vector Emblem Selector -->
           <div class="emoji-selector-row">
-            <button type="button" class="emblem-btn active" data-emoji="🍽️" title="Restaurante / Carta" aria-label="Icono de restaurante o carta">
+            <button type="button" class="emblem-btn" data-emoji="🍽️" title="Restaurante / Carta" aria-label="Icono de restaurante o carta">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 2v20M18 7a4 4 0 0 1-4-4V2"/><path d="M4 2v6a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V2M7 11v11"/>
               </svg>
@@ -467,7 +471,7 @@
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
               </svg>
             </button>
-            <button type="button" class="emblem-btn" data-emoji="📶" title="WiFi" aria-label="Icono de WiFi">
+            <button type="button" class="emblem-btn active" data-emoji="📶" title="WiFi" aria-label="Icono de WiFi">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
               </svg>
@@ -533,13 +537,13 @@
           <!-- Top Header Text -->
           <div style="margin-bottom: 10px;">
             <label class="control-label" for="topTextInput" style="font-size:0.76rem; color:var(--text-muted);" data-i18n="label.top_text">Texto Superior (Arriba del QR):</label>
-            <input type="text" id="topTextInput" class="text-input" placeholder="Ej: ESCANÉAME o SÍGUENOS" data-i18n-placeholder="placeholder.top_text" value="" maxlength="26">
+            <input type="text" id="topTextInput" class="text-input" placeholder="Ej: ESCANÉAME o SÍGUENOS" data-i18n-placeholder="placeholder.top_text" value="CONECTATE AL WIFI" maxlength="26">
           </div>
 
           <!-- Bottom Footer Text (Textarea with multi-line support) -->
           <div style="margin-bottom: 10px;">
             <label class="control-label" for="bottomTextInput" style="font-size:0.76rem; color:var(--text-muted);" data-i18n="label.bottom_text">Texto Inferior (Abajo del QR - Soporta renglones):</label>
-            <textarea id="bottomTextInput" class="text-input" rows="2" style="resize:vertical; min-height:48px;" placeholder="Ej: MENÚ DIGITAL&#10;RESTAURANTE" data-i18n-placeholder="placeholder.bottom_text" maxlength="50">MENU DIGITAL</textarea>
+            <textarea id="bottomTextInput" class="text-input" rows="2" style="resize:vertical; min-height:48px;" placeholder="Ej: MENÚ DIGITAL&#10;RESTAURANTE" data-i18n-placeholder="placeholder.bottom_text" maxlength="50">RED: QR3DSTUDIO</textarea>
           </div>
 
           <!-- Font Size Scale Slider -->
