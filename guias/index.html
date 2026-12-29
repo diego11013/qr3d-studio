@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1165188622425250" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18417759272"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18417759272');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+  <title>Guías Técnicas de Impresión 3D de Códigos QR | QR3D Studio</title>
+  <meta name="title" content="Guías Técnicas de Impresión 3D de Códigos QR | QR3D Studio">
+  <meta name="description" content="Biblioteca técnica de QR3D Studio con 6 guías prácticas sobre impresión 3D de códigos QR: cambio de filamento por capa (M600), contraste óptico, Wi-Fi 3D, solución de problemas, tamaños según boquilla y acabado mate.">
+  <meta name="keywords" content="guías impresión 3D QR, cambio filamento M600, contraste QR 3D, boquilla 0.2 QR, acabado mate PLA">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Diego Edison Rojas Silva — QR3D Studio">
+  <link rel="canonical" href="https://qr3dstudio.online/guias/">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="QR3D Studio">
+  <meta property="og:url" content="https://qr3dstudio.online/guias/">
+  <meta property="og:title" content="Guías Técnicas de Impresión 3D de Códigos QR | QR3D Studio">
+  <meta property="og:description" content="Biblioteca técnica de QR3D Studio con 6 guías prácticas sobre impresión 3D de códigos QR: cambio de filamento por capa (M600), contraste óptico, Wi-Fi 3D, solución de problemas, tamaños según boquilla y acabado mate.">
+  <meta property="og:image" content="https://qr3dstudio.online/img/og-preview.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Guías Técnicas de Impresión 3D de Códigos QR | QR3D Studio">
+  <meta name="twitter:description" content="Biblioteca técnica de QR3D Studio con 6 guías prácticas sobre impresión 3D de códigos QR: cambio de filamento por capa (M600), contraste óptico, Wi-Fi 3D, solución de problemas, tamaños según boquilla y acabado mate.">
+  <meta name="twitter:image" content="https://qr3dstudio.online/img/og-preview.svg">
+
+  <!-- Favicon & PWA -->
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Guías Técnicas de Impresión 3D de Códigos QR",
+  "description": "Biblioteca técnica de QR3D Studio con 6 guías prácticas sobre impresión 3D de códigos QR: cambio de filamento por capa (M600), contraste óptico, Wi-Fi 3D, solución de problemas, tamaños según boquilla y acabado mate.",
+  "url": "https://qr3dstudio.online/guias/",
+  "inLanguage": "es",
+  "hasPart": [
+    {
+      "@type": "Article",
+      "headline": "Cambio de filamento por capa en códigos QR 3D (M600, Cura, Prusa y OrcaSlicer)",
+      "url": "https://qr3dstudio.online/guias/cambio-filamento-por-capa.html"
+    },
+    {
+      "@type": "Article",
+      "headline": "Contraste de colores y luminancia óptica en códigos QR 3D",
+      "url": "https://qr3dstudio.online/guias/contraste-colores-qr-3d.html"
+    },
+    {
+      "@type": "Article",
+      "headline": "Códigos QR Wi-Fi en 3D para negocios, hoteles, cafeterías y Airbnb",
+      "url": "https://qr3dstudio.online/guias/wifi-3d-para-negocios.html"
+    },
+    {
+      "@type": "Article",
+      "headline": "Solución de problemas cuando un código QR 3D no escanea",
+      "url": "https://qr3dstudio.online/guias/solucion-problemas-escaneo-qr-3d.html"
+    },
+    {
+      "@type": "Article",
+      "headline": "Tamaños mínimos de códigos QR 3D según boquilla (0.2, 0.4 y 0.6 mm)",
+      "url": "https://qr3dstudio.online/guias/tamanos-qr-segun-boquilla.html"
+    },
+    {
+      "@type": "Article",
+      "headline": "Acabado mate frente a brillante en códigos QR 3D: óptica, temperatura y planchado",
+      "url": "https://qr3dstudio.online/guias/acabado-mate-qr-3d.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://qr3dstudio.online/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guías 3D",
+      "item": "https://qr3dstudio.online/guias/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+        </div>
+        <span>QR3D Studio</span>
+        <span class="badge-tag">3MF Multicolor</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="../index.html" class="nav-link">Generador 3D</a>
+        <div class="nav-dropdown">
+          <a href="../guias/index.html" class="nav-link active">Guías 3D ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="../guias/index.html"><strong>Todas las Guías 3D (/guias)</strong></a>
+            <a href="../guias/cambio-filamento-por-capa.html">Cambio de filamento por capa (M600)</a>
+            <a href="../guias/contraste-colores-qr-3d.html">Contraste de colores y opacidad</a>
+            <a href="../guias/wifi-3d-para-negocios.html">Wi-Fi 3D para negocios</a>
+            <a href="../guias/solucion-problemas-escaneo-qr-3d.html">Solución de problemas de escaneo</a>
+            <a href="../guias/tamanos-qr-segun-boquilla.html">Tamaños según boquilla</a>
+            <a href="../guias/acabado-mate-qr-3d.html">Acabado mate y planchado</a>
+            <a href="../guia-impresion-3d.html">Manual General de Laminación</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="../menu-restaurante-qr.html" class="nav-link">Casos de Uso ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="../menu-restaurante-qr.html">Menús de Restaurante</a>
+            <a href="../resenas-google-qr.html">Reseñas de Google 5★</a>
+            <a href="../wifi-qr-huespedes.html">WiFi para Huéspedes</a>
+          </div>
+        </div>
+        <a href="../sobre-nosotros.html" class="nav-link">Sobre Nosotros</a>
+        <a href="../contacto.html" class="nav-link">Contacto</a>
+        <div class="nav-dropdown">
+          <a href="../privacidad.html" class="nav-link">Legal ▾</a>
+          <div class="nav-dropdown-menu nav-dropdown-menu-right">
+            <a href="../privacidad.html">Política de Privacidad</a>
+            <a href="../terminos.html">Términos de Uso</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../index.html#studioConfigurator" class="hero-cta-btn" style="padding: 8px 18px; font-size: 0.86rem;">
+          ⚡ Crear QR 3D
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-Navigation -->
+    <div class="nav-mobile-bar">
+      <div class="container nav-mobile-scroll" aria-label="Navegación móvil">
+        <a href="../index.html" class="nav-mobile-link">Generador</a>
+        <a href="../guias/index.html" class="nav-mobile-link active">Guías 3D</a>
+        <a href="../menu-restaurante-qr.html" class="nav-mobile-link">Restaurantes</a>
+        <a href="../resenas-google-qr.html" class="nav-mobile-link">Reseñas 5★</a>
+        <a href="../wifi-qr-huespedes.html" class="nav-mobile-link">WiFi</a>
+        <a href="../sobre-nosotros.html" class="nav-mobile-link">Sobre Nosotros</a>
+        <a href="../contacto.html" class="nav-mobile-link">Contacto</a>
+        <a href="../privacidad.html" class="nav-mobile-link">Privacidad</a>
+        <a href="../terminos.html" class="nav-mobile-link">Términos</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 40px; padding-bottom: 60px;">
+    <nav class="breadcrumb" aria-label="Migas de pan">
+      <a href="../index.html">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Guías 3D</span>
+    </nav>
+
+    <div class="guides-hub-hero">
+      <span class="article-category">📚 Biblioteca Técnica FDM &amp; ISO/IEC 18004</span>
+      <h1 class="article-title">Guías técnicas para imprimir códigos QR en 3D</h1>
+      <p style="max-width: 780px; color: var(--text-secondary); font-size: 1.02rem; line-height: 1.7;">
+        Imprimir una pieza decorativa tolera pequeños defectos, pero un código QR es una matriz óptica que cualquier teléfono móvil debe leer en fracciones de segundo. Estas 6 guías reúnen fórmulas reales, tablas de laminación y criterios de contraste, geometría y materiales para obtener resultados legibles tanto en impresoras multicolor con AMS/MMU como en equipos monocromo de un solo extrusor.
+      </p>
+    </div>
+
+    <section aria-label="Artículos técnicos">
+      <div class="guides-grid">
+        <a href="cambio-filamento-por-capa.html" class="guide-card">
+          <div>
+            <div class="guide-card-top">
+              <span class="guide-card-badge">Laminación FDM</span>
+              <span class="guide-card-time">7 min</span>
+            </div>
+            <h2 class="guide-card-title">Cambio de filamento por capa (M600)</h2>
+            <p class="guide-card-desc">Cómo calcular la capa exacta de pausa según grosor de base, configurar M600/PAUSE en Cura, PrusaSlicer, OrcaSlicer y Bambu Studio y purgar sin manchar la base blanca.</p>
+          </div>
+          <span class="guide-card-cta">Leer guía técnica →</span>
+        </a>
+        <a href="contraste-colores-qr-3d.html" class="guide-card">
+          <div>
+            <div class="guide-card-top">
+              <span class="guide-card-badge">Óptica y Color</span>
+              <span class="guide-card-time">7 min</span>
+            </div>
+            <h2 class="guide-card-title">Contraste de colores y opacidad</h2>
+            <p class="guide-card-desc">Cómo aplicar la relación de contraste WCAG 2.1 (≥ 4.5:1), qué combinaciones reales escanean mejor en baja luz y cuántas capas sólidas evitan transparencias.</p>
+          </div>
+          <span class="guide-card-cta">Leer guía técnica →</span>
+        </a>
+        <a href="wifi-3d-para-negocios.html" class="guide-card">
+          <div>
+            <div class="guide-card-top">
+              <span class="guide-card-badge">Hostelería y Negocios</span>
+              <span class="guide-card-time">7 min</span>
+            </div>
+            <h2 class="guide-card-title">Wi-Fi 3D para negocios</h2>
+            <p class="guide-card-desc">Sintaxis oficial WIFI:, escape de caracteres especiales, configuración segura con red de invitados, fijación con imanes N52 y elección de material interior/exterior.</p>
+          </div>
+          <span class="guide-card-cta">Leer guía técnica →</span>
+        </a>
+        <a href="solucion-problemas-escaneo-qr-3d.html" class="guide-card">
+          <div>
+            <div class="guide-card-top">
+              <span class="guide-card-badge">Diagnóstico FDM</span>
+              <span class="guide-card-time">8 min</span>
+            </div>
+            <h2 class="guide-card-title">Solución de problemas de escaneo</h2>
+            <p class="guide-card-desc">Matriz completa de 8 fallos reales: pie de elefante, stringing, ghosting en patrones de esquina, sombras por relieve alto, zona silenciosa invadida y URLs largas.</p>
+          </div>
+          <span class="guide-card-cta">Leer guía técnica →</span>
+        </a>
+        <a href="tamanos-qr-segun-boquilla.html" class="guide-card">
+          <div>
+            <div class="guide-card-top">
+              <span class="guide-card-badge">Geometría y Precisión</span>
+              <span class="guide-card-time">7 min</span>
+            </div>
+            <h2 class="guide-card-title">Tamaños según boquilla</h2>
+            <p class="guide-card-desc">Fórmula para calcular el ancho mínimo por módulo según diámetro de boquilla, impacto del generador Arachne y tabla de medidas por versión QR y formato físico.</p>
+          </div>
+          <span class="guide-card-cta">Leer guía técnica →</span>
+        </a>
+        <a href="acabado-mate-qr-3d.html" class="guide-card">
+          <div>
+            <div class="guide-card-top">
+              <span class="guide-card-badge">Materiales y Acabado</span>
+              <span class="guide-card-time">7 min</span>
+            </div>
+            <h2 class="guide-card-title">Acabado mate y planchado</h2>
+            <p class="guide-card-desc">Por qué los filamentos Silk y brillantes generan reflejos especulares que bloquean el lector, comparativa PLA Matte vs PLA+ vs PETG Mate y ajustes de Ironing.</p>
+          </div>
+          <span class="guide-card-cta">Leer guía técnica →</span>
+        </a>
+      </div>
+    </section>
+
+    <section style="margin-top: 48px;">
+      <div class="article-panel" style="max-width: none;">
+        <h2 style="margin-top: 0;">Manual general y casos de uso prácticos</h2>
+        <p>
+          Si además buscas ejemplos listos para un negocio concreto o un repaso general desde la descarga del archivo hasta la laminación, revisa estos recursos complementarios:
+        </p>
+        <div class="related-guides">
+          <a href="../guia-impresion-3d.html" class="related-guide-link">
+            <strong>Manual General de Impresión y Laminación</strong>
+            <span>Flujo completo .3MF y .STL</span>
+          </a>
+          <a href="../menu-restaurante-qr.html" class="related-guide-link">
+            <strong>Soportes QR para Menús de Restaurante</strong>
+            <span>Hostelería e interior/terraza</span>
+          </a>
+          <a href="../resenas-google-qr.html" class="related-guide-link">
+            <strong>Placas QR para Reseñas de Google 5★</strong>
+            <span>Mostrador y punto de pago</span>
+          </a>
+          <a href="../wifi-qr-huespedes.html" class="related-guide-link">
+            <strong>Placas Magnéticas Wi-Fi para Huéspedes</strong>
+            <span>Alojamientos turísticos y Airbnb</span>
+          </a>
+        </div>
+
+        <div class="cta-banner">
+          <h3>Pasa de la teoría a tu pieza lista para imprimir</h3>
+          <p>Configura el contenido, comprueba el contraste óptico en tiempo real y descarga el modelo en .3MF multicolor o .STL universal sin registros.</p>
+          <a href="../index.html#studioConfigurator" class="hero-cta-btn">⚡ Abrir el Generador QR 3D</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="logo" style="margin-bottom: 12px;">
+          <div class="logo-icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <span>QR3D Studio</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+          Herramienta gratuita que se ejecuta íntegramente en tu navegador para generar códigos QR táctiles en 3D (.3MF multicolor y .STL). Pensada para makers, hostelería y comercios físicos.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Herramienta 3D</h4>
+        <ul class="footer-links-list">
+          <li><a href="../index.html#studioConfigurator">Configurador 3D</a></li>
+          <li><a href="../index.html#section2D">Descarga 2D (PNG / SVG)</a></li>
+          <li><a href="../index.html#gallerySection">Galería de Diseños</a></li>
+          <li><a href="../index.html#guiaUso">Guía de Uso en 3 Pasos</a></li>
+          <li><a href="../index.html#parametrosImpresion">Parámetros de Impresión 3D</a></li>
+          <li><a href="../index.html#faqSection">Preguntas Frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Guías y Casos de Uso</h4>
+        <ul class="footer-links-list">
+          <li><a href="../guias/index.html">Centro de Guías Técnicas</a></li>
+          <li><a href="../guias/cambio-filamento-por-capa.html">Cambio de Filamento por Capa</a></li>
+          <li><a href="../guias/contraste-colores-qr-3d.html">Contraste de Colores y Opacidad</a></li>
+          <li><a href="../guias/tamanos-qr-segun-boquilla.html">Tamaños según Boquilla</a></li>
+          <li><a href="../menu-restaurante-qr.html">Menús de Restaurantes y Bares</a></li>
+          <li><a href="../resenas-google-qr.html">Placas de Reseñas Google 5★</a></li>
+          <li><a href="../wifi-qr-huespedes.html">Placas Wi-Fi para Huéspedes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Información y Legal</h4>
+        <ul class="footer-links-list">
+          <li><a href="../sobre-nosotros.html">Sobre Nosotros</a></li>
+          <li><a href="../contacto.html">Contacto y Soporte Técnico</a></li>
+          <li><a href="../privacidad.html">Política de Privacidad</a></li>
+          <li><a href="../terminos.html">Términos de Uso</a></li>
+          <li><a href="../guia-impresion-3d.html">Manual de Impresión y Laminación</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container" style="border-top: 1px solid var(--glass-border); padding-top: 24px; margin-top: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--text-muted);">
+      <div>© 2026 QR3D Studio — 100% Client-Side. Creado con tecnología WebGL y estándares ISO/IEC 18004.</div>
+      <div>Desarrollado de forma independiente en Colombia por Diego Edison Rojas Silva.</div>
+    </div>
+  </footer>
+</body>
+</html>

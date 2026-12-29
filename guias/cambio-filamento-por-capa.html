@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1165188622425250" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18417759272"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18417759272');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+  <title>Cambio de filamento por capa (M600) para QR 3D | QR3D Studio</title>
+  <meta name="title" content="Cambio de filamento por capa (M600) para QR 3D | QR3D Studio">
+  <meta name="description" content="Aprende a programar el cambio de filamento por capa (M600, M0 y Klipper PAUSE) en Cura, PrusaSlicer, OrcaSlicer y Bambu Studio para imprimir códigos QR 3D en dos colores.">
+  <meta name="keywords" content="cambio filamento por capa QR 3D, comando M600 Cura, pausa por capa PrusaSlicer, OrcaSlicer pausa, imprimir QR 2 colores">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Diego Edison Rojas Silva — QR3D Studio">
+  <link rel="canonical" href="https://qr3dstudio.online/guias/cambio-filamento-por-capa.html">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="QR3D Studio">
+  <meta property="og:url" content="https://qr3dstudio.online/guias/cambio-filamento-por-capa.html">
+  <meta property="og:title" content="Cambio de filamento por capa (M600) para QR 3D | QR3D Studio">
+  <meta property="og:description" content="Aprende a programar el cambio de filamento por capa (M600, M0 y Klipper PAUSE) en Cura, PrusaSlicer, OrcaSlicer y Bambu Studio para imprimir códigos QR 3D en dos colores.">
+  <meta property="og:image" content="https://qr3dstudio.online/img/og-preview.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cambio de filamento por capa (M600) para QR 3D | QR3D Studio">
+  <meta name="twitter:description" content="Aprende a programar el cambio de filamento por capa (M600, M0 y Klipper PAUSE) en Cura, PrusaSlicer, OrcaSlicer y Bambu Studio para imprimir códigos QR 3D en dos colores.">
+  <meta name="twitter:image" content="https://qr3dstudio.online/img/og-preview.svg">
+
+  <!-- Favicon & PWA -->
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cambio de filamento por capa en códigos QR 3D (M600, Cura, Prusa y OrcaSlicer)",
+  "description": "Aprende a programar el cambio de filamento por capa (M600, M0 y Klipper PAUSE) en Cura, PrusaSlicer, OrcaSlicer y Bambu Studio para imprimir códigos QR 3D en dos colores.",
+  "inLanguage": "es",
+  "datePublished": "2026-09-23",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://qr3dstudio.online/guias/cambio-filamento-por-capa.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Diego Edison Rojas Silva"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "QR3D Studio",
+    "url": "https://qr3dstudio.online/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://qr3dstudio.online/img/icon-512.png"
+    }
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://qr3dstudio.online/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guías 3D",
+      "item": "https://qr3dstudio.online/guias/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cambio de filamento por capa en códigos QR 3D (M600, Cura, Prusa y OrcaSlicer)",
+      "item": "https://qr3dstudio.online/guias/cambio-filamento-por-capa.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+        </div>
+        <span>QR3D Studio</span>
+        <span class="badge-tag">3MF Multicolor</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="../index.html" class="nav-link">Generador 3D</a>
+        <div class="nav-dropdown">
+          <a href="../guias/index.html" class="nav-link active">Guías 3D ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="../guias/index.html"><strong>Todas las Guías 3D (/guias)</strong></a>
+            <a href="../guias/cambio-filamento-por-capa.html">Cambio de filamento por capa (M600)</a>
+            <a href="../guias/contraste-colores-qr-3d.html">Contraste de colores y opacidad</a>
+            <a href="../guias/wifi-3d-para-negocios.html">Wi-Fi 3D para negocios</a>
+            <a href="../guias/solucion-problemas-escaneo-qr-3d.html">Solución de problemas de escaneo</a>
+            <a href="../guias/tamanos-qr-segun-boquilla.html">Tamaños según boquilla</a>
+            <a href="../guias/acabado-mate-qr-3d.html">Acabado mate y planchado</a>
+            <a href="../guia-impresion-3d.html">Manual General de Laminación</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="../menu-restaurante-qr.html" class="nav-link">Casos de Uso ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="../menu-restaurante-qr.html">Menús de Restaurante</a>
+            <a href="../resenas-google-qr.html">Reseñas de Google 5★</a>
+            <a href="../wifi-qr-huespedes.html">WiFi para Huéspedes</a>
+          </div>
+        </div>
+        <a href="../sobre-nosotros.html" class="nav-link">Sobre Nosotros</a>
+        <a href="../contacto.html" class="nav-link">Contacto</a>
+        <div class="nav-dropdown">
+          <a href="../privacidad.html" class="nav-link">Legal ▾</a>
+          <div class="nav-dropdown-menu nav-dropdown-menu-right">
+            <a href="../privacidad.html">Política de Privacidad</a>
+            <a href="../terminos.html">Términos de Uso</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../index.html#studioConfigurator" class="hero-cta-btn" style="padding: 8px 18px; font-size: 0.86rem;">
+          ⚡ Crear QR 3D
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-Navigation -->
+    <div class="nav-mobile-bar">
+      <div class="container nav-mobile-scroll" aria-label="Navegación móvil">
+        <a href="../index.html" class="nav-mobile-link">Generador</a>
+        <a href="../guias/index.html" class="nav-mobile-link active">Guías 3D</a>
+        <a href="../menu-restaurante-qr.html" class="nav-mobile-link">Restaurantes</a>
+        <a href="../resenas-google-qr.html" class="nav-mobile-link">Reseñas 5★</a>
+        <a href="../wifi-qr-huespedes.html" class="nav-mobile-link">WiFi</a>
+        <a href="../sobre-nosotros.html" class="nav-mobile-link">Sobre Nosotros</a>
+        <a href="../contacto.html" class="nav-mobile-link">Contacto</a>
+        <a href="../privacidad.html" class="nav-mobile-link">Privacidad</a>
+        <a href="../terminos.html" class="nav-mobile-link">Términos</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <nav class="breadcrumb" aria-label="Migas de pan">
+      <a href="../index.html">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="index.html">Guías 3D</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Cambio de filamento por capa en códigos QR 3D (M600, Cura, Prusa y OrcaSlicer)</span>
+    </nav>
+
+    <div class="article-hero">
+      <span class="article-category">🧵 Laminación FDM · Un Extrusor</span>
+      <h1 class="article-title">Cambio de filamento por capa en códigos QR 3D (M600, Cura, Prusa y OrcaSlicer)</h1>
+      <div class="article-meta">
+        <span>Por Diego Edison Rojas Silva</span>
+        <span>•</span>
+        <span>Lectura estimada: 7 min</span>
+        <span>•</span>
+        <span>Actualizado: Diciembre 2026</span>
+      </div>
+    </div>
+
+    <article class="article-panel">
+      <p>
+        Uno de los mitos más extendidos en la impresión 3D es que hace falta un sistema multicolor tipo Bambu Lab AMS o Prusa MMU para fabricar códigos QR nítidos. En la práctica, todos los modelos exportados por <strong>QR3D Studio</strong> separan claramente dos volúmenes en altura: una <strong>base plana inferior</strong> (por defecto de 2.4 mm) y un <strong>relieve superior</strong> (por defecto de 1.4 mm) que contiene la matriz QR, los textos y el icono central.
+      </p>
+      <p>
+        Gracias a esa arquitectura en dos niveles, solo necesitas <strong>un único cambio de filamento en toda la impresión</strong>. Eso funciona de maravilla en impresoras de un solo extrusor mediante el comando <code>M600</code> (Marlin), <code>M0</code> o la macro <code>PAUSE</code> de Klipper, con una velocidad total incluso superior a la de los cambios automáticos con torre de purga.
+      </p>
+
+      <h2>1. Cómo calcular la capa exacta de cambio de filamento</h2>
+      <p>
+        El error más común al programar una pausa manual es colocarla una capa demasiado pronto o una capa demasiado tarde. Si pausas antes de terminar la base, el filamento oscuro cubrirá la última capa horizontal del fondo y destruirá el contraste; si pausas una capa después, el primer nivel de los módulos QR quedará del mismo color claro que la base y perderás relieve óptico.
+      </p>
+      <div class="formula-box">
+        Primera capa del relieve = (Grosor de la base / Altura de capa) + 1
+      </div>
+      <p>
+        Cuando utilizas una altura de capa constante (por ejemplo <code>0.20 mm</code> desde la primera capa), los grosores configurados en QR3D Studio coinciden exactamente con múltiplos enteros. Si tu laminador usa una primera capa más gruesa (por ejemplo <code>0.28 mm</code> con el resto a <code>0.20 mm</code>), comprueba siempre la <strong>altura en milímetros</strong> y la vista previa capa por capa en lugar de confiar únicamente en la división teórica.
+      </p>
+
+      <div class="table-responsive">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Grosor de base (QR3D)</th>
+              <th>Altura de capa uniforme</th>
+              <th>Última capa de base (color claro)</th>
+              <th>Capa donde insertar pausa (color oscuro)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1.6 mm</strong></td>
+              <td>0.20 mm</td>
+              <td>Capa 8 (Z = 1.60 mm)</td>
+              <td>Capa 9 (Z = 1.80 mm)</td>
+            </tr>
+            <tr>
+              <td><strong>2.0 mm</strong></td>
+              <td>0.20 mm</td>
+              <td>Capa 10 (Z = 2.00 mm)</td>
+              <td>Capa 11 (Z = 2.20 mm)</td>
+            </tr>
+            <tr>
+              <td><strong>2.4 mm (predeterminado)</strong></td>
+              <td>0.20 mm</td>
+              <td>Capa 12 (Z = 2.40 mm)</td>
+              <td>Capa 13 (Z = 2.60 mm)</td>
+            </tr>
+            <tr>
+              <td><strong>2.4 mm (predeterminado)</strong></td>
+              <td>0.16 mm</td>
+              <td>Capa 15 (Z = 2.40 mm)</td>
+              <td>Capa 16 (Z = 2.56 mm)</td>
+            </tr>
+            <tr>
+              <td><strong>3.0 mm</strong></td>
+              <td>0.20 mm</td>
+              <td>Capa 15 (Z = 3.00 mm)</td>
+              <td>Capa 16 (Z = 3.20 mm)</td>
+            </tr>
+            <tr>
+              <td><strong>3.2 mm</strong></td>
+              <td>0.16 mm</td>
+              <td>Capa 20 (Z = 3.20 mm)</td>
+              <td>Capa 21 (Z = 3.36 mm)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-box">
+        <strong>Regla práctica:</strong> En el laminador siempre debes ver en la vista previa que la capa seleccionada para la pausa ya <strong>no imprime el rectángulo completo de la base</strong>, sino únicamente los cuadrados del código QR, el borde exterior elevado y los textos.
+      </div>
+
+      <h2>2. Configuración paso a paso en cada laminador</h2>
+
+      <h3>Ultimaker Cura (Pause at Height o Filament Change)</h3>
+      <ol>
+        <li>Importa el archivo <code>.STL</code> y fija una altura de capa de <code>0.20 mm</code> (y primera capa también en <code>0.20 mm</code> para que los múltiplos coincidan).</li>
+        <li>Ve a <strong>Extensiones → Procesamiento posterior → Modificar G-Code</strong>.</li>
+        <li>Pulsa <strong>Añadir secuencia de comandos</strong> y selecciona <em>Filament Change</em> si tu firmware admite <code>M600</code>, o <em>Pause at height</em> si utilizas Marlin clásico o Klipper.</li>
+        <li>En <em>Pause at</em> elige <strong>Layer Number</strong> e introduce la capa previa al relieve (por ejemplo, <code>12</code> para una base de 2.4 mm con capa de 0.20 mm; Cura inserta la pausa justo <em>antes</em> de iniciar la capa 13, pero revisa el resultado en la vista previa o abre el G-code y busca <code>;LAYER:12</code>).</li>
+        <li>Activa un tiempo de reposo de cama suficiente (mantén la temperatura de cama encendida para que la placa no se despegue) y fija una retracción de aparcamiento moderada (3 a 5 mm) para evitar atascos al retirar el filamento.</li>
+      </ol>
+
+      <h3>PrusaSlicer</h3>
+      <ol>
+        <li>Carga el archivo <code>.STL</code> o <code>.3MF</code> y presiona <strong>Laminar ahora</strong>.</li>
+        <li>Desliza el selector vertical derecho hasta la <strong>primera capa del relieve</strong> (por ejemplo, capa 13 a Z = 2.60 mm).</li>
+        <li>Haz clic en el botón naranja <code>+</code> que aparece junto al deslizador. PrusaSlicer añadirá automáticamente un comando <code>M600</code> antes de extruir esa capa y recalculará los tiempos de color.</li>
+        <li>Si tu impresora no soporta <code>M600</code>, cambia el código en <em>Configuración de la impresora → G-code personalizado → G-code de cambio de color</em> sustituyendo <code>M600</code> por <code>M0</code> o <code>PAUSE</code>.</li>
+      </ol>
+
+      <h3>OrcaSlicer y Bambu Studio (sin AMS o en modo pausa)</h3>
+      <ol>
+        <li>Si trabajas con una impresora de un solo extrusor en OrcaSlicer, lamina el <code>.STL</code>, mueve la barra vertical derecha hasta la primera capa del relieve y haz clic derecho en el símbolo <code>+</code>.</li>
+        <li>Elige <strong>Añadir pausa</strong> (inserta el comando configurado en el perfil, normalmente <code>PAUSE</code> en Klipper o <code>M600</code> en Marlin) o <strong>Cambiar filamento</strong> si usas varios carretes virtuales.</li>
+        <li>Vuelve a pulsar <strong>Laminar</strong>: verás un marcador en el eje Z y la simulación mostrará dos colores claramente separados.</li>
+      </ol>
+
+      <h2>3. Diferencias entre firmware Marlin (M600), M0 y Klipper (PAUSE)</h2>
+      <p>
+        Antes de lanzar una tirada de placas para un restaurante o evento, comprueba cómo responde tu impresora a una pausa en un cubo de prueba de 10 minutos:
+      </p>
+      <ul>
+        <li><strong>Marlin con <code>M600</code>:</strong> Es el estándar más cómodo. Aparca el cabezal en un lateral, pita, retrae el filamento viejo, espera a que insertes el nuevo y purga una porción antes de reanudar. Algunas placas de fábrica (especialmente ciertas Creality antiguas) tienen <code>M600</code> deshabilitado; en ese caso el comando se ignora y la impresión sigue de largo.</li>
+        <li><strong>Marlin con <code>M0</code> / <code>M25</code>:</strong> Alternativa universal cuando <code>M600</code> no está compilado. Detiene el movimiento, aunque tendrás que descargar y purgar el filamento manualmente usando el menú de la pantalla o moviendo el extrusor desde OctoPrint.</li>
+        <li><strong>Klipper con macro <code>PAUSE</code>:</strong> Si tienes una impresora rápida con Klipper, utiliza la macro <code>PAUSE</code> de Mainsail o Fluidd. Asegúrate de que el tiempo máximo de inactividad (<code>idle_timeout</code>) no apague los motores XY ni la cama térmica mientras cambias el carrete.</li>
+      </ul>
+
+      <h2>4. Técnica de purga limpia y errores frecuentes</h2>
+      <p>
+        Al pasar de filamento blanco (claro) a negro (oscuro), el riesgo es mínimo porque el negro domina rápidamente. Sin embargo, si el diseño está invertido (base oscura y relieve blanco), o si tu anterior bobina dejó residuos carbonizados en la boquilla, pueden aparecer manchas grises en las esquinas del QR que degradan el contraste.
+      </p>
+      <ul>
+        <li><strong>Purga generosa fuera de la pieza:</strong> Extruye entre 40 y 60 mm de filamento nuevo con la boquilla aparcada en el lateral. Retira el hilo colgante con pinzas de punta fina justo antes de pulsar reanudar.</li>
+        <li><strong>No apoyes peso en el cabezal:</strong> Al tirar o empujar la palanca del extrusor durante el cambio, sujeta el carro con la otra mano para no perder pasos en el eje Z ni desplazar el eje X. Si mueves el eje X tan solo 0.5 mm, el relieve quedará desalineado respecto a la base.</li>
+        <li><strong>Cuidado con la temperatura de cama:</strong> Si la cama se enfría durante una pausa larga de más de 10 minutos, la base de PLA se contraerá y puede soltarse del PEI. Configura siempre una pausa con cama caliente constante.</li>
+        <li><strong>No combines base con relieve en una sola altura:</strong> Recuerda que los modelos de QR3D Studio no necesitan <em>ironing</em> en las capas superiores del QR, solo —opcionalmente— en la última capa de la base antes de la pausa, para lograr un fondo totalmente uniforme.</li>
+      </ul>
+
+      <aside class="affiliate-box" aria-label="Materiales recomendados">
+        <span class="affiliate-box-label">Material recomendado · Enlace de afiliado</span>
+        <h3 class="affiliate-box-title">Filamentos de alto contraste e impresoras para cambio por capa</h3>
+        <div class="affiliate-items">
+          <div class="affiliate-item">
+            <div class="affiliate-item-info">
+              <strong>Pack Dúo PLA+ Blanco Nieve y Negro Alta Opacidad</strong>
+              <span>Ideal para pausa por capa M600: el blanco cubre con pocas capas y el negro evita reflejos especulares.</span>
+            </div>
+            <a href="https://amzn.to/4y9lsGm" target="_blank" rel="noopener noreferrer sponsored" class="affiliate-link-btn">Ver en Amazon →</a>
+          </div>
+          <div class="affiliate-item">
+            <div class="affiliate-item-info">
+              <strong>Creality Ender 3 V3 / Anycubic Kobra (un extrusor)</strong>
+              <span>Equipo monocromo fiable con buena precisión en ejes XY para ejecutar cambios manuales limpios.</span>
+            </div>
+            <a href="https://amzn.to/4gRdmv1" target="_blank" rel="noopener noreferrer sponsored" class="affiliate-link-btn">Ver en Amazon →</a>
+          </div>
+        </div>
+        <p class="affiliate-disclosure">
+          En calidad de Afiliado de Amazon, QR3D Studio obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables, sin coste adicional para ti.
+        </p>
+      </aside>
+
+      <h2>5. ¿Cuándo conviene pasar a .3MF multicolor con AMS/MMU?</h2>
+      <p>
+        Si solo imprimes 1 o 2 placas al mes para tu propio negocio o para regalos, la pausa manual por capa <code>M600</code> es imbatible en simplicidad y coste. En cambio, si fabricas lotes de 10, 20 o 50 soportes de mesa para restaurantes, o deseas imprimir <strong>varias placas a la vez</strong> con un solo clic, importar el archivo <code>.3MF</code> de dos cuerpos en Bambu Studio u OrcaSlicer con un sistema AMS/MMU evita estar pendiente de la impresora y garantiza cambios reproducibles en cada pieza. Puedes consultar cómo configurar el ensamblaje de dos cuerpos en el <a href="../guia-impresion-3d.html#impresoras-ams">Manual General de Laminación</a>.
+      </p>
+
+      <div class="related-guides-box">
+        <h3>Guías técnicas relacionadas</h3>
+        <div class="related-guides">
+          <a href="./contraste-colores-qr-3d.html" class="related-guide-link">
+            <strong>Contraste de colores y opacidad</strong>
+            <span>Óptica y Color · 7 min</span>
+          </a>
+          <a href="./solucion-problemas-escaneo-qr-3d.html" class="related-guide-link">
+            <strong>Solución de problemas de escaneo</strong>
+            <span>Diagnóstico FDM · 8 min</span>
+          </a>
+          <a href="./acabado-mate-qr-3d.html" class="related-guide-link">
+            <strong>Acabado mate y planchado</strong>
+            <span>Materiales y Acabado · 7 min</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <h3>Descarga tu modelo .STL o .3MF con capas exactas</h3>
+        <p>Ajusta el grosor de base y la altura del relieve en QR3D Studio para que coincidan con tus capas de 0.16 o 0.20 mm.</p>
+        <a href="../index.html#studioConfigurator" class="hero-cta-btn">⚡ Crear mi QR 3D ahora</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="logo" style="margin-bottom: 12px;">
+          <div class="logo-icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <span>QR3D Studio</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+          Herramienta gratuita que se ejecuta íntegramente en tu navegador para generar códigos QR táctiles en 3D (.3MF multicolor y .STL). Pensada para makers, hostelería y comercios físicos.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Herramienta 3D</h4>
+        <ul class="footer-links-list">
+          <li><a href="../index.html#studioConfigurator">Configurador 3D</a></li>
+          <li><a href="../index.html#section2D">Descarga 2D (PNG / SVG)</a></li>
+          <li><a href="../index.html#gallerySection">Galería de Diseños</a></li>
+          <li><a href="../index.html#guiaUso">Guía de Uso en 3 Pasos</a></li>
+          <li><a href="../index.html#parametrosImpresion">Parámetros de Impresión 3D</a></li>
+          <li><a href="../index.html#faqSection">Preguntas Frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Guías y Casos de Uso</h4>
+        <ul class="footer-links-list">
+          <li><a href="../guias/index.html">Centro de Guías Técnicas</a></li>
+          <li><a href="../guias/cambio-filamento-por-capa.html">Cambio de Filamento por Capa</a></li>
+          <li><a href="../guias/contraste-colores-qr-3d.html">Contraste de Colores y Opacidad</a></li>
+          <li><a href="../guias/tamanos-qr-segun-boquilla.html">Tamaños según Boquilla</a></li>
+          <li><a href="../menu-restaurante-qr.html">Menús de Restaurantes y Bares</a></li>
+          <li><a href="../resenas-google-qr.html">Placas de Reseñas Google 5★</a></li>
+          <li><a href="../wifi-qr-huespedes.html">Placas Wi-Fi para Huéspedes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Información y Legal</h4>
+        <ul class="footer-links-list">
+          <li><a href="../sobre-nosotros.html">Sobre Nosotros</a></li>
+          <li><a href="../contacto.html">Contacto y Soporte Técnico</a></li>
+          <li><a href="../privacidad.html">Política de Privacidad</a></li>
+          <li><a href="../terminos.html">Términos de Uso</a></li>
+          <li><a href="../guia-impresion-3d.html">Manual de Impresión y Laminación</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container" style="border-top: 1px solid var(--glass-border); padding-top: 24px; margin-top: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--text-muted);">
+      <div>© 2026 QR3D Studio — 100% Client-Side. Creado con tecnología WebGL y estándares ISO/IEC 18004.</div>
+      <div>Desarrollado de forma independiente en Colombia por Diego Edison Rojas Silva.</div>
+    </div>
+  </footer>
+</body>
+</html>

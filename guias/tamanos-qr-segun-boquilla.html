@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1165188622425250" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18417759272"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18417759272');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+  <title>Tamaños mínimos de QR 3D según boquilla (0.2, 0.4 y 0.6 mm) | QR3D Studio</title>
+  <meta name="title" content="Tamaños mínimos de QR 3D según boquilla (0.2, 0.4 y 0.6 mm) | QR3D Studio">
+  <meta name="description" content="Calcula el tamaño mínimo de un código QR impreso en 3D según tu boquilla de 0.2, 0.4 o 0.6 mm: fórmula por módulo, generador Arachne y tabla por versión QR.">
+  <meta name="keywords" content="tamaño mínimo QR 3D, boquilla 0.2 QR, boquilla 0.4 QR 3D, generador paredes Arachne, versión QR módulos">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Diego Edison Rojas Silva — QR3D Studio">
+  <link rel="canonical" href="https://qr3dstudio.online/guias/tamanos-qr-segun-boquilla.html">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="QR3D Studio">
+  <meta property="og:url" content="https://qr3dstudio.online/guias/tamanos-qr-segun-boquilla.html">
+  <meta property="og:title" content="Tamaños mínimos de QR 3D según boquilla (0.2, 0.4 y 0.6 mm) | QR3D Studio">
+  <meta property="og:description" content="Calcula el tamaño mínimo de un código QR impreso en 3D según tu boquilla de 0.2, 0.4 o 0.6 mm: fórmula por módulo, generador Arachne y tabla por versión QR.">
+  <meta property="og:image" content="https://qr3dstudio.online/img/og-preview.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tamaños mínimos de QR 3D según boquilla (0.2, 0.4 y 0.6 mm) | QR3D Studio">
+  <meta name="twitter:description" content="Calcula el tamaño mínimo de un código QR impreso en 3D según tu boquilla de 0.2, 0.4 o 0.6 mm: fórmula por módulo, generador Arachne y tabla por versión QR.">
+  <meta name="twitter:image" content="https://qr3dstudio.online/img/og-preview.svg">
+
+  <!-- Favicon & PWA -->
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Tamaños mínimos de códigos QR 3D según boquilla (0.2, 0.4 y 0.6 mm)",
+  "description": "Calcula el tamaño mínimo de un código QR impreso en 3D según tu boquilla de 0.2, 0.4 o 0.6 mm: fórmula por módulo, generador Arachne y tabla por versión QR.",
+  "inLanguage": "es",
+  "datePublished": "2026-09-23",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://qr3dstudio.online/guias/tamanos-qr-segun-boquilla.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Diego Edison Rojas Silva"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "QR3D Studio",
+    "url": "https://qr3dstudio.online/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://qr3dstudio.online/img/icon-512.png"
+    }
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://qr3dstudio.online/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guías 3D",
+      "item": "https://qr3dstudio.online/guias/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tamaños mínimos de códigos QR 3D según boquilla (0.2, 0.4 y 0.6 mm)",
+      "item": "https://qr3dstudio.online/guias/tamanos-qr-segun-boquilla.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+        </div>
+        <span>QR3D Studio</span>
+        <span class="badge-tag">3MF Multicolor</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="../index.html" class="nav-link">Generador 3D</a>
+        <div class="nav-dropdown">
+          <a href="../guias/index.html" class="nav-link active">Guías 3D ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="../guias/index.html"><strong>Todas las Guías 3D (/guias)</strong></a>
+            <a href="../guias/cambio-filamento-por-capa.html">Cambio de filamento por capa (M600)</a>
+            <a href="../guias/contraste-colores-qr-3d.html">Contraste de colores y opacidad</a>
+            <a href="../guias/wifi-3d-para-negocios.html">Wi-Fi 3D para negocios</a>
+            <a href="../guias/solucion-problemas-escaneo-qr-3d.html">Solución de problemas de escaneo</a>
+            <a href="../guias/tamanos-qr-segun-boquilla.html">Tamaños según boquilla</a>
+            <a href="../guias/acabado-mate-qr-3d.html">Acabado mate y planchado</a>
+            <a href="../guia-impresion-3d.html">Manual General de Laminación</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="../menu-restaurante-qr.html" class="nav-link">Casos de Uso ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="../menu-restaurante-qr.html">Menús de Restaurante</a>
+            <a href="../resenas-google-qr.html">Reseñas de Google 5★</a>
+            <a href="../wifi-qr-huespedes.html">WiFi para Huéspedes</a>
+          </div>
+        </div>
+        <a href="../sobre-nosotros.html" class="nav-link">Sobre Nosotros</a>
+        <a href="../contacto.html" class="nav-link">Contacto</a>
+        <div class="nav-dropdown">
+          <a href="../privacidad.html" class="nav-link">Legal ▾</a>
+          <div class="nav-dropdown-menu nav-dropdown-menu-right">
+            <a href="../privacidad.html">Política de Privacidad</a>
+            <a href="../terminos.html">Términos de Uso</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../index.html#studioConfigurator" class="hero-cta-btn" style="padding: 8px 18px; font-size: 0.86rem;">
+          ⚡ Crear QR 3D
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-Navigation -->
+    <div class="nav-mobile-bar">
+      <div class="container nav-mobile-scroll" aria-label="Navegación móvil">
+        <a href="../index.html" class="nav-mobile-link">Generador</a>
+        <a href="../guias/index.html" class="nav-mobile-link active">Guías 3D</a>
+        <a href="../menu-restaurante-qr.html" class="nav-mobile-link">Restaurantes</a>
+        <a href="../resenas-google-qr.html" class="nav-mobile-link">Reseñas 5★</a>
+        <a href="../wifi-qr-huespedes.html" class="nav-mobile-link">WiFi</a>
+        <a href="../sobre-nosotros.html" class="nav-mobile-link">Sobre Nosotros</a>
+        <a href="../contacto.html" class="nav-mobile-link">Contacto</a>
+        <a href="../privacidad.html" class="nav-mobile-link">Privacidad</a>
+        <a href="../terminos.html" class="nav-mobile-link">Términos</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <nav class="breadcrumb" aria-label="Migas de pan">
+      <a href="../index.html">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="index.html">Guías 3D</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Tamaños mínimos de códigos QR 3D según boquilla (0.2, 0.4 y 0.6 mm)</span>
+    </nav>
+
+    <div class="article-hero">
+      <span class="article-category">📐 Geometría y Precisión</span>
+      <h1 class="article-title">Tamaños mínimos de códigos QR 3D según boquilla (0.2, 0.4 y 0.6 mm)</h1>
+      <div class="article-meta">
+        <span>Por Diego Edison Rojas Silva</span>
+        <span>•</span>
+        <span>Lectura estimada: 7 min</span>
+        <span>•</span>
+        <span>Actualizado: Diciembre 2026</span>
+      </div>
+    </div>
+
+    <article class="article-panel">
+      <p>
+        Una pregunta recurrente al diseñar llaveros o tarjetas QR de bolsillo es: <strong>«¿Qué tan pequeño puedo imprimir este código QR para que siga funcionando con una boquilla estándar de 0.4 mm?»</strong>. La respuesta no es un número único en milímetros, sino una relación directa entre tres variables: el <strong>diámetro de la boquilla</strong>, la <strong>versión (densidad) del código QR</strong> y el <strong>motor de generación de perímetros</strong> de tu laminador.
+      </p>
+
+      <h2>1. La fórmula para calcular el tamaño real de cada módulo</h2>
+      <p>
+        Todo código QR cuadrado tiene una cuadrícula de <code>N × N</code> módulos. El ancho físico de un único cuadradito (módulo) se obtiene dividiendo el lado impreso del propio código (sin contar el margen de la placa ni el texto) entre el número de módulos:
+      </p>
+      <div class="formula-box">
+        Ancho de módulo (mm) = Lado útil del QR (mm) / Número de módulos (N)
+      </div>
+      <p>
+        Por física de extrusión FDM, un módulo aislado no queda bien definido con un solo trazo fino de plástico: los extremos se redondean y las esquinas pierden nitidez. La regla de ingeniería más fiable es:
+      </p>
+      <ul>
+        <li><strong>Mínimo absoluto con Arachne:</strong> <code>1.5×</code> a <code>1.7×</code> el diámetro de boquilla (aprox. <code>0.65 mm</code> en boquilla 0.4 mm).</li>
+        <li><strong>Recomendado para lectura rápida y fiable:</strong> <code>≥ 2.0×</code> el diámetro de boquilla (<code>≥ 0.80 mm</code> en 0.4 mm, <code>≥ 0.42 mm</code> en 0.2 mm, <code>≥ 1.20 mm</code> en 0.6 mm).</li>
+        <li><strong>Óptimo comercial (baja luz / exteriores):</strong> <code>≥ 2.5×</code> el diámetro de boquilla, que permite dos perímetros paralelos cerrados con margen suficiente.</li>
+      </ul>
+
+      <h2>2. Tabla de tamaños mínimos recomendados según boquilla y versión QR</h2>
+      <p>
+        Los valores siguientes indican el <strong>lado mínimo del área QR</strong> (excluyendo textos y bordes de la placa) usando la regla fiable de <code>~2×</code> ancho de boquilla. Si añades margen de placa, suma entre 8 y 14 mm al ancho total.
+      </p>
+
+      <div class="table-responsive">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Versión QR (módulos)</th>
+              <th>Ejemplo de contenido (Nivel H/Q)</th>
+              <th>Boquilla 0.2 mm</th>
+              <th>Boquilla 0.4 mm</th>
+              <th>Boquilla 0.6 mm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>V1 (21 × 21)</strong></td>
+              <td>URL muy corta (hasta ~10–14 caract.)</td>
+              <td>≥ 10 mm</td>
+              <td>≥ 20 mm</td>
+              <td>≥ 30 mm</td>
+            </tr>
+            <tr>
+              <td><strong>V2 (25 × 25)</strong></td>
+              <td>Enlace breve (ej. <code>https://tu.web/m</code>)</td>
+              <td>≥ 12 mm</td>
+              <td>≥ 24 mm</td>
+              <td>≥ 36 mm</td>
+            </tr>
+            <tr>
+              <td><strong>V3 (29 × 29)</strong></td>
+              <td>Menú típico / enlace corto de Google</td>
+              <td>≥ 16 mm</td>
+              <td>≥ 30 mm</td>
+              <td>≥ 45 mm</td>
+            </tr>
+            <tr>
+              <td><strong>V4 (33 × 33)</strong></td>
+              <td>URL media o credencial Wi-Fi estándar</td>
+              <td>≥ 20 mm</td>
+              <td>≥ 36 mm</td>
+              <td>≥ 54 mm</td>
+            </tr>
+            <tr>
+              <td><strong>V5 (37 × 37)</strong></td>
+              <td>URL larga o red Wi-Fi con clave compleja</td>
+              <td>≥ 24 mm</td>
+              <td>≥ 44 mm</td>
+              <td>≥ 66 mm</td>
+            </tr>
+            <tr>
+              <td><strong>V6 (41 × 41)</strong></td>
+              <td>Enlace extenso con parámetros</td>
+              <td>≥ 28 mm</td>
+              <td>≥ 52 mm</td>
+              <td>≥ 78 mm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-box">
+        <strong>Ojo con el redondeo y los textos:</strong> Las cifras anteriores son el mínimo técnico de fabricación para un escaneo cercano (10–15 cm). Para un uso cómodo en restaurantes o mostradores, conviene sobredimensionar la matriz un <strong>40% a 80% por encima del mínimo</strong> para permitir escaneo rápido desde 25–45 cm.
+      </div>
+
+      <h2>3. Generador de paredes Arachne frente al modo clásico</h2>
+      <p>
+        Tanto <strong>PrusaSlicer</strong>, <strong>OrcaSlicer</strong>, <strong>Bambu Studio</strong> como las versiones modernas de <strong>Ultimaker Cura</strong> incluyen el generador de perímetros de ancho variable <strong>Arachne</strong>. A diferencia del motor clásico (que solo trazaba líneas de grosor fijo e ignoraba o dejaba huecos en módulos estrechos), Arachne adapta dinámicamente el flujo y el espesor para rellenar con exactitud las esquinas y los trazos del QR.
+      </p>
+      <ul>
+        <li>Mantén <strong>Arachne activado</strong> siempre que imprimas códigos QR 3D.</li>
+        <li>Si quieres ver el impacto antes de imprimir, compara las capas del relieve en vista previa: con Arachne desaparecen los huecos triangulares en el interior de los módulos.</li>
+        <li>Si usas una boquilla de <code>0.6 mm</code> en una impresora grande y no encuentras un perfil limpio, baja el <em>ancho de línea exterior</em> a <code>0.55 mm</code> temporalmente o cambia a una boquilla de <code>0.4 mm</code>.</li>
+      </ul>
+
+      <h2>4. Tamaños físicos recomendados según aplicación real</h2>
+      <p>
+        Además del límite de la impresora, importa la <strong>distancia de escaneo</strong>: un código QR suele escanearse bien hasta una distancia aproximada de <strong>10× el ancho de su matriz</strong> (un QR de 50 mm se lee cómodamente hasta ~50 cm).
+      </p>
+      <ul>
+        <li><strong>Llaveros de bolsillo y eventos (35–48 mm de ancho total):</strong> El área útil del QR suele quedar entre 28 y 38 mm. Con enlaces cortos funciona en <code>0.4 mm</code>, pero con <strong>boquilla 0.2 mm</strong> la nitidez y la velocidad de enfoque aumentan de forma espectacular.</li>
+        <li><strong>Soportes de mesa para restaurantes e imanes de nevera (70–90 mm de ancho):</strong> Tamaño ideal para boquilla estándar <code>0.4 mm</code>. Los módulos miden entre 1.4 y 2.2 mm, lo que garantiza una impresión rápida y prácticamente indestructible.</li>
+        <li><strong>Placas de mostrador y pared (100–140 mm de ancho):</strong> Permiten escaneo a distancia de brazo (50–100 cm) y admiten incluso boquilla <code>0.6 mm</code> si quieres reducir tiempos de impresión en tiradas grandes.</li>
+      </ul>
+
+      <h2>5. Cómo reducir el tamaño sin perder calidad</h2>
+      <ol>
+        <li><strong>Acorta el enlace antes de generar:</strong> Reducir una URL de 75 caracteres a 22 puede bajar la densidad de V5 a V2, casi duplicando el ancho físico de cada cuadradito en el mismo tamaño de llavero.</li>
+        <li><strong>Elige estilo «Cuadrado» para tamaños mínimos:</strong> Los módulos circulares (<em>Puntos 3D</em>) reducen el área de tinta efectiva en los vértices y son más exigentes para la boquilla cuando el módulo baja de <code>1.0 mm</code>. Reserva los puntos redondeados o circulares para placas medianas y grandes.</li>
+        <li><strong>Imprime el relieve a 0.12–0.16 mm de altura de capa:</strong> Aunque la base vaya a <code>0.20 mm</code>, bajar ligeramente la altura de capa en el relieve mejora el remate visual de las aristas en boquillas pequeñas.</li>
+      </ol>
+
+      <aside class="affiliate-box" aria-label="Materiales recomendados">
+        <span class="affiliate-box-label">Material recomendado · Enlace de afiliado</span>
+        <h3 class="affiliate-box-title">Boquillas de precisión y consumibles para detalle fino</h3>
+        <div class="affiliate-items">
+          <div class="affiliate-item">
+            <div class="affiliate-item-info">
+              <strong>Boquilla de 0.2 mm (compatible con tu cabezal)</strong>
+              <span>Indispensable para imprimir llaveros y placas compactas de 30 a 45 mm con módulos nítidos y aristas definidas.</span>
+            </div>
+            <a href="https://www.amazon.com/s?k=0.2mm+nozzle+3d+printer&amp;tag=3dprintable-20" target="_blank" rel="noopener noreferrer sponsored" class="affiliate-link-btn">Ver en Amazon →</a>
+          </div>
+          <div class="affiliate-item">
+            <div class="affiliate-item-info">
+              <strong>Bambu Lab A1 / A1 Mini (con AMS)</strong>
+              <span>Permite cambio rápido de hotend entre 0.4 mm y 0.2 mm y laminación nativa multicolor con archivos .3MF.</span>
+            </div>
+            <a href="https://amzn.to/4x5YZJh" target="_blank" rel="noopener noreferrer sponsored" class="affiliate-link-btn">Ver en Amazon →</a>
+          </div>
+        </div>
+        <p class="affiliate-disclosure">
+          En calidad de Afiliado de Amazon, QR3D Studio obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables, sin coste adicional para ti.
+        </p>
+      </aside>
+
+      <p>
+        Si al escalar una pieza hacia abajo detectas que la cámara tarda en enfocar, consulta la guía de <a href="solucion-problemas-escaneo-qr-3d.html">diagnóstico y solución de problemas de escaneo</a>.
+      </p>
+
+      <div class="related-guides-box">
+        <h3>Guías técnicas relacionadas</h3>
+        <div class="related-guides">
+          <a href="./solucion-problemas-escaneo-qr-3d.html" class="related-guide-link">
+            <strong>Solución de problemas de escaneo</strong>
+            <span>Diagnóstico FDM · 8 min</span>
+          </a>
+          <a href="./cambio-filamento-por-capa.html" class="related-guide-link">
+            <strong>Cambio de filamento por capa (M600)</strong>
+            <span>Laminación FDM · 7 min</span>
+          </a>
+          <a href="./wifi-3d-para-negocios.html" class="related-guide-link">
+            <strong>Wi-Fi 3D para negocios</strong>
+            <span>Hostelería y Negocios · 7 min</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <h3>Genera el tamaño exacto para tu impresora y formato</h3>
+        <p>QR3D Studio muestra en vivo las dimensiones en milímetros para que ajustes soportes de mesa, llaveros o placas de pared antes de laminar.</p>
+        <a href="../index.html#studioConfigurator" class="hero-cta-btn">⚡ Configurar dimensiones en el Generador</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="logo" style="margin-bottom: 12px;">
+          <div class="logo-icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <span>QR3D Studio</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+          Herramienta gratuita que se ejecuta íntegramente en tu navegador para generar códigos QR táctiles en 3D (.3MF multicolor y .STL). Pensada para makers, hostelería y comercios físicos.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Herramienta 3D</h4>
+        <ul class="footer-links-list">
+          <li><a href="../index.html#studioConfigurator">Configurador 3D</a></li>
+          <li><a href="../index.html#section2D">Descarga 2D (PNG / SVG)</a></li>
+          <li><a href="../index.html#gallerySection">Galería de Diseños</a></li>
+          <li><a href="../index.html#guiaUso">Guía de Uso en 3 Pasos</a></li>
+          <li><a href="../index.html#parametrosImpresion">Parámetros de Impresión 3D</a></li>
+          <li><a href="../index.html#faqSection">Preguntas Frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Guías y Casos de Uso</h4>
+        <ul class="footer-links-list">
+          <li><a href="../guias/index.html">Centro de Guías Técnicas</a></li>
+          <li><a href="../guias/cambio-filamento-por-capa.html">Cambio de Filamento por Capa</a></li>
+          <li><a href="../guias/contraste-colores-qr-3d.html">Contraste de Colores y Opacidad</a></li>
+          <li><a href="../guias/tamanos-qr-segun-boquilla.html">Tamaños según Boquilla</a></li>
+          <li><a href="../menu-restaurante-qr.html">Menús de Restaurantes y Bares</a></li>
+          <li><a href="../resenas-google-qr.html">Placas de Reseñas Google 5★</a></li>
+          <li><a href="../wifi-qr-huespedes.html">Placas Wi-Fi para Huéspedes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Información y Legal</h4>
+        <ul class="footer-links-list">
+          <li><a href="../sobre-nosotros.html">Sobre Nosotros</a></li>
+          <li><a href="../contacto.html">Contacto y Soporte Técnico</a></li>
+          <li><a href="../privacidad.html">Política de Privacidad</a></li>
+          <li><a href="../terminos.html">Términos de Uso</a></li>
+          <li><a href="../guia-impresion-3d.html">Manual de Impresión y Laminación</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container" style="border-top: 1px solid var(--glass-border); padding-top: 24px; margin-top: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--text-muted);">
+      <div>© 2026 QR3D Studio — 100% Client-Side. Creado con tecnología WebGL y estándares ISO/IEC 18004.</div>
+      <div>Desarrollado de forma independiente en Colombia por Diego Edison Rojas Silva.</div>
+    </div>
+  </footer>
+</body>
+</html>

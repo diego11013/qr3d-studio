@@ -2,11 +2,15 @@
  * QR3D Studio - Service Worker (Network-First with Offline Cache Fallback)
  * Ensures desktop and mobile browsers always get the newest HTML/CSS immediately.
  */
-const CACHE_NAME = 'qr3d-v2.0.0';
+const CACHE_NAME = 'qr3d-v3.0.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './guias/index.html',
+  './sobre-nosotros.html',
+  './contacto.html',
   './privacidad.html',
+  './terminos.html',
   './css/styles.css',
   './js/i18n.js',
   './js/contrast-checker.js',
@@ -43,7 +47,13 @@ self.addEventListener('activate', event => {
 
 // Network-First for HTML/CSS/JS, Cache Fallback if offline
 self.addEventListener('fetch', event => {
-  if (event.request.url.includes('google') || event.request.url.includes('adsbygoogle') || event.request.url.includes('amazon')) {
+  if (
+    event.request.method !== 'GET' ||
+    event.request.url.includes('google') ||
+    event.request.url.includes('adsbygoogle') ||
+    event.request.url.includes('amazon') ||
+    event.request.url.includes('amzn.to')
+  ) {
     return;
   }
 
@@ -62,6 +72,9 @@ self.addEventListener('fetch', event => {
         return caches.match(event.request).then(cachedResponse => {
           if (cachedResponse) return cachedResponse;
           if (event.request.mode === 'navigate') {
+            if (event.request.url.includes('/guias/')) {
+              return caches.match('./guias/index.html').then(g => g || caches.match('./index.html'));
+            }
             return caches.match('./index.html');
           }
         });

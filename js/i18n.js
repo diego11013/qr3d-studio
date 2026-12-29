@@ -520,7 +520,8 @@
 
   let currentLang = 'es';
   try {
-    currentLang = localStorage.getItem('qr3d_lang') || (navigator.language && navigator.language.startsWith('en') ? 'en' : 'es');
+    const savedLang = localStorage.getItem('qr3d_lang');
+    currentLang = savedLang === 'en' ? 'en' : 'es';
   } catch (e) {
     currentLang = 'es';
   }

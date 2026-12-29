@@ -9,6 +9,7 @@
   <meta name="description" content="Aumenta tus valoraciones de 5 estrellas en Google Maps colocando placas 3D de alta visibilidad en tu mostrador o caja de cobro. Estrategia y diseño paso a paso.">
   <meta name="keywords" content="placa resenas google 3d, soporte resenas 5 estrellas mostrador, como conseguir resenas google negocio fisico, qr google reviews">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://qr3dstudio.online/resenas-google-qr.html">
 
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
@@ -37,7 +38,7 @@
 <body>
 
   <!-- Header (Navbar Multi-Página) -->
-  <header>
+    <header>
     <div class="container nav-container">
       <a href="index.html" class="logo">
         <div class="logo-icon-box">
@@ -51,19 +52,38 @@
         <span class="badge-tag">3MF Multicolor</span>
       </a>
 
-      <nav class="nav-links">
-        <a href="index.html" class="nav-link ">Generador 3D</a>
-        <a href="guia-impresion-3d.html" class="nav-link ">Guía de Impresión</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Generador 3D</a>
         <div class="nav-dropdown">
-          <a href="#" class="nav-link active">Casos de Uso ▾</a>
+          <a href="guias/index.html" class="nav-link">Guías 3D ▾</a>
           <div class="nav-dropdown-menu">
-            <a href="menu-restaurante-qr.html">🍽️ Menús de Restaurante</a>
-            <a href="resenas-google-qr.html">⭐ Reseñas de Google 5★</a>
-            <a href="wifi-qr-huespedes.html">📶 WiFi para Huéspedes</a>
+            <a href="guias/index.html"><strong>Todas las Guías 3D (/guias)</strong></a>
+            <a href="guias/cambio-filamento-por-capa.html">Cambio de filamento por capa (M600)</a>
+            <a href="guias/contraste-colores-qr-3d.html">Contraste de colores y opacidad</a>
+            <a href="guias/wifi-3d-para-negocios.html">Wi-Fi 3D para negocios</a>
+            <a href="guias/solucion-problemas-escaneo-qr-3d.html">Solución de problemas de escaneo</a>
+            <a href="guias/tamanos-qr-segun-boquilla.html">Tamaños según boquilla</a>
+            <a href="guias/acabado-mate-qr-3d.html">Acabado mate y planchado</a>
+            <a href="guia-impresion-3d.html">Manual General de Laminación</a>
           </div>
         </div>
-        <a href="sobre-nosotros.html" class="nav-link ">Sobre Nosotros</a>
-        <a href="contacto.html" class="nav-link ">Contacto</a>
+        <div class="nav-dropdown">
+          <a href="menu-restaurante-qr.html" class="nav-link active">Casos de Uso ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="menu-restaurante-qr.html">Menús de Restaurante</a>
+            <a href="resenas-google-qr.html">Reseñas de Google 5★</a>
+            <a href="wifi-qr-huespedes.html">WiFi para Huéspedes</a>
+          </div>
+        </div>
+        <a href="sobre-nosotros.html" class="nav-link">Sobre Nosotros</a>
+        <a href="contacto.html" class="nav-link">Contacto</a>
+        <div class="nav-dropdown">
+          <a href="privacidad.html" class="nav-link">Legal ▾</a>
+          <div class="nav-dropdown-menu nav-dropdown-menu-right">
+            <a href="privacidad.html">Política de Privacidad</a>
+            <a href="terminos.html">Términos de Uso</a>
+          </div>
+        </div>
       </nav>
 
       <div class="nav-actions">
@@ -75,14 +95,16 @@
 
     <!-- Mobile Sub-Navigation -->
     <div class="nav-mobile-bar">
-      <div class="container nav-mobile-scroll">
-        <a href="index.html" class="nav-mobile-link ">Generador</a>
-        <a href="guia-impresion-3d.html" class="nav-mobile-link ">Guía 3D</a>
-        <a href="menu-restaurante-qr.html" class="nav-mobile-link ">Restaurantes</a>
+      <div class="container nav-mobile-scroll" aria-label="Navegación móvil">
+        <a href="index.html" class="nav-mobile-link">Generador</a>
+        <a href="guias/index.html" class="nav-mobile-link">Guías 3D</a>
+        <a href="menu-restaurante-qr.html" class="nav-mobile-link">Restaurantes</a>
         <a href="resenas-google-qr.html" class="nav-mobile-link active">Reseñas 5★</a>
-        <a href="wifi-qr-huespedes.html" class="nav-mobile-link ">WiFi Airbnb</a>
-        <a href="sobre-nosotros.html" class="nav-mobile-link ">Nosotros</a>
-        <a href="contacto.html" class="nav-mobile-link ">Contacto</a>
+        <a href="wifi-qr-huespedes.html" class="nav-mobile-link">WiFi</a>
+        <a href="sobre-nosotros.html" class="nav-mobile-link">Sobre Nosotros</a>
+        <a href="contacto.html" class="nav-mobile-link">Contacto</a>
+        <a href="privacidad.html" class="nav-mobile-link">Privacidad</a>
+        <a href="terminos.html" class="nav-mobile-link">Términos</a>
       </div>
     </div>
   </header>
@@ -137,6 +159,24 @@
 ¡GRACIAS POR TU VISITA!</code>.</li>
       </ul>
 
+            <div class="related-guides-box">
+        <h3>Guías técnicas relacionadas</h3>
+        <div class="related-guides">
+          <a href="guias/contraste-colores-qr-3d.html" class="related-guide-link">
+            <strong>Contraste de colores y opacidad</strong>
+            <span>Óptica y Color · 7 min</span>
+          </a>
+          <a href="guias/acabado-mate-qr-3d.html" class="related-guide-link">
+            <strong>Acabado mate y planchado</strong>
+            <span>Materiales y Acabado · 7 min</span>
+          </a>
+          <a href="guias/solucion-problemas-escaneo-qr-3d.html" class="related-guide-link">
+            <strong>Solución de problemas de escaneo</strong>
+            <span>Diagnóstico FDM · 8 min</span>
+          </a>
+        </div>
+      </div>
+
       <div class="cta-banner">
         <h3>Genera la placa de reseñas para tu mostrador</h3>
         <p>Carga el preset de reseñas, pega tu enlace de Google Business y descarga el archivo .3MF listo para imprimir en dos colores.</p>
@@ -148,7 +188,7 @@
   </main>
 
   <!-- Footer Estructurado Multi-Columna -->
-  <footer class="site-footer">
+    <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand-col">
         <div class="logo" style="margin-bottom: 12px;">
@@ -161,12 +201,9 @@
           </div>
           <span>QR3D Studio</span>
         </div>
-        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-          Plataforma libre y de código abierto para generar códigos QR táctiles en 3D (.3MF multicolor y .STL). Diseñado para makers, hostelería y comercios físicos.
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+          Herramienta gratuita que se ejecuta íntegramente en tu navegador para generar códigos QR táctiles en 3D (.3MF multicolor y .STL). Pensada para makers, hostelería y comercios físicos.
         </p>
-        <a href="https://ko-fi.com" target="_blank" rel="noopener noreferrer" class="footer-coffee-btn">
-          ☕ Invítame a un café
-        </a>
       </div>
 
       <div class="footer-col">
@@ -174,31 +211,34 @@
         <ul class="footer-links-list">
           <li><a href="index.html#studioConfigurator">Configurador 3D</a></li>
           <li><a href="index.html#section2D">Descarga 2D (PNG / SVG)</a></li>
-          <li><a href="guia-impresion-3d.html#impresoras-ams">Exportación .3MF Multicolor</a></li>
-          <li><a href="guia-impresion-3d.html#exportacion-stl">Exportación .STL Universal</a></li>
-          <li><a href="guia-impresion-3d.html#contraste-optico">Detector de Contraste Óptico</a></li>
+          <li><a href="index.html#gallerySection">Galería de Diseños</a></li>
+          <li><a href="index.html#guiaUso">Guía de Uso en 3 Pasos</a></li>
+          <li><a href="index.html#parametrosImpresion">Parámetros de Impresión 3D</a></li>
+          <li><a href="index.html#faqSection">Preguntas Frecuentes</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col-title">Casos de Uso</h4>
+        <h4 class="footer-col-title">Guías y Casos de Uso</h4>
         <ul class="footer-links-list">
+          <li><a href="guias/index.html">Centro de Guías Técnicas</a></li>
+          <li><a href="guias/cambio-filamento-por-capa.html">Cambio de Filamento por Capa</a></li>
+          <li><a href="guias/contraste-colores-qr-3d.html">Contraste de Colores y Opacidad</a></li>
+          <li><a href="guias/tamanos-qr-segun-boquilla.html">Tamaños según Boquilla</a></li>
           <li><a href="menu-restaurante-qr.html">Menús de Restaurantes y Bares</a></li>
           <li><a href="resenas-google-qr.html">Placas de Reseñas Google 5★</a></li>
-          <li><a href="wifi-qr-huespedes.html">Placas Magnéticas WiFi de Huéspedes</a></li>
-          <li><a href="index.html#gallerySection">Galería de Inspiración 3D</a></li>
-          <li><a href="guia-impresion-3d.html">Guía de Ajustes de Laminador</a></li>
+          <li><a href="wifi-qr-huespedes.html">Placas Wi-Fi para Huéspedes</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col-title">Recursos y Legal</h4>
+        <h4 class="footer-col-title">Información y Legal</h4>
         <ul class="footer-links-list">
-          <li><a href="guia-impresion-3d.html">Guía de Impresión y Laminación</a></li>
-          <li><a href="sobre-nosotros.html">Sobre Nosotros (E-E-A-T)</a></li>
+          <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
           <li><a href="contacto.html">Contacto y Soporte Técnico</a></li>
           <li><a href="privacidad.html">Política de Privacidad</a></li>
-          <li><a href="terminos.html">Términos y Condiciones de Uso</a></li>
+          <li><a href="terminos.html">Términos de Uso</a></li>
+          <li><a href="guia-impresion-3d.html">Manual de Impresión y Laminación</a></li>
         </ul>
       </div>
     </div>

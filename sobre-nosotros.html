@@ -1,42 +1,72 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>Sobre Nosotros y Nuestra Misión | QR3D Studio</title>
-  <meta name="title" content="Sobre Nosotros y Nuestra Misión | QR3D Studio">
-  <meta name="description" content="Conoce la historia, los principios de privacidad client-side y el equipo de ingeniería detrás de QR3D Studio, la plataforma libre de códigos QR para impresión 3D.">
-  <meta name="robots" content="index, follow">
-
-  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/styles.css">
-
+  <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1165188622425250" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18417759272"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18417759272');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 
+  <title>Sobre Nosotros | QR3D Studio</title>
+  <meta name="title" content="Sobre Nosotros | QR3D Studio">
+  <meta name="description" content="Conoce quién desarrolla QR3D Studio, nuestra arquitectura 100% en el navegador, la metodología técnica de validación ISO/IEC 18004 e impresión FDM y cómo se financia el proyecto.">
+  <meta name="keywords" content="sobre QR3D Studio, Diego Edison Rojas Silva, generador QR 3D client-side, metodología ISO 18004">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Diego Edison Rojas Silva — QR3D Studio">
+  <link rel="canonical" href="https://qr3dstudio.online/sobre-nosotros.html">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="QR3D Studio">
+  <meta property="og:url" content="https://qr3dstudio.online/sobre-nosotros.html">
+  <meta property="og:title" content="Sobre Nosotros | QR3D Studio">
+  <meta property="og:description" content="Conoce quién desarrolla QR3D Studio, nuestra arquitectura 100% en el navegador, la metodología técnica de validación ISO/IEC 18004 e impresión FDM y cómo se financia el proyecto.">
+  <meta property="og:image" content="https://qr3dstudio.online/img/og-preview.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sobre Nosotros | QR3D Studio">
+  <meta name="twitter:description" content="Conoce quién desarrolla QR3D Studio, nuestra arquitectura 100% en el navegador, la metodología técnica de validación ISO/IEC 18004 e impresión FDM y cómo se financia el proyecto.">
+  <meta name="twitter:image" content="https://qr3dstudio.online/img/og-preview.svg">
+
+  <!-- Favicon & PWA -->
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="stylesheet" href="css/styles.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "mainEntity": {
-      "@type": "Organization",
-      "name": "QR3D Studio",
-      "url": "https://qr3dstudio.online",
-      "founder": {
-        "@type": "Person",
-        "name": "Diego Edison Rojas Silva",
-        "jobTitle": "Ingeniero de Sistemas en Formación & Creador de Software"
-      },
-      "foundingDate": "2026",
-      "description": "Herramienta web abierta para generar códigos QR tridimensionales multicolor para fabricación aditiva."
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "Sobre Nosotros — QR3D Studio",
+  "description": "Conoce quién desarrolla QR3D Studio, nuestra arquitectura 100% en el navegador, la metodología técnica de validación ISO/IEC 18004 e impresión FDM y cómo se financia el proyecto.",
+  "url": "https://qr3dstudio.online/sobre-nosotros.html",
+  "inLanguage": "es",
+  "publisher": {
+    "@type": "Organization",
+    "name": "QR3D Studio",
+    "url": "https://qr3dstudio.online/"
   }
+}
   </script>
 </head>
 <body>
-
-  <!-- Header (Navbar Multi-Página) -->
   <header>
     <div class="container nav-container">
       <a href="index.html" class="logo">
@@ -51,19 +81,38 @@
         <span class="badge-tag">3MF Multicolor</span>
       </a>
 
-      <nav class="nav-links">
-        <a href="index.html" class="nav-link ">Generador 3D</a>
-        <a href="guia-impresion-3d.html" class="nav-link ">Guía de Impresión</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Generador 3D</a>
         <div class="nav-dropdown">
-          <a href="#" class="nav-link ">Casos de Uso ▾</a>
+          <a href="guias/index.html" class="nav-link">Guías 3D ▾</a>
           <div class="nav-dropdown-menu">
-            <a href="menu-restaurante-qr.html">🍽️ Menús de Restaurante</a>
-            <a href="resenas-google-qr.html">⭐ Reseñas de Google 5★</a>
-            <a href="wifi-qr-huespedes.html">📶 WiFi para Huéspedes</a>
+            <a href="guias/index.html"><strong>Todas las Guías 3D (/guias)</strong></a>
+            <a href="guias/cambio-filamento-por-capa.html">Cambio de filamento por capa (M600)</a>
+            <a href="guias/contraste-colores-qr-3d.html">Contraste de colores y opacidad</a>
+            <a href="guias/wifi-3d-para-negocios.html">Wi-Fi 3D para negocios</a>
+            <a href="guias/solucion-problemas-escaneo-qr-3d.html">Solución de problemas de escaneo</a>
+            <a href="guias/tamanos-qr-segun-boquilla.html">Tamaños según boquilla</a>
+            <a href="guias/acabado-mate-qr-3d.html">Acabado mate y planchado</a>
+            <a href="guia-impresion-3d.html">Manual General de Laminación</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="menu-restaurante-qr.html" class="nav-link">Casos de Uso ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="menu-restaurante-qr.html">Menús de Restaurante</a>
+            <a href="resenas-google-qr.html">Reseñas de Google 5★</a>
+            <a href="wifi-qr-huespedes.html">WiFi para Huéspedes</a>
           </div>
         </div>
         <a href="sobre-nosotros.html" class="nav-link active">Sobre Nosotros</a>
-        <a href="contacto.html" class="nav-link ">Contacto</a>
+        <a href="contacto.html" class="nav-link">Contacto</a>
+        <div class="nav-dropdown">
+          <a href="privacidad.html" class="nav-link">Legal ▾</a>
+          <div class="nav-dropdown-menu nav-dropdown-menu-right">
+            <a href="privacidad.html">Política de Privacidad</a>
+            <a href="terminos.html">Términos de Uso</a>
+          </div>
+        </div>
       </nav>
 
       <div class="nav-actions">
@@ -75,26 +124,34 @@
 
     <!-- Mobile Sub-Navigation -->
     <div class="nav-mobile-bar">
-      <div class="container nav-mobile-scroll">
-        <a href="index.html" class="nav-mobile-link ">Generador</a>
-        <a href="guia-impresion-3d.html" class="nav-mobile-link ">Guía 3D</a>
-        <a href="menu-restaurante-qr.html" class="nav-mobile-link ">Restaurantes</a>
-        <a href="resenas-google-qr.html" class="nav-mobile-link ">Reseñas 5★</a>
-        <a href="wifi-qr-huespedes.html" class="nav-mobile-link ">WiFi Airbnb</a>
-        <a href="sobre-nosotros.html" class="nav-mobile-link active">Nosotros</a>
-        <a href="contacto.html" class="nav-mobile-link ">Contacto</a>
+      <div class="container nav-mobile-scroll" aria-label="Navegación móvil">
+        <a href="index.html" class="nav-mobile-link">Generador</a>
+        <a href="guias/index.html" class="nav-mobile-link">Guías 3D</a>
+        <a href="menu-restaurante-qr.html" class="nav-mobile-link">Restaurantes</a>
+        <a href="resenas-google-qr.html" class="nav-mobile-link">Reseñas 5★</a>
+        <a href="wifi-qr-huespedes.html" class="nav-mobile-link">WiFi</a>
+        <a href="sobre-nosotros.html" class="nav-mobile-link active">Sobre Nosotros</a>
+        <a href="contacto.html" class="nav-mobile-link">Contacto</a>
+        <a href="privacidad.html" class="nav-mobile-link">Privacidad</a>
+        <a href="terminos.html" class="nav-mobile-link">Términos</a>
       </div>
     </div>
   </header>
 
   <main class="article-container">
+    <nav class="breadcrumb" aria-label="Migas de pan">
+      <a href="index.html">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Sobre Nosotros</span>
+    </nav>
+
     <div class="article-hero">
-      <span class="article-category">🚀 Transparencia & E-E-A-T</span>
+      <span class="article-category">🚀 Proyecto Independiente y Transparencia</span>
       <h1 class="article-title">Acerca de QR3D Studio y Nuestra Misión</h1>
       <div class="article-meta">
         <span>Por Diego Edison Rojas Silva</span>
         <span>•</span>
-        <span>Lectura estimada: 4 min</span>
+        <span>Actualizado: Diciembre 2026</span>
         <span>•</span>
         <span>Bogotá, Colombia</span>
       </div>
@@ -103,65 +160,62 @@
     <article class="article-panel">
       <h2>1. El Origen del Proyecto</h2>
       <p>
-        <strong>QR3D Studio</strong> nació en 2026 de una necesidad tangible observada en la comunidad maker y el comercio local: mientras que los códigos QR bidimensionales son omnipresentes, <strong>no existía una herramienta gratuita, moderna y sin fricciones capaz de convertirlos directamente en modelos 3D listos para fabricar en formato multicolor (.3MF)</strong>.
+        <strong>QR3D Studio</strong> nació en 2026 a partir de una necesidad muy concreta observada en la comunidad de impresión 3D y en negocios locales: mientras que los códigos QR planos en papel se deterioran rápidamente con líquidos, sol y limpieza diaria, <strong>no abundaban herramientas gratuitas y claras capaces de exportarlos como modelos 3D listos para fabricar en dos colores (.3MF)</strong>.
       </p>
       <p>
-        La mayoría de soluciones existentes en la web presentaban tres graves deficiencias:
-      </p>
-      <ul>
-        <li>Cobran suscripciones mensuales recurrentes por generar simples archivos tridimensionales.</li>
-        <li>Obligan al usuario a registrarse y entregan archivos STL genéricos que requieren pintar las caras a mano durante horas en el laminador.</li>
-        <li>Envían los enlaces y contraseñas de los usuarios a servidores externos para procesar los datos, comprometiendo la privacidad de los negocios.</li>
-      </ul>
-      <p>
-        Frente a esto, decidimos construir una plataforma de arquitectura moderna: <strong>100% ejecutada en el navegador (Client-Side), libre de registros, con soporte nativo de dos cuerpos con color embebido para Bambu Lab AMS y Prusa MMU, y con estricto apego al estándar de legibilidad óptica ISO/IEC 18004</strong>.
+        Muchas alternativas imponían suscripciones mensuales, obligaban a crear cuentas o entregaban archivos <code>.STL</code> planos que requerían pintar cientos de caras manualmente en el laminador. Otras procesaban las contraseñas Wi-Fi y enlaces privados en servidores remotos. Frente a eso, QR3D Studio se diseñó desde el primer día con una arquitectura <strong>100% ejecutada en el navegador (client-side)</strong>, con exportación nativa de dos cuerpos (<code>Base</code> y <code>Relieve QR</code>) para Bambu Studio, OrcaSlicer y PrusaSlicer, y exportación <code>.STL</code> universal para cambios manuales de filamento por capa.
       </p>
 
       <h2>2. Quién está detrás de QR3D Studio</h2>
       <p>
-        Este proyecto ha sido concebido, programado y mantenido por <strong>Diego Edison Rojas Silva</strong>, estudiante de <strong>Ingeniería de Sistemas en la Universidad Nacional Abierta y a Distancia (UNAD)</strong> en Colombia y especialista en diagnóstico técnico de dispositivos tecnológicos.
+        El sitio y el generador son concebidos, programados y mantenidos por <strong>Diego Edison Rojas Silva</strong>, estudiante de <strong>Ingeniería de Sistemas en la Universidad Nacional Abierta y a Distancia (UNAD)</strong> en Colombia y técnico en diagnóstico de dispositivos tecnológicos.
       </p>
       <p>
-        Combinando conocimientos de algoritmos matemáticos de corrección de errores de Galois (Reed-Solomon), computación gráfica con WebGL / Shaders y experiencia práctica en fabricación aditiva FDM, el objetivo de Diego es democratizar el acceso a herramientas de modelado paramétrico de alta calidad para cualquier persona con una impresora 3D.
+        El desarrollo combina codificación matricial con corrección de errores Reed-Solomon (estándar <strong>ISO/IEC 18004</strong>), renderizado interactivo con WebGL y experiencia práctica en fabricación aditiva FDM: tolerancias de imanes de neodimio, generadores de perímetros variables (Arachne), pausas por altura de capa (<code>M600</code>) y legibilidad óptica bajo distintas fuentes de luz.
       </p>
 
-      <h2>3. Nuestros 4 Principios Fundamentales</h2>
-      <ul>
-        <li>
-          <strong>1. Privacidad Radical (Cero Servidores):</strong> Tu privacidad no es negociable. La generación de la matriz del QR, la triangulación geométrica de la malla y el empaquetado del archivo .3MF ocurren íntegramente en tu navegador web mediante JavaScript. Ningún enlace, contraseña o texto sale jamás de tu dispositivo.
-        </li>
-        <li>
-          <strong>2. Sin Barreras ni Registros:</strong> Puedes entrar a la web, diseñar tu pieza, girarla en el visor 3D y descargar el archivo en menos de 30 segundos, sin crear contraseñas ni dejar tu correo electrónico.
-        </li>
-        <li>
-          <strong>3. Licencia Comercial Libre:</strong> Los modelos físicos que imprimas son completamente tuyos. Puedes utilizarlos en tu empresa, regalarlos o venderlos comercialmente a tus propios clientes sin pagar regalías a QR3D Studio.
-        </li>
-        <li>
-          <strong>4. Calidad de Escaneo Garantizada:</strong> Diseñamos con tolerancias probadas en hardware real para asegurar que cada pieza impresa con contraste adecuado sea leída instantáneamente por cualquier teléfono móvil.
-        </li>
-      </ul>
-
-      <h2>4. Cómo se Sostiene este Proyecto</h2>
+      <h2>3. Metodología Editorial y Pruebas Técnicas</h2>
       <p>
-        QR3D Studio es gratuito para todos los usuarios. Para financiar el coste del dominio, el mantenimiento técnico y el tiempo de desarrollo, el sitio se sostiene mediante:
+        Cada recomendación que aparece en nuestra <a href="guias/index.html" style="color:var(--accent);">biblioteca de guías técnicas</a> y en la tabla de parámetros de la portada sigue tres criterios verificables:
       </p>
       <ul>
-        <li>Publicidad no invasiva a través de Google AdSense.</li>
-        <li>Comisiones de afiliados de Amazon Associates por la recomendación de filamentos e impresoras probadas (sin coste extra para ti).</li>
-        <li>Donaciones voluntarias a través de nuestro botón <em>«Invítame a un café»</em>.</li>
+        <li><strong>Coherencia con el estándar ISO/IEC 18004:</strong> Verificamos márgenes de zona silenciosa (<em>Quiet Zone</em>), proporciones de los patrones de esquina (<code>1:1:3:1:1</code>) y niveles de corrección de errores (<code>Q</code> y <code>H</code> al añadir icono central).</li>
+        <li><strong>Cálculo objetivo de contraste óptico:</strong> El detector integrado del generador emplea la fórmula de luminancia relativa <strong>WCAG 2.1</strong>, priorizando parejas con relación igual o superior a 4.5:1 (y ≥ 10:1 en interiores con iluminación cálida tenue).</li>
+        <li><strong>Validación en laminadores actuales:</strong> Los formatos <code>.3MF</code> y <code>.STL</code> se revisan frente a los flujos reales de Bambu Studio, OrcaSlicer, PrusaSlicer y Ultimaker Cura (tanto en modo multicolor AMS/MMU como con pausa manual por capa).</li>
       </ul>
+
+      <h2>4. Nuestros 4 Principios Fundamentales</h2>
+      <ul>
+        <li><strong>Privacidad por diseño:</strong> Ninguna URL, texto en relieve ni contraseña Wi-Fi sale de tu dispositivo. Todo ocurre localmente en JavaScript.</li>
+        <li><strong>Acceso directo y sin registros:</strong> Diseñas la pieza, compruebas la vista 2D/3D y descargas el archivo sin crear cuentas ni dejar correos electrónicos.</li>
+        <li><strong>Libertad comercial sobre tus piezas:</strong> Los modelos físicos que fabriques con tus archivos descargados pueden usarse en tu negocio o venderse a tus clientes sin pagar regalías.</li>
+        <li><strong>Transparencia con el usuario:</strong> Explicamos abiertamente las limitaciones físicas de la impresión FDM, los requisitos de calibración y la financiación del sitio.</li>
+      </ul>
+
+      <h2>5. Cómo se Financia e Independencia Editorial</h2>
+      <p>
+        El uso del generador y la lectura de todas las guías son gratuitos. Para cubrir los costes de dominio, mantenimiento técnico y tiempo de desarrollo, QR3D Studio se financia mediante:
+      </p>
+      <ul>
+        <li>Publicidad gestionada a través de <strong>Google AdSense</strong>.</li>
+        <li>Comisiones de afiliados del <strong>Programa de Afiliados de Amazon (Amazon Associates)</strong> cuando decides adquirir filamentos o equipamiento a través de enlaces identificados como recomendados/patrocinados (<code>rel="sponsored"</code>), sin ningún sobrecoste para ti.</li>
+      </ul>
+      <p>
+        La participación en estos programas no altera nuestras conclusiones técnicas: priorizamos combinaciones de alto contraste y acabados mate frente a filamentos llamativos o brillantes que dificultan el escaneo, independientemente de su precio o marca.
+      </p>
+
+      <div class="callout-box">
+        <strong>¿Tienes una corrección técnica o quieres contactar con el responsable?</strong> Visita la página de <a href="contacto.html" style="color:var(--accent);">Contacto y Soporte Técnico</a> o revisa cómo tratamos tus datos en la <a href="privacidad.html" style="color:var(--accent);">Política de Privacidad</a>.
+      </div>
 
       <div class="cta-banner">
-        <h3>Únete a la comunidad de makers y hosteleros</h3>
-        <p>Prueba el generador y comienza a imprimir tus propios códigos QR táctiles hoy mismo.</p>
-        <a href="index.html#studioConfigurator" class="hero-cta-btn">
-          ⚡ Probar el Generador QR 3D
-        </a>
+        <h3>Prueba el generador y diseña tu primer QR 3D</h3>
+        <p>Configura tu contenido, valida el contraste y exporta en .3MF multicolor o .STL universal en menos de un minuto.</p>
+        <a href="index.html#studioConfigurator" class="hero-cta-btn">⚡ Abrir el Generador QR 3D</a>
       </div>
     </article>
   </main>
 
-  <!-- Footer Estructurado Multi-Columna -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand-col">
@@ -175,12 +229,9 @@
           </div>
           <span>QR3D Studio</span>
         </div>
-        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-          Plataforma libre y de código abierto para generar códigos QR táctiles en 3D (.3MF multicolor y .STL). Diseñado para makers, hostelería y comercios físicos.
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+          Herramienta gratuita que se ejecuta íntegramente en tu navegador para generar códigos QR táctiles en 3D (.3MF multicolor y .STL). Pensada para makers, hostelería y comercios físicos.
         </p>
-        <a href="https://ko-fi.com" target="_blank" rel="noopener noreferrer" class="footer-coffee-btn">
-          ☕ Invítame a un café
-        </a>
       </div>
 
       <div class="footer-col">
@@ -188,31 +239,34 @@
         <ul class="footer-links-list">
           <li><a href="index.html#studioConfigurator">Configurador 3D</a></li>
           <li><a href="index.html#section2D">Descarga 2D (PNG / SVG)</a></li>
-          <li><a href="guia-impresion-3d.html#impresoras-ams">Exportación .3MF Multicolor</a></li>
-          <li><a href="guia-impresion-3d.html#exportacion-stl">Exportación .STL Universal</a></li>
-          <li><a href="guia-impresion-3d.html#contraste-optico">Detector de Contraste Óptico</a></li>
+          <li><a href="index.html#gallerySection">Galería de Diseños</a></li>
+          <li><a href="index.html#guiaUso">Guía de Uso en 3 Pasos</a></li>
+          <li><a href="index.html#parametrosImpresion">Parámetros de Impresión 3D</a></li>
+          <li><a href="index.html#faqSection">Preguntas Frecuentes</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col-title">Casos de Uso</h4>
+        <h4 class="footer-col-title">Guías y Casos de Uso</h4>
         <ul class="footer-links-list">
+          <li><a href="guias/index.html">Centro de Guías Técnicas</a></li>
+          <li><a href="guias/cambio-filamento-por-capa.html">Cambio de Filamento por Capa</a></li>
+          <li><a href="guias/contraste-colores-qr-3d.html">Contraste de Colores y Opacidad</a></li>
+          <li><a href="guias/tamanos-qr-segun-boquilla.html">Tamaños según Boquilla</a></li>
           <li><a href="menu-restaurante-qr.html">Menús de Restaurantes y Bares</a></li>
           <li><a href="resenas-google-qr.html">Placas de Reseñas Google 5★</a></li>
-          <li><a href="wifi-qr-huespedes.html">Placas Magnéticas WiFi de Huéspedes</a></li>
-          <li><a href="index.html#gallerySection">Galería de Inspiración 3D</a></li>
-          <li><a href="guia-impresion-3d.html">Guía de Ajustes de Laminador</a></li>
+          <li><a href="wifi-qr-huespedes.html">Placas Wi-Fi para Huéspedes</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col-title">Recursos y Legal</h4>
+        <h4 class="footer-col-title">Información y Legal</h4>
         <ul class="footer-links-list">
-          <li><a href="guia-impresion-3d.html">Guía de Impresión y Laminación</a></li>
-          <li><a href="sobre-nosotros.html">Sobre Nosotros (E-E-A-T)</a></li>
+          <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
           <li><a href="contacto.html">Contacto y Soporte Técnico</a></li>
           <li><a href="privacidad.html">Política de Privacidad</a></li>
-          <li><a href="terminos.html">Términos y Condiciones de Uso</a></li>
+          <li><a href="terminos.html">Términos de Uso</a></li>
+          <li><a href="guia-impresion-3d.html">Manual de Impresión y Laminación</a></li>
         </ul>
       </div>
     </div>
@@ -222,6 +276,5 @@
       <div>Desarrollado de forma independiente en Colombia por Diego Edison Rojas Silva.</div>
     </div>
   </footer>
-
 </body>
 </html>

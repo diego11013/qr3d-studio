@@ -22,6 +22,7 @@
   <meta name="keywords" content="código QR para imprimir en 3D, QR llavero 3D, soporte QR 3D restaurante, generador QR 3MF multicolor, imprimir QR 3D, archivo 3MF multicolor, QR para Bambu Lab, QR wifi 3D, QR reseñas google 3d">
   <meta name="robots" content="index, follow">
   <meta name="author" content="QR3D Studio">
+  <link rel="canonical" href="https://qr3dstudio.online/">
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
@@ -73,11 +74,82 @@
     }
   }
   </script>
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué combinación de colores y acabado garantiza que el código QR se escanee sin problemas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para una lectura rápida con cualquier cámara de smartphone es imprescindible un alto contraste de luminancia (ratio mínimo 4.5:1 según WCAG 2.1, e idealmente 10:1 o superior). La pareja más fiable es base blanco nieve mate con relieve negro carbón mate o azul marino oscuro. Evita filamentos tipo Silk (seda), brillantes, translúcidos o con purpurina dentro de la zona del código."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Con qué programas de laminación (slicers) son compatibles los archivos descargados?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Los archivos .3MF de dos cuerpos son compatibles nativamente con Bambu Studio, OrcaSlicer, PrusaSlicer y Ultimaker Cura. Los archivos .STL son universales y se abren en prácticamente cualquier laminador o software de modelado 3D del mercado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuál es la diferencia entre descargar en formato .3MF y en formato .STL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El formato .3MF exporta el modelo como un ensamblaje con dos cuerpos sólidos separados (Base y Relieve QR) y color asignado, ideal para impresoras multicolor con AMS o MMU sin pintar caras a mano. El formato .STL entrega una malla geométrica única pensada para impresoras de un solo extrusor con cambio manual de filamento por altura de capa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo imprimir estos modelos si mi impresora tiene un solo extrusor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Dado que la base ocupa los primeros milímetros (por defecto 2.4 mm) y el relieve QR se construye encima, basta con insertar una pausa por altura de capa (comando M600 en Marlin, M0 o macro PAUSE en Klipper) en la primera capa del relieve: con base de 2.4 mm y capa de 0.20 mm, la pausa va en la capa 13."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuál es el tamaño mínimo recomendable según el diámetro de mi boquilla?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para una lectura fiable, cada cuadradito (módulo) del QR debe medir al menos el doble del ancho de boquilla. Con boquilla de 0.4 mm eso equivale a unos 24–36 mm de lado útil del código para enlaces cortos/medios (y soportes de mesa de 70–90 mm son ideales). Para llaveros compactos de 35–45 mm, una boquilla de 0.2 mm ofrece una nitidez muy superior."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué material debo elegir: PLA Matte, PLA+ o PETG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para interiores (mostradores, oficinas, alojamientos, cartas cubiertas) el PLA Matte o PLA+ de alta opacidad es la mejor opción por su nitidez y baja contracción. Si la pieza va en terrazas al sol, exteriores o entornos con humedad y calor superior a 50 °C, elige PETG (preferiblemente mate) para evitar deformaciones térmicas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Mis enlaces o contraseñas Wi-Fi quedan almacenados en servidores externos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Tanto la codificación del código QR como el cálculo geométrico 3D, el render WebGL y la generación de archivos .3MF, .STL, PNG y SVG se ejecutan íntegramente en tu navegador mediante JavaScript (100% client-side). Ningún dato introducido en el configurador se envía a nuestros servidores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo vender físicamente las placas o llaveros 3D que imprima con QR3D Studio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Los archivos .3MF, .STL, PNG y SVG generados para tu uso son de libre disposición comercial: puedes imprimirlos, regalarlos o vender las piezas físicas a tus clientes sin pagar licencias ni regalías. Solo no está permitida la redistribución o reventa del código fuente de la aplicación web."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
-  <!-- Header -->
-    <!-- Header (Navbar Multi-Página) -->
   <header>
     <div class="container nav-container">
       <a href="index.html" class="logo">
@@ -92,19 +164,38 @@
         <span class="badge-tag">3MF Multicolor</span>
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navegación principal">
         <a href="index.html" class="nav-link active">Generador 3D</a>
-        <a href="guia-impresion-3d.html" class="nav-link ">Guía de Impresión</a>
         <div class="nav-dropdown">
-          <a href="#" class="nav-link ">Casos de Uso ▾</a>
+          <a href="guias/index.html" class="nav-link">Guías 3D ▾</a>
           <div class="nav-dropdown-menu">
-            <a href="menu-restaurante-qr.html">🍽️ Menús de Restaurante</a>
-            <a href="resenas-google-qr.html">⭐ Reseñas de Google 5★</a>
-            <a href="wifi-qr-huespedes.html">📶 WiFi para Huéspedes</a>
+            <a href="guias/index.html"><strong>Todas las Guías 3D (/guias)</strong></a>
+            <a href="guias/cambio-filamento-por-capa.html">Cambio de filamento por capa (M600)</a>
+            <a href="guias/contraste-colores-qr-3d.html">Contraste de colores y opacidad</a>
+            <a href="guias/wifi-3d-para-negocios.html">Wi-Fi 3D para negocios</a>
+            <a href="guias/solucion-problemas-escaneo-qr-3d.html">Solución de problemas de escaneo</a>
+            <a href="guias/tamanos-qr-segun-boquilla.html">Tamaños según boquilla</a>
+            <a href="guias/acabado-mate-qr-3d.html">Acabado mate y planchado</a>
+            <a href="guia-impresion-3d.html">Manual General de Laminación</a>
           </div>
         </div>
-        <a href="sobre-nosotros.html" class="nav-link ">Sobre Nosotros</a>
-        <a href="contacto.html" class="nav-link ">Contacto</a>
+        <div class="nav-dropdown">
+          <a href="menu-restaurante-qr.html" class="nav-link">Casos de Uso ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="menu-restaurante-qr.html">Menús de Restaurante</a>
+            <a href="resenas-google-qr.html">Reseñas de Google 5★</a>
+            <a href="wifi-qr-huespedes.html">WiFi para Huéspedes</a>
+          </div>
+        </div>
+        <a href="sobre-nosotros.html" class="nav-link">Sobre Nosotros</a>
+        <a href="contacto.html" class="nav-link">Contacto</a>
+        <div class="nav-dropdown">
+          <a href="privacidad.html" class="nav-link">Legal ▾</a>
+          <div class="nav-dropdown-menu nav-dropdown-menu-right">
+            <a href="privacidad.html">Política de Privacidad</a>
+            <a href="terminos.html">Términos de Uso</a>
+          </div>
+        </div>
       </nav>
 
       <div class="nav-actions">
@@ -116,14 +207,16 @@
 
     <!-- Mobile Sub-Navigation -->
     <div class="nav-mobile-bar">
-      <div class="container nav-mobile-scroll">
+      <div class="container nav-mobile-scroll" aria-label="Navegación móvil">
         <a href="index.html" class="nav-mobile-link active">Generador</a>
-        <a href="guia-impresion-3d.html" class="nav-mobile-link ">Guía 3D</a>
-        <a href="menu-restaurante-qr.html" class="nav-mobile-link ">Restaurantes</a>
-        <a href="resenas-google-qr.html" class="nav-mobile-link ">Reseñas 5★</a>
-        <a href="wifi-qr-huespedes.html" class="nav-mobile-link ">WiFi Airbnb</a>
-        <a href="sobre-nosotros.html" class="nav-mobile-link ">Nosotros</a>
-        <a href="contacto.html" class="nav-mobile-link ">Contacto</a>
+        <a href="guias/index.html" class="nav-mobile-link">Guías 3D</a>
+        <a href="menu-restaurante-qr.html" class="nav-mobile-link">Restaurantes</a>
+        <a href="resenas-google-qr.html" class="nav-mobile-link">Reseñas 5★</a>
+        <a href="wifi-qr-huespedes.html" class="nav-mobile-link">WiFi</a>
+        <a href="sobre-nosotros.html" class="nav-mobile-link">Sobre Nosotros</a>
+        <a href="contacto.html" class="nav-mobile-link">Contacto</a>
+        <a href="privacidad.html" class="nav-mobile-link">Privacidad</a>
+        <a href="terminos.html" class="nav-mobile-link">Términos</a>
       </div>
     </div>
   </header>
@@ -606,7 +699,7 @@
     </div>
 
     <!-- NEW SECTION: Dedicated 2D QR Code View & Vector Export -->
-    <div class="qr-2d-section">
+    <div class="qr-2d-section" id="section2D">
       <div class="qr-2d-grid">
         <!-- 2D High-Resolution Canvas Preview -->
         <div class="qr-2d-preview-wrapper">
@@ -661,7 +754,7 @@
     </div>
 
         <!-- Inspiration Gallery Section -->
-    <section class="gallery-section">
+    <section class="gallery-section" id="gallerySection">
       <div class="container">
         <div class="section-header" style="margin-bottom: 24px; text-align: center;">
           <h2 class="section-title" style="font-size: 1.8rem;" data-i18n="gallery.title">🎨 Galería de Inspiración: Diseños Profesionales</h2>
@@ -723,211 +816,111 @@
         </div>
       </div>
     </section>
-
-    <!-- Recommended 3D Hardware & High-Contrast Supplies -->
-        <!-- Recommended 3D Printers, Filaments & Hardware Showcase (Affiliate Ready) -->
-        <!-- Recommended 3D Printers, Filaments & Hardware Showcase (Affiliate Ready) -->
-    <section class="materials-showcase-section" id="hardwareShowcase">
-      <div class="container">
-        <div class="section-header" style="margin-bottom: 24px; text-align: center;">
-          <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 10px;" data-i18n="materials.section_title">🛒 Impresoras 3D y Filamentos Recomendados</h2>
-          <p class="section-subtitle" style="font-size: 1rem;" data-i18n="materials.section_desc">Equipamiento probado y materiales con contraste óptico garantizado para fabricar tus códigos QR 3D con acabado profesional.</p>
-        </div>
-
-        <div class="material-cards-grid">
-          <!-- Card 1: Bambu Lab A1 / A1 Mini -->
-          <div class="material-card featured">
-            <div>
-              <span class="material-badge gold" data-i18n="materials.printer1_badge">★ Opción #1 Multicolor</span>
-              <h3 class="material-title" data-i18n="materials.printer1_title">Bambu Lab A1 / A1 Mini (con AMS)</h3>
-              <p class="material-desc" data-i18n="materials.printer1_desc">La combinación ideal para imprimir archivos .3MF multicolor en 2 colores de forma 100% automática sin pintar caras a mano.</p>
-            </div>
-            <a href="https://amzn.to/4x5YZJh" target="_blank" rel="noopener sponsored" class="store-link-btn primary">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-              <span data-i18n="materials.printer1_btn">Ver Oferta en Amazon</span>
-            </a>
-          </div>
-
-          <!-- Card 2: Creality Ender 3 V3 / Kobra -->
-          <div class="material-card">
-            <div>
-              <span class="material-badge" data-i18n="materials.printer2_badge">⚡ Mejor Calidad / Precio</span>
-              <h3 class="material-title" data-i18n="materials.printer2_title">Creality Ender 3 V3 / Kobra</h3>
-              <p class="material-desc" data-i18n="materials.printer2_desc">Impresora rápida y fiable para placas y llaveros monocolor con cambio de filamento por pausa de capa (M600).</p>
-            </div>
-            <a href="https://amzn.to/4gRdmv1" target="_blank" rel="noopener sponsored" class="store-link-btn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-              <span data-i18n="materials.printer2_btn">Ver en Amazon</span>
-            </a>
-          </div>
-
-          <!-- Card 3: PLA+ High Opacity Duo -->
-          <div class="material-card">
-            <div>
-              <span class="material-badge green" data-i18n="materials.filament_badge">🔬 Contraste Óptico 100%</span>
-              <h3 class="material-title" data-i18n="materials.filament_title">Pack Dúo PLA+ Blanco Nieve y Negro</h3>
-              <p class="material-desc" data-i18n="materials.filament_desc">Filamentos de alta opacidad diseñados para evitar transparencias y asegurar lectura óptica instantánea en cámaras.</p>
-            </div>
-            <a href="https://amzn.to/4y9lsGm" target="_blank" rel="noopener sponsored" class="store-link-btn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-              <span data-i18n="materials.filament_btn">Ver Pack en Amazon</span>
-            </a>
-          </div>
-
-          <!-- Card 4: Neodymium Magnets -->
-          <div class="material-card">
-            <div>
-              <span class="material-badge" data-i18n="materials.magnets_badge">🧲 Fijación Magnética</span>
-              <h3 class="material-title" data-i18n="materials.magnets_title">Imanes de Neodimio N52 (6×2 mm)</h3>
-              <p class="material-desc" data-i18n="materials.magnets_desc">Ajuste perfecto a presión para el formato de placa magnética en neveras, pizarras y expositores metálicos.</p>
-            </div>
-            <a href="https://amzn.to/464Iims" target="_blank" rel="noopener sponsored" class="store-link-btn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-              <span data-i18n="materials.magnets_btn">Ver Kit de Imanes</span>
-            </a>
-          </div>
-        </div>
-
-        <p class="recommendation-note" data-i18n="materials.disclaimer">* Enlaces recomendados: al adquirir materiales a través de estos enlaces apoyas el mantenimiento gratuito de QR3D Studio sin coste extra para ti.</p>
-      </div>
-    </section>
-
-
   </main>
 
-  <!-- Section: How it Works (3 Steps) -->
-  <section class="content-section">
+  <!-- Section 1: Guía de uso en 3 pasos -->
+  <section class="content-section" id="guiaUso">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title" data-i18n="steps.heading">Diseña y descarga tu QR 3D en 3 sencillos pasos</h2>
-        <p class="section-subtitle" data-i18n="steps.subheading">Del navegador a tu impresora 3D en menos de 1 minuto, sin software de diseño complejo.</p>
+        <h2 class="section-title">Guía de uso en 3 pasos: del navegador a tu impresora 3D</h2>
+        <p class="section-subtitle">Diseña, valida ópticamente y lamina códigos QR táctiles en menos de dos minutos, sin software CAD ni registros previos.</p>
       </div>
 
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-number">1</div>
-          <h3 class="step-title" data-i18n="step1.title">Configura el contenido y el soporte</h3>
-          <p class="step-desc" data-i18n="step1.desc">Pega tu enlace, menú de restaurante, reseña de Google o clave WiFi. Elige entre soporte de mesa, llavero, placa magnética o con tornillos.</p>
+          <h3 class="step-title">Configura el contenido y el formato físico</h3>
+          <p class="step-desc">Introduce la URL de tu carta digital, enlace de reseñas de Google o usa el asistente <strong>WiFi</strong> para redes de invitados. Selecciona entre soporte de mesa, llavero con anilla, placa de pared, imán de nevera (cajeado para 6×2 o 10×2 mm) o placa con tornillos avellanados. Procura usar enlaces cortos para obtener módulos más grandes y fáciles de imprimir.</p>
         </div>
 
         <div class="step-card">
           <div class="step-number">2</div>
-          <h3 class="step-title" data-i18n="step2.title">Personaliza colores y revisa en 3D</h3>
-          <p class="step-desc" data-i18n="step2.desc">Selecciona los dos colores de filamento para la base y el relieve. Ajusta dimensiones, textos arriba/abajo e inspecciona en el visor 3D en tiempo real.</p>
+          <h3 class="step-title">Ajusta contraste, relieves y textos 3D</h3>
+          <p class="step-desc">Elige los colores de base y relieve comprobando el indicador óptico (busca un ratio <strong>≥ 4.5:1</strong>, idealmente ≥ 10:1 en acabado mate). Ajusta el grosor de la base (recomendado 2.4 mm), la altura del relieve (0.8 a 1.4 mm para evitar sombras laterales), el icono central y los textos superior e inferior. Revisa el resultado tanto en el visor 3D como en la vista 2D.</p>
         </div>
 
         <div class="step-card">
           <div class="step-number">3</div>
-          <h3 class="step-title" data-i18n="step3.title">Descarga en .3MF y manda a imprimir</h3>
-          <p class="step-desc" data-i18n="step3.desc">Descarga el archivo .3MF listo para Bambu Studio, OrcaSlicer o PrusaSlicer con colores ya asignados, o el .STL universal.</p>
+          <h3 class="step-title">Descarga en .3MF o .STL y lamina</h3>
+          <p class="step-desc">Para impresoras multicolor (Bambu Lab AMS, Prusa MMU o OrcaSlicer), descarga <strong>.3MF</strong>: se carga como un ensamblaje de dos cuerpos con el color ya separado. Para equipos de un solo extrusor (Ender 3, Neptune, Kobra), descarga <strong>.STL</strong> y añade una pausa de cambio de filamento <code>M600</code> justo al comenzar la primera capa del relieve.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section: Use Cases -->
-  <section class="content-section" style="background: rgba(22, 27, 34, 0.3);">
+  <!-- Section 2: Tabla de parámetros recomendados de impresión 3D -->
+  <section class="content-section" id="parametrosImpresion" style="background: rgba(22, 27, 34, 0.32);">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title" data-i18n="cases.heading">Ideas de uso profesionales para negocios y eventos</h2>
-        <p class="section-subtitle" data-i18n="cases.subheading">Aumenta las conversiones de tu negocio físico con señalética 3D duradera, táctil y profesional.</p>
-      </div>
-
-      <div class="use-cases-grid">
-        <!-- Card 1 -->
-        <div class="use-case-card">
-          <div class="use-case-header">
-            <div class="use-case-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 2v20M18 7a4 4 0 0 1-4-4V2"/><path d="M4 2v6a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V2M7 11v11"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="use-case-title" data-i18n="case1.title">Restaurantes, Bares y Cafés</h3>
-              <span class="use-case-badge" data-i18n="case1.badge">Soporte de Mesa</span>
-            </div>
-          </div>
-          <p class="use-case-text" data-i18n="case1.desc">Menús digitales y cartas sin contacto en soportes lavables y elegantes que no se vuelan con el viento en terrazas ni se deterioran con líquidos.</p>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="use-case-card">
-          <div class="use-case-header">
-            <div class="use-case-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="use-case-title" data-i18n="case2.title">Reseñas de Google y TripAdvisor</h3>
-              <span class="use-case-badge" data-i18n="case2.badge">Mostrador y Caja</span>
-            </div>
-          </div>
-          <p class="use-case-text" data-i18n="case2.desc">Multiplica tus valoraciones de 5 estrellas en Google colocando un soporte llamativo junto al TPV para que el cliente opine justo al pagar.</p>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="use-case-card">
-          <div class="use-case-header">
-            <div class="use-case-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="use-case-title" data-i18n="case3.title">Alojamientos Turísticos y Airbnb</h3>
-              <span class="use-case-badge" data-i18n="case3.badge">WiFi de Huéspedes</span>
-            </div>
-          </div>
-          <p class="use-case-text" data-i18n="case3.desc">Placas decorativas para la entrada o mesita de noche con conexión WiFi automática al enfocar la cámara, sin teclear contraseñas largas.</p>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="use-case-card">
-          <div class="use-case-header">
-            <div class="use-case-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="7" r="4"/><path d="M10 11v9a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2v-9"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="use-case-title" data-i18n="case4.title">Llaveros de Eventos y Networking</h3>
-              <span class="use-case-badge" data-i18n="case4.badge">Llavero Portátil</span>
-            </div>
-          </div>
-          <p class="use-case-text" data-i18n="case4.desc">Comparte tu perfil de LinkedIn, Instagram o tarjeta de contacto vCard en ferias y congresos llevando un llavero 3D indestructible.</p>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="use-case-card">
-          <div class="use-case-header">
-            <div class="use-case-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="6" cy="7" r="1"/><circle cx="18" cy="7" r="1"/><circle cx="6" cy="17" r="1"/><circle cx="18" cy="17" r="1"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="use-case-title" data-i18n="case5.title">Placas de Pared y Pagos Rápidos</h3>
-              <span class="use-case-badge" data-i18n="case5.badge">Placa con Tornillos</span>
-            </div>
-          </div>
-          <p class="use-case-text" data-i18n="case5.desc">Códigos de pago rápido (Bizum, Mercado Pago, transferencias) y señalética para fijar con tornillos o adhesivo en muros y mostradores.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section: 3D Printing Technical Guide -->
-  <section class="content-section">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" data-i18n="guide.heading">Guía Técnica de Impresión y Laminación 3D</h2>
-        <p class="section-subtitle" data-i18n="guide.subheading">Consejos de configuración para conseguir códigos QR con contraste perfecto y lectura óptica instantánea.</p>
+        <h2 class="section-title">Parámetros recomendados de impresión 3D para códigos QR</h2>
+        <p class="section-subtitle">Ajustes probados en laminación FDM para obtener bordes rectos, buena opacidad y lectura instantánea con iOS y Android.</p>
       </div>
 
       <div class="guide-container">
-        <div class="guide-cols">
-          <!-- Col 1: AMS / Multi-material -->
+        <div class="table-responsive">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Parámetro de laminación</th>
+                <th>Configuración estándar (0.4 mm)</th>
+                <th>Detalle fino / Exterior</th>
+                <th>Impacto en la lectura óptica</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Diámetro de boquilla</strong></td>
+                <td>0.4 mm (placas 60–120 mm)</td>
+                <td>0.2 mm (llaveros 35–48 mm)</td>
+                <td>Cada módulo debe medir ≥ 2× el ancho de boquilla para evitar esquinas fundidas.</td>
+              </tr>
+              <tr>
+                <td><strong>Altura de capa — Base</strong></td>
+                <td>0.20 mm</td>
+                <td>0.16 mm en piezas compactas</td>
+                <td>Ofrece buena adhesión a la cama y múltiplos exactos para calcular pausas M600.</td>
+              </tr>
+              <tr>
+                <td><strong>Altura de capa — Relieve QR</strong></td>
+                <td>0.16 mm</td>
+                <td>0.12 mm para máxima nitidez</td>
+                <td>Define mejor las aristas de los patrones de esquina (1:1:3:1:1).</td>
+              </tr>
+              <tr>
+                <td><strong>Paredes y perímetros</strong></td>
+                <td>3 perímetros · generador Arachne</td>
+                <td>3–4 perímetros · Arachne</td>
+                <td>Arachne adapta el ancho de línea y elimina huecos internos en cuadrados pequeños.</td>
+              </tr>
+              <tr>
+                <td><strong>Relleno (Infill) y capas sólidas</strong></td>
+                <td>15–20% Giroide · 4–5 capas top</td>
+                <td>20–25% Giroide · 5 capas top</td>
+                <td>Impide que el patrón de relleno trasluzca a través de filamentos blancos finos.</td>
+              </tr>
+              <tr>
+                <td><strong>Velocidad de pared exterior</strong></td>
+                <td>35–45 mm/s</td>
+                <td>25–30 mm/s</td>
+                <td>Reduce vibraciones (<em>ghosting</em>) y mantiene bordes perpendiculares.</td>
+              </tr>
+              <tr>
+                <td><strong>Material y acabado</strong></td>
+                <td>PLA Matte / PLA+ opaco (interior)</td>
+                <td>PETG Mate (terrazas / exterior)</td>
+                <td>Los acabados mate eliminan reflejos especulares; PETG soporta hasta ~75 °C.</td>
+              </tr>
+              <tr>
+                <td><strong>Planchado y cambio de color</strong></td>
+                <td>Ironing solo en tope de base · .3MF 2 cuerpos</td>
+                <td>Pausa M600 / PAUSE en capa = (base / capa) + 1</td>
+                <td>Un único cambio de color ahorra purgas; base de 2.4 mm a 0.20 mm cambia en capa 13.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="guide-cols" style="margin-top: 28px;">
           <div class="guide-block">
             <h3 class="guide-block-title">
               <span class="title-icon">
@@ -936,17 +929,16 @@
                   <path d="M2 12h20"/>
                 </svg>
               </span>
-              <span data-i18n="guide.ams_title">Impresoras Multicolor (Bambu AMS, Prusa MMU, Kobra)</span>
+              <span>Impresoras Multicolor (Bambu AMS, OrcaSlicer, Prusa MMU)</span>
             </h3>
             <ul class="guide-list">
-              <li><span class="check-bullet">✓</span> <span data-i18n="guide.ams_1">Abre el archivo .3MF en Bambu Studio, OrcaSlicer o PrusaSlicer.</span></li>
-              <li><span class="check-bullet">✓</span> <span data-i18n="guide.ams_2">El archivo se carga como un ensamblaje con 2 piezas separadas: Base y Relieve QR.</span></li>
-              <li><span class="check-bullet">✓</span> <span data-i18n="guide.ams_3">Asigna el filamento de fondo (blanco/claro) a la base y el de contraste (negro/oscuro) al relieve.</span></li>
-              <li><span class="check-bullet">✓</span> <span data-i18n="guide.ams_4">Haz clic en Laminar e imprime sin necesidad de colorear manualmente caras ni geometrías.</span></li>
+              <li><span class="check-bullet">✓</span> <span>Importa el archivo <code>.3MF</code> como un único objeto con múltiples piezas (Base y Relieve QR).</span></li>
+              <li><span class="check-bullet">✓</span> <span>Asigna filamento claro y opaco (blanco mate) a la base y oscuro (negro mate) al relieve.</span></li>
+              <li><span class="check-bullet">✓</span> <span>Mantén activa la torre de purga para evitar sangrado de pigmento en el cambio de color.</span></li>
+              <li><span class="check-bullet">✓</span> <span>Consulta el paso a paso completo en el <a href="guia-impresion-3d.html#impresoras-ams" style="color:var(--accent);">manual de laminación .3MF</a>.</span></li>
             </ul>
           </div>
 
-          <!-- Col 2: Single Extruder M600 -->
           <div class="guide-block">
             <h3 class="guide-block-title">
               <span class="title-icon">
@@ -955,166 +947,322 @@
                   <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                 </svg>
               </span>
-              <span data-i18n="guide.single_title">Impresoras Monocromo (Ender 3, Neptune, Klipper)</span>
+              <span>Impresoras Monocromo (Ender 3, Neptune, Kobra, Klipper)</span>
             </h3>
             <ul class="guide-list">
-              <li><span class="check-bullet">✓</span> <span data-i18n="guide.single_1">Carga el archivo .STL o .3MF en tu laminador habitual (Cura, PrusaSlicer).</span></li>
-              <li><span class="check-bullet">✓</span> <span data-i18n="guide.single_2">Localiza la capa exacta donde termina la base y empieza el relieve.</span></li>
-              <li><span class="check-bullet">✓</span> <span data-i18n="guide.single_3">Añade una pausa por altura de capa (comando M600 o Pause at height).</span></li>
-              <li><span class="check-bullet">✓</span> <span data-i18n="guide.single_4">Inicia con el color base; al pausar, cambia el carrete al color del QR y reanuda.</span></li>
+              <li><span class="check-bullet">✓</span> <span>Abre el archivo <code>.STL</code> en Cura, PrusaSlicer u OrcaSlicer con capa uniforme de <code>0.20 mm</code>.</span></li>
+              <li><span class="check-bullet">✓</span> <span>Localiza en la vista previa la primera capa donde aparecen solo los módulos del QR.</span></li>
+              <li><span class="check-bullet">✓</span> <span>Inserta <code>M600</code> (Marlin), <code>M0</code> o la macro <code>PAUSE</code> (Klipper) manteniendo la cama caliente.</span></li>
+              <li><span class="check-bullet">✓</span> <span>Revisa la fórmula de capas y purga en la <a href="guias/cambio-filamento-por-capa.html" style="color:var(--accent);">guía de cambio de filamento por capa</a>.</span></li>
             </ul>
           </div>
         </div>
-
-        <!-- Slicer Recommended Settings Bar -->
-        <div class="slicer-params-bar">
-          <div class="param-item">
-            <div class="param-name" data-i18n="param.layer_height">Altura de Capa</div>
-            <div class="param-val">0.16 - 0.20 mm</div>
-          </div>
-          <div class="param-item">
-            <div class="param-name" data-i18n="param.nozzle">Boquilla</div>
-            <div class="param-val">0.4 mm (o 0.2 mm)</div>
-          </div>
-          <div class="param-item">
-            <div class="param-name" data-i18n="param.infill">Relleno (Infill)</div>
-            <div class="param-val">15% - 20% Giroide</div>
-          </div>
-          <div class="param-item">
-            <div class="param-name" data-i18n="param.walls">Paredes</div>
-            <div class="param-val">3 perímetros</div>
-          </div>
-          <div class="param-item">
-            <div class="param-name" data-i18n="param.material">Material</div>
-            <div class="param-val">PLA / PETG</div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-    <!-- SEO Tutorials & 3D Knowledge Hub -->
+  <!-- Section 3: Biblioteca de Guías Técnicas (/guias) -->
+  <section class="content-section" id="guiasDestacadas">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Guías técnicas de impresión 3D para códigos QR</h2>
+        <p class="section-subtitle">Artículos originales con fórmulas reales, tablas de laminación y diagnóstico de problemas para conseguir escaneo instantáneo.</p>
+      </div>
+
+      <div class="guides-grid">
+        <a href="guias/cambio-filamento-por-capa.html" class="guide-card">
+          <div>
+            <div class="guide-card-top">
+              <span class="guide-card-badge">Laminación FDM</span>
+              <span class="guide-card-time">7 min</span>
+            </div>
+            <h3 class="guide-card-title">Cambio de filamento por capa (M600)</h3>
+            <p class="guide-card-desc">Cómo calcular la capa exacta de pausa según grosor de base, configurar M600/PAUSE en Cura, PrusaSlicer, OrcaSlicer y Bambu Studio y purgar sin manchar la base blanca.</p>
+          </div>
+          <span class="guide-card-cta">Leer guía →</span>
+        </a>
+        <a href="guias/contraste-colores-qr-3d.html" class="guide-card">
+          <div>
+            <div class="guide-card-top">
+              <span class="guide-card-badge">Óptica y Color</span>
+              <span class="guide-card-time">7 min</span>
+            </div>
+            <h3 class="guide-card-title">Contraste de colores y opacidad</h3>
+            <p class="guide-card-desc">Cómo aplicar la relación de contraste WCAG 2.1 (≥ 4.5:1), qué combinaciones reales escanean mejor en baja luz y cuántas capas sólidas evitan transparencias.</p>
+          </div>
+          <span class="guide-card-cta">Leer guía →</span>
+        </a>
+        <a href="guias/wifi-3d-para-negocios.html" class="guide-card">
+          <div>
+            <div class="guide-card-top">
+              <span class="guide-card-badge">Hostelería y Negocios</span>
+              <span class="guide-card-time">7 min</span>
+            </div>
+            <h3 class="guide-card-title">Wi-Fi 3D para negocios</h3>
+            <p class="guide-card-desc">Sintaxis oficial WIFI:, escape de caracteres especiales, configuración segura con red de invitados, fijación con imanes N52 y elección de material interior/exterior.</p>
+          </div>
+          <span class="guide-card-cta">Leer guía →</span>
+        </a>
+        <a href="guias/solucion-problemas-escaneo-qr-3d.html" class="guide-card">
+          <div>
+            <div class="guide-card-top">
+              <span class="guide-card-badge">Diagnóstico FDM</span>
+              <span class="guide-card-time">8 min</span>
+            </div>
+            <h3 class="guide-card-title">Solución de problemas de escaneo</h3>
+            <p class="guide-card-desc">Matriz completa de 8 fallos reales: pie de elefante, stringing, ghosting en patrones de esquina, sombras por relieve alto, zona silenciosa invadida y URLs largas.</p>
+          </div>
+          <span class="guide-card-cta">Leer guía →</span>
+        </a>
+        <a href="guias/tamanos-qr-segun-boquilla.html" class="guide-card">
+          <div>
+            <div class="guide-card-top">
+              <span class="guide-card-badge">Geometría y Precisión</span>
+              <span class="guide-card-time">7 min</span>
+            </div>
+            <h3 class="guide-card-title">Tamaños según boquilla</h3>
+            <p class="guide-card-desc">Fórmula para calcular el ancho mínimo por módulo según diámetro de boquilla, impacto del generador Arachne y tabla de medidas por versión QR y formato físico.</p>
+          </div>
+          <span class="guide-card-cta">Leer guía →</span>
+        </a>
+        <a href="guias/acabado-mate-qr-3d.html" class="guide-card">
+          <div>
+            <div class="guide-card-top">
+              <span class="guide-card-badge">Materiales y Acabado</span>
+              <span class="guide-card-time">7 min</span>
+            </div>
+            <h3 class="guide-card-title">Acabado mate y planchado</h3>
+            <p class="guide-card-desc">Por qué los filamentos Silk y brillantes generan reflejos especulares que bloquean el lector, comparativa PLA Matte vs PLA+ vs PETG Mate y ajustes de Ironing.</p>
+          </div>
+          <span class="guide-card-cta">Leer guía →</span>
+        </a>
+      </div>
+
+      <div class="guides-cta-row">
+        <a href="guias/index.html" class="hero-cta-btn">📚 Explorar todas las guías (/guias)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Casos de uso profesionales -->
   <section class="content-section" style="background: rgba(18, 24, 32, 0.5);">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title" data-i18n="tutorials.title">📚 Guías Rápidas y Tutoriales de Impresión 3D</h2>
-        <p class="section-subtitle" data-i18n="tutorials.desc">Aprende a optimizar tus tiempos de impresión, cambios de filamento y calibración para escaneo perfecto.</p>
+        <h2 class="section-title">Casos de uso habituales en negocios y eventos</h2>
+        <p class="section-subtitle">Señalética táctil duradera que resiste limpieza frecuente, humedad y uso diario en mostradores, mesas y alojamientos.</p>
       </div>
 
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-number">📖</div>
-          <h3 class="step-title" data-i18n="tut1.title">Cómo imprimir códigos QR en 2 colores con Bambu Lab AMS</h3>
-          <p class="step-desc" data-i18n="tut1.desc">Paso a paso para importar archivos .3MF multicolor sin colorear caras manualmente y configurar el orden de capas.</p>
+      <div class="use-cases-grid">
+        <div class="use-case-card">
+          <div class="use-case-header">
+            <div class="use-case-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2v20M18 7a4 4 0 0 1-4-4V2"/><path d="M4 2v6a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V2M7 11v11"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="use-case-title">Restaurantes, Bares y Cafés</h3>
+              <span class="use-case-badge">Soporte de Mesa</span>
+            </div>
+          </div>
+          <p class="use-case-text">Cartas digitales sin contacto en soportes lavables y estables que no se vuelan en terrazas ni se deterioran con derrames de líquidos.</p>
+          <a href="menu-restaurante-qr.html" class="use-case-link">Ver guía de menús 3D →</a>
         </div>
 
-        <div class="step-card">
-          <div class="step-number">📖</div>
-          <h3 class="step-title" data-i18n="tut2.title">Cambio de filamento manual por pausa de capa (Comando M600)</h3>
-          <p class="step-desc" data-i18n="tut2.desc">Imprime códigos QR profesionales en cualquier impresora monocromática tradicional (Ender 3, Neptune, Kobra).</p>
+        <div class="use-case-card">
+          <div class="use-case-header">
+            <div class="use-case-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="use-case-title">Reseñas de Google y TripAdvisor</h3>
+              <span class="use-case-badge">Mostrador y Caja</span>
+            </div>
+          </div>
+          <p class="use-case-text">Facilita que los clientes satisfechos valoren tu negocio justo al pagar colocando una placa 3D de alto contraste junto al datáfono.</p>
+          <a href="resenas-google-qr.html" class="use-case-link">Ver guía de reseñas 5★ →</a>
         </div>
 
-        <div class="step-card">
-          <div class="step-number">📖</div>
-          <h3 class="step-title" data-i18n="tut3.title">Guía de montaje de imanes de neodimio en placas 3D</h3>
-          <p class="step-desc" data-i18n="tut3.desc">Consejos de tolerancia y pegado para imanes de 6×2 mm y 10×2 mm en neveras, pizarras y expositores metálicos.</p>
+        <div class="use-case-card">
+          <div class="use-case-header">
+            <div class="use-case-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="use-case-title">Alojamientos Turísticos y Airbnb</h3>
+              <span class="use-case-badge">Wi-Fi de Huéspedes</span>
+            </div>
+          </div>
+          <p class="use-case-text">Placas magnéticas para neveras o recibidores con conexión Wi-Fi automática sin teclear contraseñas largas.</p>
+          <a href="wifi-qr-huespedes.html" class="use-case-link">Ver guía Wi-Fi Airbnb →</a>
+        </div>
+
+        <div class="use-case-card">
+          <div class="use-case-header">
+            <div class="use-case-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="7" r="4"/><path d="M10 11v9a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2v-9"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="use-case-title">Llaveros de Eventos y Networking</h3>
+              <span class="use-case-badge">Llavero Portátil</span>
+            </div>
+          </div>
+          <p class="use-case-text">Comparte tu portafolio, Instagram o tarjeta de contacto en ferias con un llavero compacto diseñado según tu boquilla.</p>
+          <a href="guias/tamanos-qr-segun-boquilla.html" class="use-case-link">Ver tamaños por boquilla →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section: FAQ -->
-  <section class="content-section" style="background: rgba(22, 27, 34, 0.3);">
+  <!-- Section 5: Preguntas Frecuentes (8 preguntas técnicas) -->
+  <section class="content-section" id="faqSection" style="background: rgba(22, 27, 34, 0.3);">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title" data-i18n="faq.heading">Preguntas Frecuentes</h2>
-        <p class="section-subtitle" data-i18n="faq.subheading">Todo sobre la creación, compatibilidad y laminación de códigos QR 3D.</p>
+        <h2 class="section-title">Preguntas Frecuentes</h2>
+        <p class="section-subtitle">Respuestas directas sobre escaneo óptico, laminación FDM, compatibilidad de archivos, privacidad y uso comercial.</p>
       </div>
 
       <div class="faq-list">
-        <!-- Q1 -->
         <div class="faq-item">
           <div class="faq-question">
-            <span data-i18n="faq.q1">¿Qué combinación de colores garantiza que el código QR se escanee sin problemas?</span>
+            <span>¿Qué combinación de colores y acabado garantiza que el código QR se escanee sin problemas?</span>
             <svg class="faq-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
           </div>
-          <div class="faq-answer" data-i18n="faq.a1">
-            Para una lectura rápida con cualquier cámara de smartphone es imprescindible un alto contraste óptico. Las combinaciones más fiables son base blanca/clara con relieve negro/oscuro. Evita filamentos transparentes, con purpurina o combinaciones de bajo contraste.
-          </div>
+          <div class="faq-answer">Para una lectura rápida con cualquier cámara de smartphone es imprescindible un alto contraste de luminancia (ratio mínimo 4.5:1 según WCAG 2.1, e idealmente 10:1 o superior). La pareja más fiable es base blanco nieve mate con relieve negro carbón mate o azul marino oscuro. Evita filamentos tipo Silk (seda), brillantes, translúcidos o con purpurina dentro de la zona del código.</div>
         </div>
-
-        <!-- Q2 -->
         <div class="faq-item">
           <div class="faq-question">
-            <span data-i18n="faq.q2">¿Con qué programas de laminación (slicers) son compatibles los archivos descargados?</span>
+            <span>¿Con qué programas de laminación (slicers) son compatibles los archivos descargados?</span>
             <svg class="faq-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
           </div>
-          <div class="faq-answer" data-i18n="faq.a2">
-            Los archivos .3MF son compatibles nativamente con Bambu Studio, OrcaSlicer, PrusaSlicer y Ultimaker Cura. Los archivos .STL son compatibles con la totalidad de laminadores y plataformas de modelado 3D del mercado.
-          </div>
+          <div class="faq-answer">Los archivos .3MF de dos cuerpos son compatibles nativamente con Bambu Studio, OrcaSlicer, PrusaSlicer y Ultimaker Cura. Los archivos .STL son universales y se abren en prácticamente cualquier laminador o software de modelado 3D del mercado.</div>
         </div>
-
-        <!-- Q3 -->
         <div class="faq-item">
           <div class="faq-question">
-            <span data-i18n="faq.q3">¿Cuál es la diferencia entre descargar en formato .3MF y formato .STL?</span>
+            <span>¿Cuál es la diferencia entre descargar en formato .3MF y en formato .STL?</span>
             <svg class="faq-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
           </div>
-          <div class="faq-answer" data-i18n="faq.a3">
-            El formato .3MF almacena la geometría organizada en piezas separadas con información de color lista para impresoras multicolor (sistemas tipo AMS o MMU). El formato .STL entrega la malla geométrica combinada, ideal para impresoras monocromáticas tradicionales o cambios de filamento manuales por capa.
-          </div>
+          <div class="faq-answer">El formato .3MF exporta el modelo como un ensamblaje con dos cuerpos sólidos separados (Base y Relieve QR) y color asignado, ideal para impresoras multicolor con AMS o MMU sin pintar caras a mano. El formato .STL entrega una malla geométrica única pensada para impresoras de un solo extrusor con cambio manual de filamento por altura de capa.</div>
         </div>
-
-        <!-- Q4 -->
         <div class="faq-item">
           <div class="faq-question">
-            <span data-i18n="faq.q4">¿Puedo imprimir estos modelos si mi impresora tiene un solo extrusor?</span>
+            <span>¿Puedo imprimir estos modelos si mi impresora tiene un solo extrusor?</span>
             <svg class="faq-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
           </div>
-          <div class="faq-answer" data-i18n="faq.a4">
-            Sí. Dado que el diseño está configurado con la base en los primeros milímetros y el código QR en la parte superior, puedes programar una pausa de capa (M600) en tu laminador para cambiar el rollo de filamento manualmente justo antes de que empiece el relieve.
-          </div>
+          <div class="faq-answer">Sí. Dado que la base ocupa los primeros milímetros (por defecto 2.4 mm) y el relieve QR se construye encima, basta con insertar una pausa por altura de capa (comando M600 en Marlin, M0 o macro PAUSE en Klipper) en la primera capa del relieve: con base de 2.4 mm y capa de 0.20 mm, la pausa va en la capa 13.</div>
         </div>
-
-        <!-- Q5 -->
         <div class="faq-item">
           <div class="faq-question">
-            <span data-i18n="faq.q5">¿Qué tipo de filamento debo elegir (PLA, PETG, ABS)?</span>
+            <span>¿Cuál es el tamaño mínimo recomendable según el diámetro de mi boquilla?</span>
             <svg class="faq-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
           </div>
-          <div class="faq-answer" data-i18n="faq.a5">
-            PLA es el material recomendado para interiores (llaveros, placas de oficina, cartas de restaurante cubiertas) por su facilidad de impresión y acabado nítido. PETG es ideal para exteriores o mesas de terraza, ya que resiste mejor la radiación solar, la humedad y el desgaste diario.
-          </div>
+          <div class="faq-answer">Para una lectura fiable, cada cuadradito (módulo) del QR debe medir al menos el doble del ancho de boquilla. Con boquilla de 0.4 mm eso equivale a unos 24–36 mm de lado útil del código para enlaces cortos/medios (y soportes de mesa de 70–90 mm son ideales). Para llaveros compactos de 35–45 mm, una boquilla de 0.2 mm ofrece una nitidez muy superior.</div>
         </div>
-
-        <!-- Q6 -->
         <div class="faq-item">
           <div class="faq-question">
-            <span data-i18n="faq.q6">¿Mis enlaces o contraseñas WiFi quedan almacenados en la web?</span>
+            <span>¿Qué material debo elegir: PLA Matte, PLA+ o PETG?</span>
             <svg class="faq-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
           </div>
-          <div class="faq-answer" data-i18n="faq.a6">
-            No. La generación del código QR y el cálculo del modelo 3D se realizan íntegramente dentro de tu navegador web mediante JavaScript. Ningún dato es transmitido ni guardado en servidores externos.
+          <div class="faq-answer">Para interiores (mostradores, oficinas, alojamientos, cartas cubiertas) el PLA Matte o PLA+ de alta opacidad es la mejor opción por su nitidez y baja contracción. Si la pieza va en terrazas al sol, exteriores o entornos con humedad y calor superior a 50 °C, elige PETG (preferiblemente mate) para evitar deformaciones térmicas.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>¿Mis enlaces o contraseñas Wi-Fi quedan almacenados en servidores externos?</span>
+            <svg class="faq-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
           </div>
+          <div class="faq-answer">No. Tanto la codificación del código QR como el cálculo geométrico 3D, el render WebGL y la generación de archivos .3MF, .STL, PNG y SVG se ejecutan íntegramente en tu navegador mediante JavaScript (100% client-side). Ningún dato introducido en el configurador se envía a nuestros servidores.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>¿Puedo vender físicamente las placas o llaveros 3D que imprima con QR3D Studio?</span>
+            <svg class="faq-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </div>
+          <div class="faq-answer">Sí. Los archivos .3MF, .STL, PNG y SVG generados para tu uso son de libre disposición comercial: puedes imprimirlos, regalarlos o vender las piezas físicas a tus clientes sin pagar licencias ni regalías. Solo no está permitida la redistribución o reventa del código fuente de la aplicación web.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-    <!-- Footer Estructurado Multi-Columna -->
+  <!-- Section 6: Equipamiento y materiales recomendados (Afiliados Amazon) -->
+  <section class="materials-showcase-section" id="hardwareShowcase">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 24px; text-align: center;">
+        <h2 class="section-title" style="font-size: 1.75rem; margin-bottom: 10px;">Impresoras 3D y materiales recomendados</h2>
+        <p class="section-subtitle" style="font-size: 0.98rem;">Selección de referencia para imprimir los archivos .3MF y .STL con contraste óptico fiable y fijación magnética.</p>
+      </div>
+
+      <div class="material-cards-grid">
+        <div class="material-card featured">
+          <div>
+            <span class="material-badge gold">★ Opción Multicolor</span>
+            <h3 class="material-title">Bambu Lab A1 / A1 Mini (con AMS)</h3>
+            <p class="material-desc">Imprime archivos .3MF de dos cuerpos en 2 colores de forma automática y admite cambio rápido a boquilla de 0.2 mm.</p>
+          </div>
+          <a href="https://amzn.to/4x5YZJh" target="_blank" rel="noopener noreferrer sponsored" class="store-link-btn primary">
+            Ver en Amazon
+          </a>
+        </div>
+
+        <div class="material-card">
+          <div>
+            <span class="material-badge">⚡ Calidad / Precio</span>
+            <h3 class="material-title">Creality Ender 3 V3 / Kobra</h3>
+            <p class="material-desc">Impresora monocromo fiable para placas y llaveros usando cambio manual de filamento por pausa de capa (M600).</p>
+          </div>
+          <a href="https://amzn.to/4gRdmv1" target="_blank" rel="noopener noreferrer sponsored" class="store-link-btn">
+            Ver en Amazon
+          </a>
+        </div>
+
+        <div class="material-card">
+          <div>
+            <span class="material-badge green">🔬 Alta Opacidad</span>
+            <h3 class="material-title">Pack Dúo PLA+ Blanco Nieve y Negro</h3>
+            <p class="material-desc">Filamentos de alta opacidad que evitan transparencias del relleno y aseguran lectura rápida con cámaras móviles.</p>
+          </div>
+          <a href="https://amzn.to/4y9lsGm" target="_blank" rel="noopener noreferrer sponsored" class="store-link-btn">
+            Ver en Amazon
+          </a>
+        </div>
+
+        <div class="material-card">
+          <div>
+            <span class="material-badge">🧲 Fijación Magnética</span>
+            <h3 class="material-title">Imanes de Neodimio N52 (6×2 mm)</h3>
+            <p class="material-desc">Ajuste calibrado para el formato de placa magnética en neveras, pizarras y expositores metálicos.</p>
+          </div>
+          <a href="https://amzn.to/464Iims" target="_blank" rel="noopener noreferrer sponsored" class="store-link-btn">
+            Ver en Amazon
+          </a>
+        </div>
+      </div>
+
+      <p class="recommendation-note">En calidad de Afiliado de Amazon, QR3D Studio obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables, sin coste adicional para ti.</p>
+    </div>
+  </section>
+
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand-col">
@@ -1128,12 +1276,9 @@
           </div>
           <span>QR3D Studio</span>
         </div>
-        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-          Plataforma libre y de código abierto para generar códigos QR táctiles en 3D (.3MF multicolor y .STL). Diseñado para makers, hostelería y comercios físicos.
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+          Herramienta gratuita que se ejecuta íntegramente en tu navegador para generar códigos QR táctiles en 3D (.3MF multicolor y .STL). Pensada para makers, hostelería y comercios físicos.
         </p>
-        <a href="https://ko-fi.com" target="_blank" rel="noopener noreferrer" class="footer-coffee-btn">
-          ☕ Invítame a un café
-        </a>
       </div>
 
       <div class="footer-col">
@@ -1141,31 +1286,34 @@
         <ul class="footer-links-list">
           <li><a href="index.html#studioConfigurator">Configurador 3D</a></li>
           <li><a href="index.html#section2D">Descarga 2D (PNG / SVG)</a></li>
-          <li><a href="guia-impresion-3d.html#impresoras-ams">Exportación .3MF Multicolor</a></li>
-          <li><a href="guia-impresion-3d.html#exportacion-stl">Exportación .STL Universal</a></li>
-          <li><a href="guia-impresion-3d.html#contraste-optico">Detector de Contraste Óptico</a></li>
+          <li><a href="index.html#gallerySection">Galería de Diseños</a></li>
+          <li><a href="index.html#guiaUso">Guía de Uso en 3 Pasos</a></li>
+          <li><a href="index.html#parametrosImpresion">Parámetros de Impresión 3D</a></li>
+          <li><a href="index.html#faqSection">Preguntas Frecuentes</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col-title">Casos de Uso</h4>
+        <h4 class="footer-col-title">Guías y Casos de Uso</h4>
         <ul class="footer-links-list">
+          <li><a href="guias/index.html">Centro de Guías Técnicas</a></li>
+          <li><a href="guias/cambio-filamento-por-capa.html">Cambio de Filamento por Capa</a></li>
+          <li><a href="guias/contraste-colores-qr-3d.html">Contraste de Colores y Opacidad</a></li>
+          <li><a href="guias/tamanos-qr-segun-boquilla.html">Tamaños según Boquilla</a></li>
           <li><a href="menu-restaurante-qr.html">Menús de Restaurantes y Bares</a></li>
           <li><a href="resenas-google-qr.html">Placas de Reseñas Google 5★</a></li>
-          <li><a href="wifi-qr-huespedes.html">Placas Magnéticas WiFi de Huéspedes</a></li>
-          <li><a href="index.html#gallerySection">Galería de Inspiración 3D</a></li>
-          <li><a href="guia-impresion-3d.html">Guía de Ajustes de Laminador</a></li>
+          <li><a href="wifi-qr-huespedes.html">Placas Wi-Fi para Huéspedes</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col-title">Recursos y Legal</h4>
+        <h4 class="footer-col-title">Información y Legal</h4>
         <ul class="footer-links-list">
-          <li><a href="guia-impresion-3d.html">Guía de Impresión y Laminación</a></li>
-          <li><a href="sobre-nosotros.html">Sobre Nosotros (E-E-A-T)</a></li>
+          <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
           <li><a href="contacto.html">Contacto y Soporte Técnico</a></li>
           <li><a href="privacidad.html">Política de Privacidad</a></li>
-          <li><a href="terminos.html">Términos y Condiciones de Uso</a></li>
+          <li><a href="terminos.html">Términos de Uso</a></li>
+          <li><a href="guia-impresion-3d.html">Manual de Impresión y Laminación</a></li>
         </ul>
       </div>
     </div>
@@ -1279,7 +1427,7 @@
       </div>
       <div class="legal-body">
         <p data-i18n="legal.contact_p1">¿Tienes sugerencias, ideas de nuevos formatos para impresión 3D o consultas comerciales?</p>
-        <p>Puedes escribirnos directamente a: <br><strong style="color:#fff;">contacto@qr3dstudio.online</strong></p>
+        <p>Puedes escribirnos directamente a: <br><strong style="color:#fff;">diego11013@gmail.com</strong></p>
         <p data-i18n="legal.contact_p2">O abrir un ticket / issue en nuestro repositorio de código abierto en GitHub.</p>
       </div>
     </div>
