@@ -9,8 +9,8 @@
   const translations = {
     es: {
       // Document SEO Metadata
-      "meta.page_title": "Generador de Códigos QR para Impresión 3D | QR3D Studio (3MF y STL)",
-      "meta.page_desc": "Crea códigos QR 3D para imprimir: soportes de mesa, llaveros e imanes. Exporta gratis en .3MF multicolor (Bambu/Prusa) y .STL en tu navegador.",
+      "meta.page_title": "Generador de Códigos QR 3D (.3MF y STL Gratis) | QR3D Studio",
+      "meta.page_desc": "Generador de códigos QR 3D STL gratis y .3MF multicolor en tu navegador: crea soportes de mesa, llaveros e imanes con relieve listos para imprimir en 3D.",
 
       // Header & Navigation
       "app.title": "QR3D Studio",
