@@ -10,7 +10,7 @@
     es: {
       // Document SEO Metadata
       "meta.page_title": "Generador de Códigos QR para Impresión 3D | QR3D Studio (3MF y STL)",
-      "meta.page_desc": "Crea códigos QR 3D para imprimir: soportes de restaurante, llaveros, placas magnéticas y de pared con textos superior e inferior multi-renglón. Exporta gratis en .3MF multicolor (Bambu/Prusa) y .STL.",
+      "meta.page_desc": "Crea códigos QR 3D para imprimir: soportes de mesa, llaveros e imanes. Exporta gratis en .3MF multicolor (Bambu/Prusa) y .STL en tu navegador.",
 
       // Header & Navigation
       "app.title": "QR3D Studio",
@@ -21,7 +21,7 @@
       // Hero
       "hero.title": "Generador de Códigos QR para Impresión 3D",
       "hero.desc": "Diseña soportes de sobremesa, llaveros, placas magnéticas y de pared con relieve táctil. Exportación nativa en <strong>.3MF multicolor con dos cuerpos</strong> para Bambu Lab AMS y Prusa MMU, o en <strong>.STL universal</strong>.",
-      "hero.cta_btn": "⚡ Crear mi QR 3D ahora",
+      "hero.cta_btn": "Crear mi QR 3D ahora",
       "hero.badge1": "Sin registros ni esperas",
       "hero.badge2": "Color embebido en el archivo",
       "hero.badge3": "Gestos táctiles & Trackpad",
@@ -65,8 +65,8 @@
       "palette.red": "Blanco/Rojo",
       "palette.green": "Negro/Verde",
 
-      "contrast.optimal": "✓ Contraste óptimo para escaneo con smartphone",
-      "contrast.warning": "⚠️ Bajo contraste: La combinación elegida podría dificultar el escaneo óptico.",
+      "contrast.optimal": "Contraste óptimo para escaneo con smartphone",
+      "contrast.warning": "Bajo contraste: La combinación elegida podría dificultar el escaneo óptico.",
 
       "label.style_and_icon": "4. Estilo de los Puntos e Icono Central",
       "shape.square": "Cuadrado",
@@ -97,7 +97,7 @@
       // Downloads & Slicer Compatibility
       "btn.download_3mf": "Descargar .3MF (Multicolor con Color Nativo)",
       "btn.download_stl": "Descargar .STL",
-      "btn.share_snapshot": "📸 Compartir Render",
+      "btn.share_snapshot": "Compartir Render",
       "compat.heading": "Compatibilidad Nativa con Laminadores:",
       "compat.bambu": "Bambu Studio (AMS)",
       "compat.orca": "OrcaSlicer",
@@ -276,7 +276,7 @@
       // Hero
       "hero.title": "3D Printable QR Code Generator",
       "hero.desc": "Design tabletop stands, keychains, magnetic fridge plates, and wall plaques with tactile relief. Native export in <strong>dual-body multi-color .3MF</strong> for Bambu Lab AMS and Prusa MMU, or universal <strong>.STL</strong>.",
-      "hero.cta_btn": "⚡ Start Designing 3D QR Now",
+      "hero.cta_btn": "Start Designing 3D QR Now",
       "hero.badge1": "No signup required",
       "hero.badge2": "Embedded native color",
       "hero.badge3": "Touch Gestures & Trackpad",
@@ -320,8 +320,8 @@
       "palette.red": "White/Red",
       "palette.green": "Black/Green",
 
-      "contrast.optimal": "✓ Optimal contrast for smartphone scanning",
-      "contrast.warning": "⚠️ Low contrast: The selected combination may be difficult for cameras to scan.",
+      "contrast.optimal": "Optimal contrast for smartphone scanning",
+      "contrast.warning": "Low contrast: The selected combination may be difficult for cameras to scan.",
 
       "label.style_and_icon": "4. Module Style & Center Icon",
       "shape.square": "Square",
@@ -352,7 +352,7 @@
       // Downloads & Slicer Compatibility
       "btn.download_3mf": "Download .3MF (Multi-Color with Native Color)",
       "btn.download_stl": "Download .STL",
-      "btn.share_snapshot": "📸 Share 3D Snapshot",
+      "btn.share_snapshot": "Share 3D Snapshot",
       "compat.heading": "Native Slicer Compatibility:",
       "compat.bambu": "Bambu Studio (AMS)",
       "compat.orca": "OrcaSlicer",

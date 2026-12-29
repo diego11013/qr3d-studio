@@ -2,7 +2,7 @@
  * QR3D Studio - Service Worker (Network-First with Offline Cache Fallback)
  * Ensures desktop and mobile browsers always get the newest HTML/CSS immediately.
  */
-const CACHE_NAME = 'qr3d-v3.0.0';
+const CACHE_NAME = 'qr3d-v3.1.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -23,6 +23,7 @@ const ASSETS_TO_CACHE = [
   './manifest.json',
   './img/icon-192.svg',
   './img/icon-512.svg',
+  './img/og-preview.png',
   './img/og-preview.svg'
 ];
 

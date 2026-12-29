@@ -202,11 +202,11 @@
   class QR3DViewer {
     constructor(canvasId) {
       this.canvas = document.getElementById(canvasId);
-      this.gl = this.canvas.getContext('webgl', { antialias: true, alpha: true }) ||
-                this.canvas.getContext('experimental-webgl');
+      this.gl = this.canvas.getContext('webgl', { antialias: true, alpha: true, preserveDrawingBuffer: true }) ||
+                this.canvas.getContext('experimental-webgl', { antialias: true, alpha: true, preserveDrawingBuffer: true });
       
-      this.rotX = 0.40;
-      this.rotY = -0.32;
+      this.rotX = 0.18;
+      this.rotY = -0.15;
       this.distance = 220;
       this.defaultDistance = 220;
       this.isDragging = false;
@@ -421,8 +421,8 @@
     }
 
     resetView() {
-      this.rotX = 0.40;
-      this.rotY = -0.32;
+      this.rotX = 0.18;
+      this.rotY = -0.15;
       this.autoFrameCamera();
       this.requestRender();
     }
@@ -482,6 +482,16 @@
       const offsetY = -centerY;
       const offsetZ = -centerZ;
 
+      // Release previous WebGL buffers to prevent GPU memory leaks
+      if (this.baseBuffers) {
+        if (this.baseBuffers.pos) gl.deleteBuffer(this.baseBuffers.pos);
+        if (this.baseBuffers.norm) gl.deleteBuffer(this.baseBuffers.norm);
+      }
+      if (this.reliefBuffers) {
+        if (this.reliefBuffers.pos) gl.deleteBuffer(this.reliefBuffers.pos);
+        if (this.reliefBuffers.norm) gl.deleteBuffer(this.reliefBuffers.norm);
+      }
+
       // Base buffers
       const baseData = computeMeshBuffers(modelData.baseMesh, offsetX, offsetY, offsetZ);
       const bPosBuf = gl.createBuffer();
@@ -516,6 +526,16 @@
 
       this.autoFrameCamera();
       this.requestRender();
+    }
+
+    captureSnapshot(callback) {
+      if (typeof callback !== 'function') return;
+      this.render();
+      if (this.canvas && typeof this.canvas.toBlob === 'function') {
+        this.canvas.toBlob(blob => callback(blob), 'image/png');
+      } else {
+        callback(null);
+      }
     }
 
     requestRender() {

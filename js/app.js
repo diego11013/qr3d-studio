@@ -230,14 +230,18 @@
         el.wifiModal.classList.remove('active');
       });
       el.applyWifiBtn.addEventListener('click', () => {
-        const ssid = el.wifiSsid.value.trim() || 'WiFi';
-        const pass = el.wifiPass.value;
+        const escapeWifi = v => String(v || '').replace(/([\\;,:"])/g, '\\$1');
+        const ssidRaw = el.wifiSsid.value.trim() || 'WiFi';
+        const ssid = escapeWifi(ssidRaw);
+        const pass = escapeWifi(el.wifiPass.value);
         const type = el.wifiType.value;
-        const wifiString = `WIFI:S:${ssid};T:${type};P:${pass};;`;
+        const wifiString = type === 'nopass'
+          ? `WIFI:S:${ssid};T:nopass;;`
+          : `WIFI:S:${ssid};T:${type};P:${pass};;`;
         el.qrInput.value = wifiString;
         state.text = wifiString;
         state.topText = 'CONÉCTATE AL WIFI';
-        state.bottomText = 'RED: ' + ssid.toUpperCase();
+        state.bottomText = 'RED: ' + ssidRaw.toUpperCase();
         if (el.topTextInput) el.topTextInput.value = state.topText;
         el.bottomTextInput.value = state.bottomText;
         state.centerEmoji = '📶';
@@ -494,13 +498,19 @@
     const shareImgPreview = document.getElementById('shareImgPreview');
     const btnDownloadSnapshotImg = document.getElementById('btnDownloadSnapshotImg');
     let currentSnapshotBlob = null;
+    let currentSnapshotUrl = null;
 
     if (btnShareSnapshot && shareModal) {
       btnShareSnapshot.addEventListener('click', () => {
         viewer.captureSnapshot(blob => {
           currentSnapshotBlob = blob;
           if (shareImgPreview && blob) {
-            shareImgPreview.src = URL.createObjectURL(blob);
+            if (currentSnapshotUrl) {
+              URL.revokeObjectURL(currentSnapshotUrl);
+            }
+            currentSnapshotUrl = URL.createObjectURL(blob);
+            shareImgPreview.src = currentSnapshotUrl;
+            shareImgPreview.style.display = 'inline-block';
           }
           shareModal.classList.add('active');
         });
@@ -560,11 +570,29 @@
     setupModal(el.openTermsBtn, el.termsModal, el.closeTermsBtn);
     setupModal(el.openContactBtn, el.contactModal, el.closeContactBtn);
 
-    // FAQ Accordion
+    // Keyboard activation for role="button" cards
+    document.querySelectorAll('.format-card, .gallery-card').forEach(card => {
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+
+    // FAQ Accordion (Mouse + Keyboard + aria-expanded)
     document.querySelectorAll('.faq-question').forEach(q => {
-      q.addEventListener('click', () => {
+      const toggleFaq = () => {
         const item = q.parentElement;
-        item.classList.toggle('active');
+        const isActive = item.classList.toggle('active');
+        q.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+      };
+      q.addEventListener('click', toggleFaq);
+      q.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFaq();
+        }
       });
     });
   }
