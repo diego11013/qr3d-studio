@@ -274,8 +274,13 @@
       "wifi_modal.title": "Configurar QR para Conexión WiFi",
       "wifi_modal.desc": "Al escanear este código con la cámara del smartphone, los clientes o huéspedes se conectarán automáticamente a la red.",
       "wifi_modal.ssid": "Nombre de la Red (SSID)",
+      "wifi_modal.ssid_placeholder": "Ej: WiFi_Restaurante_5G",
       "wifi_modal.pass": "Contraseña",
+      "wifi_modal.pass_placeholder": "Clave de seguridad",
       "wifi_modal.type": "Tipo de Cifrado",
+      "wifi_modal.opt_wpa": "WPA / WPA2 / WPA3 (Estándar)",
+      "wifi_modal.opt_wep": "WEP (Antiguo)",
+      "wifi_modal.opt_nopass": "Red Abierta (Sin contraseña)",
       "wifi_modal.apply": "Aplicar a mi QR 3D",
 
       "share.modal_title": "Compartir tu Diseño 3D",
@@ -567,8 +572,13 @@
       "wifi_modal.title": "Configure QR for WiFi Connection",
       "wifi_modal.desc": "When customers or guests scan this code with their smartphone camera, they will connect automatically to the WiFi network.",
       "wifi_modal.ssid": "Network Name (SSID)",
+      "wifi_modal.ssid_placeholder": "e.g. Cafe_Guest_5G",
       "wifi_modal.pass": "Password",
+      "wifi_modal.pass_placeholder": "Security password",
       "wifi_modal.type": "Security Encryption",
+      "wifi_modal.opt_wpa": "WPA / WPA2 / WPA3 (Standard)",
+      "wifi_modal.opt_wep": "WEP (Legacy)",
+      "wifi_modal.opt_nopass": "Open Network (No password)",
       "wifi_modal.apply": "Apply to 3D QR",
 
       "share.modal_title": "Share your 3D Design",
@@ -606,9 +616,26 @@
     currentLang = 'es';
   }
 
-  function t(key) {
+  function lookup(key) {
+    if (!key) return null;
     const langDict = translations[currentLang] || translations.es;
-    return langDict[key] || translations.es[key] || key;
+    if (Object.prototype.hasOwnProperty.call(langDict, key)) {
+      return langDict[key];
+    }
+    if (Object.prototype.hasOwnProperty.call(translations.es, key)) {
+      return translations.es[key];
+    }
+    return null;
+  }
+
+  function t(key, fallback) {
+    const val = lookup(key);
+    if (val !== null) return val;
+    return typeof fallback === 'string' ? fallback : key;
+  }
+
+  function hasKey(key) {
+    return lookup(key) !== null;
   }
 
   function updateSwitchButton() {
@@ -642,8 +669,8 @@
       // Only translate visible elements marked with data-i18n / data-i18n-placeholder.
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        const val = t(key);
-        if (val) {
+        const val = lookup(key);
+        if (val !== null) {
           if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
             if (el.getAttribute('placeholder')) el.setAttribute('placeholder', val);
           } else {
@@ -654,8 +681,8 @@
 
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
-        const val = t(key);
-        if (val) el.setAttribute('placeholder', val);
+        const val = lookup(key);
+        if (val !== null) el.setAttribute('placeholder', val);
       });
 
       updateSwitchButton();
@@ -684,6 +711,8 @@
 
   window.i18n = {
     t: t,
+    lookup: lookup,
+    hasKey: hasKey,
     setLanguage: setLanguage,
     toggleLanguage: toggleLanguage,
     getLanguage: () => currentLang

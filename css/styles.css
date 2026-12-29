@@ -229,14 +229,14 @@ header {
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-specular), 0 10px 30px rgba(0, 0, 0, 0.4);
   border-radius: var(--radius-pill);
-  padding: 8px 18px;
+  padding: 8px 14px;
   margin: 0 auto 34px;
-  max-width: 920px;
+  max-width: 1080px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
 }
@@ -249,6 +249,7 @@ header {
   align-items: center;
   gap: 4px;
   margin-right: 6px;
+  white-space: nowrap;
 }
 
 .quick-preset-btn {
@@ -256,7 +257,7 @@ header {
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-specular);
   color: #d1d1d6;
-  padding: 6px 14px;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 500;
@@ -264,6 +265,7 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 .quick-preset-btn:hover {
@@ -278,6 +280,13 @@ header {
   border-color: #5bb2ff;
   color: #fff;
   box-shadow: 0 4px 16px var(--primary-glow);
+}
+
+@media (max-width: 1040px) {
+  .presets-bar {
+    border-radius: 20px;
+    padding: 10px 14px;
+  }
 }
 
 /* ==========================================================================

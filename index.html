@@ -54,7 +54,7 @@
   <meta name="apple-mobile-web-app-title" content="QR3D Studio">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=3.3.0">
 
   <!-- Structured Data (Schema.org) -->
   <script type="application/ld+json">
@@ -1387,18 +1387,18 @@
       <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:16px;" data-i18n="wifi_modal.desc">Al escanear este código con la cámara del smartphone, los clientes o huéspedes se conectarán automáticamente a la red.</p>
       <div class="control-group">
         <label class="control-label" for="wifiSsid" data-i18n="wifi_modal.ssid">Nombre de la Red (SSID)</label>
-        <input type="text" id="wifiSsid" class="text-input" placeholder="Ej: WiFi_Restaurante_5G">
+        <input type="text" id="wifiSsid" class="text-input" placeholder="Ej: WiFi_Restaurante_5G" data-i18n-placeholder="wifi_modal.ssid_placeholder">
       </div>
       <div class="control-group">
         <label class="control-label" for="wifiPass" data-i18n="wifi_modal.pass">Contraseña</label>
-        <input type="text" id="wifiPass" class="text-input" placeholder="Clave de seguridad">
+        <input type="text" id="wifiPass" class="text-input" placeholder="Clave de seguridad" data-i18n-placeholder="wifi_modal.pass_placeholder">
       </div>
       <div class="control-group">
         <label class="control-label" for="wifiType" data-i18n="wifi_modal.type">Tipo de Cifrado</label>
         <select id="wifiType" class="text-input">
-          <option value="WPA">WPA / WPA2 / WPA3 (Estándar)</option>
-          <option value="WEP">WEP (Antiguo)</option>
-          <option value="nopass">Red Abierta (Sin contraseña)</option>
+          <option value="WPA" data-i18n="wifi_modal.opt_wpa">WPA / WPA2 / WPA3 (Estándar)</option>
+          <option value="WEP" data-i18n="wifi_modal.opt_wep">WEP (Antiguo)</option>
+          <option value="nopass" data-i18n="wifi_modal.opt_nopass">Red Abierta (Sin contraseña)</option>
         </select>
       </div>
       <button type="button" id="applyWifiBtn" class="modal-action-btn" data-i18n="wifi_modal.apply">Aplicar a mi QR 3D</button>
@@ -1437,14 +1437,14 @@
   </div>
 
   <!-- Scripts -->
-  <script defer src="js/i18n.js"></script>
-  <script defer src="js/contrast-checker.js"></script>
-  <script defer src="js/qr-core.js"></script>
-  <script defer src="js/geometry-builder.js"></script>
-  <script defer src="js/threemf-export.js"></script>
-  <script defer src="js/stl-export.js"></script>
-  <script defer src="js/viewer3d.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/i18n.js?v=3.3.0"></script>
+  <script defer src="js/contrast-checker.js?v=3.3.0"></script>
+  <script defer src="js/qr-core.js?v=3.3.0"></script>
+  <script defer src="js/geometry-builder.js?v=3.3.0"></script>
+  <script defer src="js/threemf-export.js?v=3.3.0"></script>
+  <script defer src="js/stl-export.js?v=3.3.0"></script>
+  <script defer src="js/viewer3d.js?v=3.3.0"></script>
+  <script defer src="js/app.js?v=3.3.0"></script>
 
   <!-- PWA Service Worker Registration -->
   <script>

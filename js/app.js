@@ -154,13 +154,14 @@
         btn.classList.add('active');
 
         userEditedTexts = true;
+        const isEn = window.i18n && window.i18n.getLanguage() === 'en';
         const preset = btn.dataset.preset;
         if (preset === 'menu') {
           state.text = 'https://ejemplo.com/menu';
           state.objectFormat = 'stand';
           state.centerEmoji = '🍽️';
           state.topText = '';
-          state.bottomText = 'MENU DIGITAL';
+          state.bottomText = isEn ? 'DIGITAL MENU' : 'MENU DIGITAL';
           state.textScale = 1.0;
           state.baseColor = '#FFFFFF';
           state.reliefColor = '#111827';
@@ -168,8 +169,8 @@
           state.text = 'https://g.page/r/tu-negocio/review';
           state.objectFormat = 'stand';
           state.centerEmoji = '⭐';
-          state.topText = 'ESCANÉAME';
-          state.bottomText = 'VALORANOS EN GOOGLE';
+          state.topText = isEn ? 'SCAN ME' : 'ESCANÉAME';
+          state.bottomText = isEn ? 'REVIEW US ON GOOGLE' : 'VALORANOS EN GOOGLE';
           state.textScale = 1.0;
           state.baseColor = '#FFFFFF';
           state.reliefColor = '#0071E3';
@@ -177,8 +178,8 @@
           state.text = 'WIFI:S:WiFi_Huespedes;T:WPA;P:clave123;;';
           state.objectFormat = 'plaque';
           state.centerEmoji = '📶';
-          state.topText = 'CONÉCTATE AL WIFI';
-          state.bottomText = 'WIFI CLIENTES';
+          state.topText = isEn ? 'SCAN FOR WIFI' : 'CONÉCTATE AL WIFI';
+          state.bottomText = isEn ? 'GUEST WIFI' : 'WIFI CLIENTES';
           state.textScale = 1.0;
           state.baseColor = '#161B22';
           state.reliefColor = '#2997FF';
@@ -187,7 +188,7 @@
           state.objectFormat = 'keychain';
           state.centerEmoji = '📷';
           state.topText = '';
-          state.bottomText = 'SÍGUENOS';
+          state.bottomText = isEn ? 'FOLLOW US' : 'SÍGUENOS';
           state.textScale = 1.0;
           state.baseColor = '#111827';
           state.reliefColor = '#F59E0B';
@@ -196,7 +197,7 @@
           state.objectFormat = 'magnetic';
           state.centerEmoji = '⭐';
           state.topText = '';
-          state.bottomText = 'ESCANEA AQUI';
+          state.bottomText = isEn ? 'SCAN HERE' : 'ESCANEA AQUI';
           state.textScale = 1.0;
           state.baseColor = '#FFFFFF';
           state.reliefColor = '#111827';
