@@ -2,7 +2,7 @@
  * QR3D Studio - Service Worker (Network-First with Offline Cache Fallback)
  * Ensures desktop and mobile browsers always get the newest HTML/CSS immediately.
  */
-const CACHE_NAME = 'qr3d-v3.3.0';
+const CACHE_NAME = 'qr3d-v3.4.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -11,15 +11,15 @@ const ASSETS_TO_CACHE = [
   './contacto.html',
   './privacidad.html',
   './terminos.html',
-  './css/styles.css?v=3.3.0',
-  './js/i18n.js?v=3.3.0',
-  './js/contrast-checker.js?v=3.3.0',
-  './js/qr-core.js?v=3.3.0',
-  './js/geometry-builder.js?v=3.3.0',
-  './js/threemf-export.js?v=3.3.0',
-  './js/stl-export.js?v=3.3.0',
-  './js/viewer3d.js?v=3.3.0',
-  './js/app.js?v=3.3.0',
+  './css/styles.css?v=3.4.0',
+  './js/i18n.js?v=3.4.0',
+  './js/contrast-checker.js?v=3.4.0',
+  './js/qr-core.js?v=3.4.0',
+  './js/geometry-builder.js?v=3.4.0',
+  './js/threemf-export.js?v=3.4.0',
+  './js/stl-export.js?v=3.4.0',
+  './js/viewer3d.js?v=3.4.0',
+  './js/app.js?v=3.4.0',
   './manifest.json',
   './img/icon-192.svg',
   './img/icon-512.svg',

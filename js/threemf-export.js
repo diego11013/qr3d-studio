@@ -179,8 +179,18 @@
   <Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>
 </Relationships>`;
 
-      const baseMeshXML = meshToXML(modelData.baseMesh);
-      const reliefMeshXML = meshToXML(modelData.reliefMesh);
+      const baseMesh = modelData.exportBaseMesh || modelData.baseMesh;
+      const reliefMesh = modelData.exportReliefMesh || modelData.reliefMesh;
+      const isFlush = modelData.printStyle === 'flush';
+      const baseMeshXML = meshToXML(baseMesh);
+      const reliefMeshXML = meshToXML(reliefMesh);
+      const nfcMeta = (modelData.nfcEnabled && modelData.nfcPauseZ !== null)
+        ? `\n  <metadata name="NFCPauseZMM">${modelData.nfcPauseZ.toFixed(2)}</metadata>`
+        : '';
+      // In Flush Face-Down mode, list QR Relief first so Bambu/Orca/Prusa prioritize the PEI inlay
+      const componentsXML = isFlush
+        ? `        <component objectid="3"/>\n        <component objectid="2"/>`
+        : `        <component objectid="2"/>\n        <component objectid="3"/>`;
 
       const modelXml = `<?xml version="1.0" encoding="UTF-8"?>
 <model unit="millimeter" xml:lang="es-ES"
@@ -188,6 +198,7 @@
        xmlns:m="http://schemas.microsoft.com/3dmanufacturing/material/2015/02">
   <metadata name="Title">QR3D Model - Dual Color</metadata>
   <metadata name="Designer">QR3D Studio</metadata>
+  <metadata name="PrintStyle">${isFlush ? 'flush' : 'raised'}</metadata>${nfcMeta}
   <resources>
     <!-- Multi-Color Group Definition -->
     <m:colorgroup id="1">
@@ -212,8 +223,7 @@
     <!-- Root Multi-Material Assembly Object -->
     <object id="1" type="model" name="QR3D_Complete_Assembly">
       <components>
-        <component objectid="2"/>
-        <component objectid="3"/>
+${componentsXML}
       </components>
     </object>
   </resources>

@@ -1754,6 +1754,58 @@ footer {
   letter-spacing: 0.01em;
 }
 
+.compat-pill.featured-slicer {
+  background: rgba(0, 113, 227, 0.18);
+  border-color: rgba(41, 151, 255, 0.55);
+  color: #66b8ff;
+}
+
+.compat-pill.secondary-slicer {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.purge-opt-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(48, 209, 88, 0.1);
+  border: 1px solid rgba(48, 209, 88, 0.28);
+  color: #5eead4;
+  font-size: 0.77rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.purge-opt-badge .purge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #30d158;
+  box-shadow: 0 0 8px rgba(48, 209, 88, 0.7);
+  flex-shrink: 0;
+}
+
+.slicer-tip-box {
+  margin-top: 4px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(41, 151, 255, 0.08);
+  border: 1px solid rgba(41, 151, 255, 0.25);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.slicer-tip-box strong {
+  color: #66b8ff;
+}
+
 /* ==========================================================================
    Inspiration Gallery (Liquid Glass Cards)
    ========================================================================== */
@@ -2922,5 +2974,225 @@ footer {
   .nav-actions .hero-cta-btn {
     padding: 6px 9px !important;
     font-size: 0.72rem !important;
+  }
+}
+
+/* ==========================================================================
+   v3.4.0: Print Finish Selector, NFC Cavity, Plate Text & Viewport Badges
+   ========================================================================== */
+.finish-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.finish-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+  border-radius: var(--radius-md);
+  padding: 10px 10px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-primary);
+  transition: all 0.22s ease;
+}
+
+.finish-card:hover {
+  border-color: var(--glass-border-highlight);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.finish-card.active {
+  background: rgba(0, 113, 227, 0.18);
+  border-color: #2997ff;
+  box-shadow: 0 0 0 1.5px #2997ff, 0 4px 16px rgba(0, 113, 227, 0.28);
+}
+
+.finish-icon {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  display: flex;
+}
+
+.finish-card.active .finish-icon {
+  color: #2997ff;
+}
+
+.finish-title {
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.finish-sub {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+.flush-depth-box {
+  background: rgba(0, 113, 227, 0.08);
+  border: 1px solid rgba(41, 151, 255, 0.26);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.flush-depth-hint {
+  margin-top: 7px;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+
+.nfc-toggle-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.nfc-toggle-card:hover {
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(41, 151, 255, 0.45);
+}
+
+.nfc-toggle-card input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #0066cc;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nfc-toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nfc-toggle-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.nfc-toggle-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+.nfc-pause-notice {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #fde68a;
+  font-size: 0.74rem;
+  line-height: 1.42;
+}
+
+.nfc-pause-notice strong {
+  color: #fff;
+}
+
+.plate-text-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.plate-char-count {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.plate-text-hint {
+  margin-top: 6px;
+  margin-bottom: 10px;
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.dim-slider-item.is-locked {
+  opacity: 0.58;
+}
+
+.dim-slider-item.is-locked .dim-range-input {
+  cursor: not-allowed;
+}
+
+.viewport-top-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.viewport-nfc-badge {
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #fcd34d;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.format-card {
+  min-width: 0;
+}
+
+.format-title,
+.format-sub {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 500px) {
+  .finish-grid {
+    grid-template-columns: 1fr;
+  }
+  .dimension-sliders-row {
+    grid-template-columns: 1fr;
+  }
+  .viewport-overlay-top {
+    align-items: flex-start;
+  }
+  .viewport-top-badges {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .viewport-nfc-badge {
+    font-size: 0.62rem;
+    padding: 3px 6px;
+  }
+  .purge-opt-badge,
+  .slicer-tip-box {
+    font-size: 0.72rem;
   }
 }

@@ -112,6 +112,7 @@
     const FS_SOURCE = `
     precision mediump float;
     uniform vec3 uColor;
+    uniform float uFlushMode;
     varying vec3 vNormal;
     varying vec3 vPosition;
 
@@ -134,12 +135,14 @@
       float diff1 = max(dot(normal, lightDir1), 0.0) * 0.55;
       float diff2 = max(dot(normal, lightDir2), 0.0) * 0.20;
 
-      // Blinn-Phong Specular
+      // Blinn-Phong Specular (softer matte PEI finish when uFlushMode > 0.5)
+      float specGain = mix(0.38, 0.16, uFlushMode);
+      float specPow = mix(38.0, 18.0, uFlushMode);
       vec3 halfDir1 = normalize(lightDir1 + viewDir);
-      float spec = pow(max(dot(normal, halfDir1), 0.0), 38.0) * 0.38;
+      float spec = pow(max(dot(normal, halfDir1), 0.0), specPow) * specGain;
 
       // Fresnel Rim Reflection for crisp 3D bevels
-      float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 3.0) * 0.22;
+      float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 3.0) * mix(0.22, 0.12, uFlushMode);
 
       vec3 lighting = ambient + vec3(diff1 + diff2);
       vec3 finalColor = uColor * lighting + vec3(spec + fresnel * 0.8);
@@ -226,6 +229,7 @@
       this.baseBuffers = null;
       this.reliefBuffers = null;
       this.bounds = null;
+      this.printStyle = 'raised';
 
       this.onZoomChange = null;
 
@@ -267,6 +271,7 @@
       this.uniformProj = gl.getUniformLocation(prog, 'uProjection');
       this.uniformMV = gl.getUniformLocation(prog, 'uModelView');
       this.uniformColor = gl.getUniformLocation(prog, 'uColor');
+      this.uniformFlushMode = gl.getUniformLocation(prog, 'uFlushMode');
 
       gl.enable(gl.DEPTH_TEST);
       gl.enable(gl.CULL_FACE);
@@ -509,6 +514,7 @@
 
       this.baseColor = hexToRgb(options.baseColor || '#FFFFFF');
       this.reliefColor = hexToRgb(options.reliefColor || '#111827');
+      this.printStyle = (modelData && modelData.printStyle === 'flush') ? 'flush' : 'raised';
 
       // Compute exact 3D bounding box across all vertices
       let minX = Infinity, maxX = -Infinity;
@@ -639,11 +645,22 @@
       Mat4.rotateY(mv, mv, this.rotY);
       gl.uniformMatrix4fv(this.uniformMV, false, mv);
 
+      const isFlush = (this.printStyle === 'flush');
+      if (this.uniformFlushMode) {
+        gl.uniform1f(this.uniformFlushMode, isFlush ? 1.0 : 0.0);
+      }
+
       gl.enableVertexAttribArray(this.attribPos);
       gl.enableVertexAttribArray(this.attribNorm);
 
+      // Prevent Z-fighting on coplanar Flush Face-Down surfaces in WebGL
+      if (isFlush) {
+        gl.enable(gl.POLYGON_OFFSET_FILL);
+      }
+
       // 1. Draw Base Mesh
       if (this.baseBuffers && this.baseBuffers.count > 0) {
+        if (isFlush) gl.polygonOffset(2.0, 2.0);
         gl.uniform3fv(this.uniformColor, new Float32Array(this.baseColor));
         gl.bindBuffer(gl.ARRAY_BUFFER, this.baseBuffers.pos);
         gl.vertexAttribPointer(this.attribPos, 3, gl.FLOAT, false, 0, 0);
@@ -656,6 +673,7 @@
 
       // 2. Draw Relief Mesh
       if (this.reliefBuffers && this.reliefBuffers.count > 0) {
+        if (isFlush) gl.polygonOffset(-2.0, -2.0);
         gl.uniform3fv(this.uniformColor, new Float32Array(this.reliefColor));
         gl.bindBuffer(gl.ARRAY_BUFFER, this.reliefBuffers.pos);
         gl.vertexAttribPointer(this.attribPos, 3, gl.FLOAT, false, 0, 0);
@@ -664,6 +682,10 @@
         gl.vertexAttribPointer(this.attribNorm, 3, gl.FLOAT, false, 0, 0);
 
         gl.drawArrays(gl.TRIANGLES, 0, this.reliefBuffers.count);
+      }
+
+      if (isFlush) {
+        gl.disable(gl.POLYGON_OFFSET_FILL);
       }
     }
   }

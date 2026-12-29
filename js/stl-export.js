@@ -21,8 +21,8 @@
      * Generates a binary STL Blob combining base and relief meshes
      */
     generateSTL: function(modelData) {
-      const baseMesh = modelData.baseMesh;
-      const reliefMesh = modelData.reliefMesh;
+      const baseMesh = modelData.exportBaseMesh || modelData.baseMesh;
+      const reliefMesh = modelData.exportReliefMesh || modelData.reliefMesh;
 
       const totalTriangles = baseMesh.triangles.length + reliefMesh.triangles.length;
       const bufferSize = 80 + 4 + (totalTriangles * 50);
